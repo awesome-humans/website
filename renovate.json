@@ -22,6 +22,17 @@
       "groupName": "github actions"
     }
   ],
+  "customManagers": [
+    {
+      "description": "just, which install-action installs from its tool input. Renovate tracks the action, not the tools it installs, so without this the pin never moves.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": ["\\bjust@(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "just",
+      "packageNameTemplate": "casey/just",
+      "datasourceTemplate": "github-releases"
+    }
+  ],
   "vulnerabilityAlerts": {
     "enabled": true,
     "schedule": ["at any time"]
