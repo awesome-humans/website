@@ -20,6 +20,13 @@
       "description": "Bump every action in one pull request. The bumps are mechanical, and CI runs the workflows on that pull request.",
       "matchManagers": ["github-actions"],
       "groupName": "github actions"
+    },
+    {
+      "description": "The workflows pin each tool to a release at least two weeks old when picked. minimumReleaseAge holds Renovate to that, and strict keeps a younger release from being offered at all.",
+      "matchManagers": ["custom.regex"],
+      "matchDepNames": ["just"],
+      "minimumReleaseAge": "14 days",
+      "internalChecksFilter": "strict"
     }
   ],
   "customManagers": [
