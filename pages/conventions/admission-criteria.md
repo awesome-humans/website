@@ -62,7 +62,7 @@ Each pair of rows contrasts a choice with a reference fact about the same subjec
 | Version an API with `Asp.Versioning`                                                | Choice         | The .NET Blog, a roster source              |
 | The package reports AV0025 for a project with no `<Description>`, so set one        | Reference fact | The package's AV0025 diagnostic page        |
 | Prefer `#[expect]` to `#[allow]`                                                    | Choice         | A roster source                             |
-| `#[expect]` warns when the lint it names doesn't fire, and is stable from Rust 1.81 | Reference fact | RFC 2383 and its stabilization pull request |
+| `#[expect]` warns when the lint it names doesn't fire, and is stable from Rust 1.81 | Reference fact | RFC 2383 and its stabilisation pull request |
 
 These rules cover how you cite a reference:
 

@@ -34,7 +34,7 @@ Read the matching file before you start the task. Each one is canonical for its 
 Follow [Writing style](pages/conventions/writing-style.md), the shared rules for all prose in every awesome-humans repository, and read it before you write. It covers the pages, the README, this file, the files under `agents/`, commit messages, pull request titles and descriptions, and the comments an agent posts on issues and pull requests. This repository adds two rules:
 
 - **Write for a working developer.** The site's readers write code for a living, in any ecosystem. Don't explain what a pull request or a package manager is.
-- **Leave the web platform's spelling in code.** A CSS property, a custom property, or a configuration key keeps its American spelling, such as `color` or `--md-default-bg-color`. The prose around it stays British.
+- **Leave the web platform's spelling in code.** A CSS property, a custom property, or a configuration key keeps its American spelling, such as `color` or `--md-default-bg-color`. The prose around it stays Australian.
 
 ## Replies to the user
 
