@@ -4,9 +4,11 @@
   // read this file too, so the editor and CI flag the same words.
   "version": "0.2",
 
-  // British spelling, per Writing style: Spelling. The flagWords below catch the
-  // American forms en-GB misses.
-  "language": "en-GB",
+  // Australian spelling, per Writing style: Spelling. The flagWords below catch
+  // the commonest American forms that the software dictionaries still accept.
+  // They don't catch every one.
+  "import": ["@cspell/dict-en-au/cspell-ext.json"],
+  "language": "en-AU",
   "dictionaries": [
     "softwareTerms",
     "python",
@@ -34,6 +36,12 @@
 
   "overrides": [
     {
+      // The American spelling the plain-words rule tells a writer not to use.
+      "filename": "pages/conventions/writing-style.md",
+      // cspell:disable-next-line
+      "words": ["utilize"]
+    },
+    {
       // Skip what Writing style: Scope of these rules keeps as written: link text
       // (usually a third-party title), inline code (an identifier someone else
       // named), and a quotation.
@@ -44,7 +52,7 @@
         "/\"[^\"\\n]*\"/g"
       ],
       // The software dictionaries accept these because API names use them, so
-      // en-GB alone lets them through in prose. Code files aren't covered: an
+      // en-AU alone lets them through in prose. Code files aren't covered: an
       // identifier keeps its platform's spelling.
       // cspell:disable
       "flagWords": [
@@ -78,7 +86,18 @@
         "traveled",
         "fulfill",
         "judgment",
-        "gray"
+        "gray",
+        "organization",
+        "organizations",
+        "customize",
+        "customization",
+        "recognize",
+        "recognized",
+        "summarize",
+        "minimize",
+        "maximize",
+        "optimize",
+        "optimized"
       ]
       // cspell:enable
     }
