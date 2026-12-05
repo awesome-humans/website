@@ -11,6 +11,7 @@
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run spell"
   },
   "devDependencies": {
+    "@cspell/dict-en-au": "1.1.31",
     "@eslint/js": "10.0.1",
     "cspell": "10.5.2",
     "eslint": "10.15.0",

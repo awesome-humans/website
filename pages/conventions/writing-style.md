@@ -136,9 +136,9 @@ To read a commit's message rendered as Markdown in a terminal, pipe it through a
 
 ## Spelling
 
-- **Use British spelling, except where a platform names the word.** Write _defence_, _modelling_, _catalogue_, _behaviour_, and _colour_. This overrides Google's American spelling and its dictionary, Merriam-Webster.
+- **Use Australian spelling, except where a platform names the word.** Write _defence_, _modelling_, _catalogue_, _behaviour_, and _colour_, and end a verb with _-ise_, not _-ize_, as in _organise_. This overrides Google's American spelling and its dictionary, Merriam-Webster.
 - **Use the platform's spelling for its own concept,** so prose and identifiers match and a search for one finds the other. Each repository's `AGENTS.md` gives its platform's examples.
-- **Don't extend the exception to words that only share a stem with an API.** "A behaviour change in SQLite" keeps its British spelling, even though a library has a `Behavior` type. Never anglicise an API name, a CSS property, or a configuration key, such as `color`.
+- **Don't extend the exception to words that only share a stem with an API.** "A behaviour change in SQLite" keeps its Australian spelling, even though a library has a `Behavior` type. Never anglicise an API name, a CSS property, or a configuration key, such as `color`.
 - **`just spell` checks spelling.** When it flags a correctly spelled name or term, add the word to the repository's `cspell.words.txt` in the same commit. Never add an American spelling there. In Markdown, it skips link text, inline code, and double-quoted text, so a cited title or a quotation keeps its spelling. For a title outside those, such as an italic book title, put `<!-- cspell:ignore <word> -->` above the paragraph.
 
 ## Scope of these rules
