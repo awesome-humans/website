@@ -5,7 +5,8 @@
   "version": "0.2",
 
   // Australian spelling, per Writing style: Spelling. The flagWords below catch
-  // the American forms en-AU misses.
+  // the commonest American forms that the software dictionaries still accept.
+  // They don't catch every one.
   "import": ["@cspell/dict-en-au/cspell-ext.json"],
   "language": "en-AU",
   "dictionaries": [
@@ -85,7 +86,18 @@
         "traveled",
         "fulfill",
         "judgment",
-        "gray"
+        "gray",
+        "organization",
+        "organizations",
+        "customize",
+        "customization",
+        "recognize",
+        "recognized",
+        "summarize",
+        "minimize",
+        "maximize",
+        "optimize",
+        "optimized"
       ]
       // cspell:enable
     }
