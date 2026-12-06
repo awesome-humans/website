@@ -11,7 +11,7 @@ Agent skills maintain each ecosystem's repository, and nothing becomes an opinio
 
 An ecosystem's opinions, templates, skills, and source roster live in its own repository, and the `website` repository publishes them. When an ecosystem's `main` changes, it asks `website` to rebuild. A production build always uses every ecosystem's `main`, whichever repository triggered it. A pull request in an ecosystem builds a full-site preview from its own branch and every other ecosystem's `main`.
 
-Suggestions from the site's issue forms move to the ecosystem they name. Two shared repositories serve every pull request: `.github` holds the attribution check, and `coderabbit` the review configuration.
+Suggestions from the site's issue forms move to the ecosystem they name. Two shared repositories serve every pull request: `.github` holds the attribution check, and `coderabbit` the configuration for CodeRabbit's reviews, which run on request.
 
 <!-- diagram: repositories -->
 
@@ -23,7 +23,7 @@ Each skill that changes a repository works on its own branch and opens a pull re
 - Every cited source is on the roster and citable
 - Every link resolves
 
-The agent reviewer (currently CodeRabbit) also checks the change, with the maintainer's agent answering each finding. Its review is advisory: the maintainer reviews and merges the pull request.
+The agent reviewer (currently Greptile, on trial until 2026-12-20) also checks the change, with the maintainer's agent answering each finding. Its review is advisory: the maintainer reviews and merges the pull request.
 
 Three skills report findings and change nothing:
 
