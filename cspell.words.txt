@@ -12,6 +12,7 @@ extrahead
 fontawesome
 formatters
 Geist
+Greptile
 inlinehilite
 javascripts
 katex
