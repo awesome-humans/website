@@ -29,9 +29,9 @@ jobs:
 
       # Pinned to a release at least two weeks old when chosen, as in awesome-humans/dotnet.
       # The justfile is every entry point, so the steps below call its recipes, never uv.
-      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
+      - uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.91.0
         with:
-          tool: just@1.58.0
+          tool: just@1.59.0
 
       # Every live ecosystem at main. The check reads the skills as written, so it needs
       # no ecosystem's toolchain.
