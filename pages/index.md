@@ -1,11 +1,12 @@
 <!-- The hero and the ecosystem cards are the stylesheet's ah-hero and ah-card components,
-     written as HTML. The hero's h1 is the page title and ends with a full stop.
+     written as HTML. The hero's h1 is the page title and ends with a full stop, which
+     ah-hero__stop sets in brand green, after ah-hero__dim steps its second phrase back.
      scripts/stage.py replaces each marker from ecosystems.toml. -->
 <!-- markdownlint-disable MD026 MD033 MD041 -->
 
 <section class="ah-hero" markdown>
 
-# Awesome lists, distilled.
+# Awesome lists, <span class="ah-hero__dim">distilled<span class="ah-hero__stop">.</span></span>
 
 An agentic take on awesome lists (such as [awesome-dotnet](https://github.com/quozd/awesome-dotnet) and [awesome-rust](https://github.com/rust-unofficial/awesome-rust)):<br>
 distilled, opinionated guidance, thanks to awesome humans.

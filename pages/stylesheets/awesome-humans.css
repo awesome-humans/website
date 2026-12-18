@@ -140,7 +140,6 @@
 
   --ah-radius-xs: 2px;
   --ah-radius-sm: 4px;
-  --ah-radius-md: 6px;
 
   --ah-hairline: 1px;
   --ah-tick: 3px;
@@ -492,13 +491,28 @@
   align-items: center;
 }
 
-/* Hero: the home banner. */
+/* Hero: the home banner. No box: a display heading on the page itself, over a dot grid
+   like graph paper, and a hairline under it. The grid is the site's one texture, in
+   --ah-line, and fades out towards the bottom right so the text sits on the plain page. */
 .md-typeset .ah-hero {
-  margin: 0 0 var(--ah-space-8);
-  padding: var(--ah-space-12) var(--ah-space-6) 40px;
-  background: var(--ah-surface);
-  border: var(--ah-hairline) solid var(--ah-line);
-  border-radius: var(--ah-radius-md);
+  position: relative;
+  isolation: isolate;
+  margin: 0 0 var(--ah-space-12);
+  padding: var(--ah-space-12) 0;
+  border-bottom: var(--ah-hairline) solid var(--ah-line);
+}
+.md-typeset .ah-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(
+    circle,
+    var(--ah-line) 1.5px,
+    transparent 1.5px
+  );
+  background-size: var(--ah-space-6) var(--ah-space-6);
+  mask-image: linear-gradient(105deg, #000 25%, transparent 85%);
 }
 .md-typeset .ah-hero .ah-hero__kicker {
   font: 500 11px/16px var(--ah-font-mono);
@@ -508,13 +522,21 @@
 }
 .md-typeset .ah-hero h1 {
   display: block;
-  margin: 0 0 var(--ah-space-3);
+  margin: 0 0 var(--ah-space-6);
   padding: 0;
   border: 0;
-  font-size: 42px;
-  line-height: 46px;
-  letter-spacing: -0.02em;
+  font-size: clamp(44px, 7vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
   text-wrap: balance;
+}
+/* The heading in two tones: its second phrase steps back to muted, and its full stop
+   takes brand green, the cited point the site is named for. */
+.md-typeset .ah-hero h1 .ah-hero__dim {
+  color: var(--ah-muted);
+}
+.md-typeset .ah-hero h1 .ah-hero__stop {
+  color: var(--ah-brand);
 }
 .md-typeset .ah-hero p {
   font-size: 17px;
@@ -531,11 +553,7 @@
 }
 @media screen and (max-width: 44.9375em) {
   .md-typeset .ah-hero {
-    padding: var(--ah-space-6) var(--ah-space-4);
-  }
-  .md-typeset .ah-hero h1 {
-    font-size: 32px;
-    line-height: 38px;
+    padding: var(--ah-space-8) 0;
   }
 }
 
