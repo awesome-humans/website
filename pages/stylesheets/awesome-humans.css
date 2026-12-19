@@ -144,6 +144,20 @@
   --ah-hairline: 1px;
   --ah-tick: 3px;
   --ah-stripe: 2px;
+
+  /* The home hero's heading, the site's one display size. */
+  --ah-display: clamp(36px, 4.5vw, 56px);
+  /* How far the hero's dot grid reaches above the hero, over the theme's space above
+     the content: the main area's 1.5rem margin, and the content's 0.7rem padding and
+     0.4rem spacer. */
+  --ah-hero-reach: 2.6rem;
+  /* The sidebar's width on a large screen, down from the theme's 12.1rem. */
+  --ah-sidebar: 10rem;
+  /* The space the table of contents takes beside the content: the theme's 12.1rem
+     sidebar and 0.8rem margin from 60em, then --ah-sidebar and the theme's 1.2rem
+     margin from 76.25em. */
+  --ah-toc-space: calc(12.1rem + 0.8rem);
+  --ah-toc-space-wide: calc(var(--ah-sidebar) + 1.2rem);
 }
 
 [data-md-color-scheme="default"] {
@@ -476,7 +490,7 @@
   }
 
   .md-sidebar {
-    width: 10rem;
+    width: var(--ah-sidebar);
   }
 }
 
@@ -532,10 +546,9 @@
   z-index: -1;
   pointer-events: none;
 }
-/* The top reaches back over the theme's space above the content: the main area's
-   1.5rem margin, and the content's 0.7rem padding and 0.4rem spacer. */
+/* The top reaches back over the theme's space above the content. */
 .md-typeset .ah-hero::before {
-  top: -2.6rem;
+  top: calc(-1 * var(--ah-hero-reach));
   bottom: 0;
   background-image: radial-gradient(
     circle,
@@ -565,7 +578,7 @@
   margin: 0 0 var(--ah-space-6);
   padding: 0;
   border: 0;
-  font-size: clamp(36px, 4.5vw, 56px);
+  font-size: var(--ah-display);
   line-height: 1.05;
   letter-spacing: -0.03em;
   text-wrap: balance;
@@ -598,17 +611,15 @@
 }
 
 /* The home page hides its table of contents, and keeps the space the table takes from
-   60em up, so its content sits in the same column as every other page's: the theme's
-   12.1rem sidebar and 0.8rem margin, then this stylesheet's 10rem sidebar and the
-   theme's 1.2rem margin. */
+   60em up, so its content sits in the same column as every other page's. */
 @media screen and (min-width: 60em) {
   .md-content:has(.ah-hero) > .md-content__inner {
-    margin-right: calc(12.1rem + 0.8rem);
+    margin-right: var(--ah-toc-space);
   }
 }
 @media screen and (min-width: 76.25em) {
   .md-content:has(.ah-hero) > .md-content__inner {
-    margin-right: calc(10rem + 1.2rem);
+    margin-right: var(--ah-toc-space-wide);
   }
 
   /* The hero's dot grid and hairline reach under the navigation. The sidebar is sticky
