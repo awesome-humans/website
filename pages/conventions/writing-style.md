@@ -52,10 +52,11 @@ Apart from spelling, which [Spelling](#spelling) covers, awesome-humans departs 
 
 A reader should understand each sentence on the first pass, without working out what it leaves unsaid.
 
-- **Give every pronoun, ellipsis, and _either way_ a referent in the same sentence.** Write "rustfilt demangles v0 names", not "rustfilt reads them", and "needs no harness crate", not "needs none". Name the two ways instead of writing _either way_.
+- **Give every pronoun a clear referent.** Write "rustfilt demangles v0 names", not "rustfilt reads them".
+- **Write out what an ellipsis or _either way_ leaves out, unless the rest of its sentence supplies it.** Write "doesn't need a harness crate", not "needs none", and name the two ways that _either way_ covers when its sentence doesn't.
 - **Write each clause in full.** Write "and there's no binary to benefit", not "and no binary gains", and "Uses every instruction the build machine's CPU supports", not "Every instruction the build machine has".
 - **Attach a clause to the noun it describes.** Write "can crash an application even when its own code hasn't changed", not "can crash an application whose developers changed nothing".
-- **Keep the subject next to its verb.** Write "Both programs pass, and so does the fragment inside a `main`", not "The two programs, and the fragment inside a `main`, pass".
+- **Keep the subject next to its verb.** Write "Both programs pass, as does the fragment inside a `main`", not "The two programs, and the fragment inside a `main`, pass".
 - **State the claim outright.** Write "An added optional parameter looks safe but is a binary break", not "An added optional parameter is the break that looks safe".
 - **Give the reason with _because_.** Write "It needs no extra crate, because `size_of` is in the prelude", not "which needs no crate: `size_of` is in the prelude". Shorthand such as "every 0.0.z release is major" needs its reason most.
 - **Make a bold lead say what to do.** Write "**Count allocations per instruction, not in total.**", not "**Cut allocations by rate.**"
