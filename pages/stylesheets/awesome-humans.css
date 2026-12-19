@@ -140,11 +140,24 @@
 
   --ah-radius-xs: 2px;
   --ah-radius-sm: 4px;
-  --ah-radius-md: 6px;
 
   --ah-hairline: 1px;
   --ah-tick: 3px;
   --ah-stripe: 2px;
+
+  /* The home hero's heading, the site's one display size. */
+  --ah-display: clamp(36px, 4.5vw, 56px);
+  /* How far the hero's dot grid reaches above the hero, over the theme's space above
+     the content: the main area's 1.5rem margin, and the content's 0.7rem padding and
+     0.4rem spacer. */
+  --ah-hero-reach: 2.6rem;
+  /* The sidebar's width on a large screen, down from the theme's 12.1rem. */
+  --ah-sidebar: 10rem;
+  /* The space the table of contents takes beside the content: the theme's 12.1rem
+     sidebar and 0.8rem margin from 60em, then --ah-sidebar and the theme's 1.2rem
+     margin from 76.25em. */
+  --ah-toc-space: calc(12.1rem + 0.8rem);
+  --ah-toc-space-wide: calc(var(--ah-sidebar) + 1.2rem);
 }
 
 [data-md-color-scheme="default"] {
@@ -156,6 +169,8 @@
   /* Code keeps the plain surface, which the theme's syntax colours are set against. */
   --ah-code: #f6f7f8;
   --ah-line: #e3e6ea;
+  /* The hero's dot grid: a step darker than a hairline. */
+  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 25%);
   --ah-ink: #0d1117;
   --ah-ink-2: #3b4450;
   --ah-muted: #5b6572;
@@ -185,6 +200,7 @@
   --ah-raised: color-mix(in srgb, var(--ah-eco) 2%, #1c232c);
   --ah-code: #151a21;
   --ah-line: #2a323c;
+  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 25%);
   --ah-ink: #e8ecf0;
   --ah-ink-2: #c3cad2;
   --ah-muted: #8b95a1;
@@ -474,7 +490,7 @@
   }
 
   .md-sidebar {
-    width: 10rem;
+    width: var(--ah-sidebar);
   }
 }
 
@@ -492,13 +508,64 @@
   align-items: center;
 }
 
-/* Hero: the home banner. */
+/* The fade's offset from the hero's centre, which javascripts/hero.js moves a little
+   towards the pointer. Registered as lengths so the hero can ease them. */
+@property --ah-grid-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --ah-grid-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+/* Hero: the home banner. No box: a display heading on the page itself, over a dot grid
+   like graph paper, and a hairline under it. The grid is the site's one texture, in
+   --ah-grid. It and the hairline run out to the window's edges, from under the tabs,
+   and the theme's overflow-x: hidden on html stops them widening the page. The grid
+   fades out from the hero's centre: the box runs 100vw past the hero on each side, so
+   its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
+   half the window's width each way and a little past the box's top and bottom. */
 .md-typeset .ah-hero {
-  margin: 0 0 var(--ah-space-8);
-  padding: var(--ah-space-12) var(--ah-space-6) 40px;
-  background: var(--ah-surface);
-  border: var(--ah-hairline) solid var(--ah-line);
-  border-radius: var(--ah-radius-md);
+  position: relative;
+  isolation: isolate;
+  transition:
+    --ah-grid-x 600ms ease-out,
+    --ah-grid-y 600ms ease-out;
+  margin: 0 0 var(--ah-space-12);
+  padding: var(--ah-space-12) 0;
+}
+.md-typeset .ah-hero::before,
+.md-typeset .ah-hero::after {
+  content: "";
+  position: absolute;
+  right: -100vw;
+  left: -100vw;
+  z-index: -1;
+  pointer-events: none;
+}
+/* The top reaches back over the theme's space above the content. */
+.md-typeset .ah-hero::before {
+  top: calc(-1 * var(--ah-hero-reach));
+  bottom: 0;
+  background-image: radial-gradient(
+    circle,
+    var(--ah-grid) 1.5px,
+    transparent 1.5px
+  );
+  background-position: 100vw 0;
+  background-size: var(--ah-space-6) var(--ah-space-6);
+  mask-image: radial-gradient(
+    50vw 60% at calc(50% + var(--ah-grid-x)) calc(50% + var(--ah-grid-y)),
+    #000 40%,
+    transparent 100%
+  );
+}
+.md-typeset .ah-hero::after {
+  bottom: 0;
+  border-bottom: var(--ah-hairline) solid var(--ah-line);
 }
 .md-typeset .ah-hero .ah-hero__kicker {
   font: 500 11px/16px var(--ah-font-mono);
@@ -508,13 +575,21 @@
 }
 .md-typeset .ah-hero h1 {
   display: block;
-  margin: 0 0 var(--ah-space-3);
+  margin: 0 0 var(--ah-space-6);
   padding: 0;
   border: 0;
-  font-size: 42px;
-  line-height: 46px;
-  letter-spacing: -0.02em;
+  font-size: var(--ah-display);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-wrap: balance;
+}
+/* The heading in two tones: its second phrase steps back to muted, and its full stop
+   takes brand green, the cited point the site is named for. */
+.md-typeset .ah-hero h1 .ah-hero__dim {
+  color: var(--ah-muted);
+}
+.md-typeset .ah-hero h1 .ah-hero__stop {
+  color: var(--ah-brand);
 }
 .md-typeset .ah-hero p {
   font-size: 17px;
@@ -531,11 +606,28 @@
 }
 @media screen and (max-width: 44.9375em) {
   .md-typeset .ah-hero {
-    padding: var(--ah-space-6) var(--ah-space-4);
+    padding: var(--ah-space-8) 0;
   }
-  .md-typeset .ah-hero h1 {
-    font-size: 32px;
-    line-height: 38px;
+}
+
+/* The home page hides its table of contents, and keeps the space the table takes from
+   60em up, so its content sits in the same column as every other page's. */
+@media screen and (min-width: 60em) {
+  .md-content:has(.ah-hero) > .md-content__inner {
+    margin-right: var(--ah-toc-space);
+  }
+}
+@media screen and (min-width: 76.25em) {
+  .md-content:has(.ah-hero) > .md-content__inner {
+    margin-right: var(--ah-toc-space-wide);
+  }
+
+  /* The hero's dot grid and hairline reach under the navigation. The sidebar is sticky
+     with no z-index and comes before the content, so the hero, positioned and later,
+     would paint over its links. Lift the sidebar above it. Below 76.25em the sidebar is
+     the theme's drawer, with its own z-index. */
+  .md-main__inner:has(.ah-hero) > .md-sidebar--primary {
+    z-index: 1;
   }
 }
 
