@@ -493,11 +493,12 @@
 
 /* Hero: the home banner. No box: a display heading on the page itself, over a dot grid
    like graph paper, and a hairline under it. The grid is the site's one texture, in
-   --ah-line. It and the hairline run out to the window's edges, from under the tabs,
-   and the theme's overflow-x: hidden on html stops them widening the page. The grid
+   --ah-line with a quarter of --ah-muted mixed in. It and the hairline run out to the
+   window's edges, from under the tabs, and the theme's overflow-x: hidden on html
+   stops them widening the page. The grid
    fades out from the hero's centre: the box runs 100vw past the hero on each side, so
-   its centre is the hero's, and the ellipse reaches half the window's width each way
-   and a little past the box's top and bottom. */
+   its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
+   half the window's width each way and a little past the box's top and bottom. */
 .md-typeset .ah-hero {
   position: relative;
   isolation: isolate;
@@ -520,12 +521,12 @@
   bottom: 0;
   background-image: radial-gradient(
     circle,
-    var(--ah-line) 1.5px,
+    color-mix(in srgb, var(--ah-line), var(--ah-muted) 25%) 1.5px,
     transparent 1.5px
   );
   background-position: 100vw 0;
   background-size: var(--ah-space-6) var(--ah-space-6);
-  mask-image: radial-gradient(50vw 60% at 50% 50%, #000 20%, transparent 100%);
+  mask-image: radial-gradient(50vw 60% at 50% 50%, #000 40%, transparent 100%);
 }
 .md-typeset .ah-hero::after {
   bottom: 0;
