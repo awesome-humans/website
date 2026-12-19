@@ -43,7 +43,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 - **The site shows no photographs,** and [AGENTS.md](AGENTS.md) forbids committing a portrait. Credit people by name and link their work instead.
 - **No stock imagery, illustrations, or gradients.** The only images are the mark and each ecosystem's own logo, from [`pages/assets/ecosystems/`](pages/assets/ecosystems).
-- **The hero's dot grid is the one texture.** It's drawn in `--ah-line` with a quarter of `--ah-muted` mixed in, like graph paper, behind the home page's hero only. It runs the window's full width, from under the tabs to a full-width hairline, and fades out from its centre towards the window's edges. A gradient draws it, and nothing else uses one.
+- **The hero's dot grid is the one texture.** It's drawn in `--ah-grid`, a step darker than a hairline, like graph paper, behind the home page's hero only. It runs the window's full width, from under the tabs to a full-width hairline, and fades out from its centre towards the window's edges. A gradient draws it, and nothing else uses one.
 - **Show an ecosystem's logo as its owner supplies it,** on its card and under its section's title. Never draw it smaller than the stylesheet's `.ah-eco-logo` size, and swap to its `-dark` copy in dark mode when it has one.
 
 ## Interaction

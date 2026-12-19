@@ -155,6 +155,8 @@
   /* Code keeps the plain surface, which the theme's syntax colours are set against. */
   --ah-code: #f6f7f8;
   --ah-line: #e3e6ea;
+  /* The hero's dot grid: a step darker than a hairline. */
+  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 25%);
   --ah-ink: #0d1117;
   --ah-ink-2: #3b4450;
   --ah-muted: #5b6572;
@@ -184,6 +186,7 @@
   --ah-raised: color-mix(in srgb, var(--ah-eco) 2%, #1c232c);
   --ah-code: #151a21;
   --ah-line: #2a323c;
+  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 25%);
   --ah-ink: #e8ecf0;
   --ah-ink-2: #c3cad2;
   --ah-muted: #8b95a1;
@@ -493,9 +496,8 @@
 
 /* Hero: the home banner. No box: a display heading on the page itself, over a dot grid
    like graph paper, and a hairline under it. The grid is the site's one texture, in
-   --ah-line with a quarter of --ah-muted mixed in. It and the hairline run out to the
-   window's edges, from under the tabs, and the theme's overflow-x: hidden on html
-   stops them widening the page. The grid
+   --ah-grid. It and the hairline run out to the window's edges, from under the tabs,
+   and the theme's overflow-x: hidden on html stops them widening the page. The grid
    fades out from the hero's centre: the box runs 100vw past the hero on each side, so
    its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
    half the window's width each way and a little past the box's top and bottom. */
@@ -521,7 +523,7 @@
   bottom: 0;
   background-image: radial-gradient(
     circle,
-    color-mix(in srgb, var(--ah-line), var(--ah-muted) 25%) 1.5px,
+    var(--ah-grid) 1.5px,
     transparent 1.5px
   );
   background-position: 100vw 0;
