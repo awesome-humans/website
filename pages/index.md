@@ -1,6 +1,12 @@
+---
+hide:
+  - toc
+---
+
 <!-- The hero and the ecosystem cards are the stylesheet's ah-hero and ah-card components,
      written as HTML. The hero's h1 is the page title and ends with a full stop, which
      ah-hero__stop sets in brand green, after ah-hero__dim steps its second phrase back.
+     The page hides its table of contents, and the stylesheet keeps the space the table takes.
      scripts/stage.py replaces each marker from ecosystems.toml. -->
 <!-- markdownlint-disable MD026 MD033 MD041 -->
 

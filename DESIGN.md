@@ -29,6 +29,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 - **Space on the one scale,** from `--ah-space-1` to `--ah-space-12`, in even steps.
 - **Keep corners tight.** Use `--ah-radius-xs` for chips, and `--ah-radius-sm` for code, cards, notes, and buttons. The hero has no box, so no corners.
+- **Keep the home page in an inner page's column.** It hides its table of contents, and keeps the space the table takes, so its content lines up with every other page's.
 - **Build structure from borders, not shadows.** Use `--ah-hairline` borders on `--ah-line`. Only two heavier rules exist. `--ah-tick` draws the tick under the page title, a card's top rule, and the left edge of a house or preview note. `--ah-stripe` draws the tab underline and the focus ring.
 - **The header bar is the one element with a shadow.** It lifts off the page with `--ah-header-shadow`, which is deeper in dark mode because a light shadow doesn't show on a near-black page. Nothing else casts a shadow. The search button's key hint draws its hairline with an inset `box-shadow`, which is a border, not a shadow.
 
@@ -42,7 +43,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 - **The site shows no photographs,** and [AGENTS.md](AGENTS.md) forbids committing a portrait. Credit people by name and link their work instead.
 - **No stock imagery, illustrations, or gradients.** The only images are the mark and each ecosystem's own logo, from [`pages/assets/ecosystems/`](pages/assets/ecosystems).
-- **The hero's dot grid is the one texture.** It's drawn in `--ah-line`, like graph paper, behind the home page's hero only, and fades out before the text ends. A gradient draws it, and nothing else uses one.
+- **The hero's dot grid is the one texture.** It's drawn in `--ah-line`, like graph paper, behind the home page's hero only. It runs the window's full width, from under the tabs to a full-width hairline, and fades from left to right before the text ends. A gradient draws it, and nothing else uses one.
 - **Show an ecosystem's logo as its owner supplies it,** on its card and under its section's title. Never draw it smaller than the stylesheet's `.ah-eco-logo` size, and swap to its `-dark` copy in dark mode when it has one.
 
 ## Interaction
