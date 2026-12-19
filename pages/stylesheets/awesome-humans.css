@@ -587,6 +587,14 @@
   .md-content:has(.ah-hero) > .md-content__inner {
     margin-right: calc(10rem + 1.2rem);
   }
+
+  /* The hero's dot grid and hairline reach under the navigation. The sidebar is sticky
+     with no z-index and comes before the content, so the hero, positioned and later,
+     would paint over its links. Lift the sidebar above it. Below 76.25em the sidebar is
+     the theme's drawer, with its own z-index. */
+  .md-main__inner:has(.ah-hero) > .md-sidebar--primary {
+    z-index: 1;
+  }
 }
 
 /* Buttons */
