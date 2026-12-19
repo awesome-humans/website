@@ -23,12 +23,12 @@ Apart from spelling, which [Spelling](#spelling) covers, awesome-humans departs 
 - **Use common contractions.** _It's_, _don't_, _isn't_, _can't_, and _you're_ read naturally. Prefer the negative contractions: a reader scanning the page can miss _not_, but rarely misreads _don't_. Avoid rare ones, such as _it'll_ or _should've_.
 - **Use plain words.** Write _use_, not _utilize_; _about_, not _with regard to_; _for example_, not _e.g._; _that is_, not _i.e._ Use _can_ for ability and _might_ for possibility. Reserve _must_ for a hard requirement.
 - **Drop filler from instructions.** Don't write _please_, _simply_, _easy_, _quickly_, or _let's_, and don't open with a placeholder such as _please note_ or _at this time_. Avoid exclamation marks.
-- **Write for a global audience.** Avoid figurative language, idioms, and cultural references. They don't translate, and a reader whose first language isn't English can take them literally. [Stock phrases](#stock-phrases) lists the ones that got in.
+- **Write for a global audience.** Avoid figurative language, idioms, personification such as "a binary break hits developers", and cultural references. They don't translate, and a reader whose first language isn't English can take them literally. [Stock phrases](#stock-phrases) lists the ones that got in.
 
 ## Content
 
 - **Lead with what matters.** Put the recommendation or the action first in a section, a paragraph, and a sentence. Put the reason after it.
-- **Put a condition before the instruction it limits.** Write "For details, see `testing.md`", not "See `testing.md` for details", and "To publish a crate, run `cargo publish`", not the reverse. A reader the condition excludes can then skip the instruction. The condition is the only thing that goes ahead of the action. The reason still follows it.
+- **Put a condition before the instruction it limits.** Write "For details, see `testing.md`", not "See `testing.md` for details", and "To publish a crate, run `cargo publish`", not the reverse. A reader the condition excludes can then skip the instruction. The condition is the only thing that goes ahead of the action. The reason still follows it. A restriction with _only if_ follows the instruction, because every reader needs the instruction: write "List … only if every map …", not "Only if every map …, list …".
 - **Make link text say where the link goes.** Use the target's title, as [Citations and labels](#citations-and-labels) describes. Never use _here_, _this page_, or a bare URL. A pull request description has two exceptions, which [Commit messages and pull requests](#commit-messages-and-pull-requests) describes.
 - **Give every sentence a fact the reader can act on or check.** Name the exact type, member, lint, key, diagnostic ID, and version ([`CA1307`](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1307), [`clippy::large_futures`](https://rust-lang.github.io/rust-clippy/stable/index.html#large_futures), `[workspace.lints]`, .NET 10, Rust 1.99) instead of describing it. Write a measured number, not an adjective: "5.5 ms to 0.826 ms", not "much faster".
 - **Link a diagnostic to its documentation the first time a section names it.** A lint, a compiler error, or a code-analysis rule has an ID that a reader can't check by reading it: "CA1852 reports it, and MA0053 doesn't". Put the link on the ID itself, so the reader doesn't look for it in a citation at the end of the paragraph. Link the diagnostic's own page, at the version the templates pin where the page has one. Skip an ID in a code block, and in a quoted example of wording such as the one in this rule. Each ecosystem's `agents/writing-opinions.md` says where its diagnostics are documented.
@@ -47,6 +47,20 @@ Apart from spelling, which [Spelling](#spelling) covers, awesome-humans departs 
 
 - **Use the serial comma.** Write "opinions, templates, and skills".
 - **Write a range with _to_, not an en dash.** Write "22.2% to 22.3%" and "versions 8 to 10". Use a hyphen only where a compound modifier needs one, as in "a long-running service".
+
+## Sentences
+
+A reader should understand each sentence on the first pass, without working out what it leaves unsaid.
+
+- **Give every pronoun, ellipsis, and _either way_ a referent in the same sentence.** Write "rustfilt demangles v0 names", not "rustfilt reads them", and "needs no harness crate", not "needs none". Name the two ways instead of writing _either way_.
+- **Write each clause in full.** Write "and there's no binary to benefit", not "and no binary gains", and "Uses every instruction the build machine's CPU supports", not "Every instruction the build machine has".
+- **Attach a clause to the noun it describes.** Write "can crash an application even when its own code hasn't changed", not "can crash an application whose developers changed nothing".
+- **Keep the subject next to its verb.** Write "Both programs pass, and so does the fragment inside a `main`", not "The two programs, and the fragment inside a `main`, pass".
+- **State the claim outright.** Write "An added optional parameter looks safe but is a binary break", not "An added optional parameter is the break that looks safe".
+- **Give the reason with _because_.** Write "It needs no extra crate, because `size_of` is in the prelude", not "which needs no crate: `size_of` is in the prelude". Shorthand such as "every 0.0.z release is major" needs its reason most.
+- **Make a bold lead say what to do.** Write "**Count allocations per instruction, not in total.**", not "**Cut allocations by rate.**"
+- **Tie a claim to a release, not to the calendar.** Write "allocates four times on current Rust", not "allocates four times today".
+- **Use the perfect tense with _since_.** Write "has had frame pointers since 1.79", not "has frame pointers since 1.79".
 
 ## Terms
 
@@ -83,13 +97,14 @@ A few agent idioms did get in. Replace each with the plain statement it stands f
 | belt and braces                                    | the second check, and what it catches                                  |
 | earns its keep, earns its place                    | the benefit, measured                                                  |
 | escape hatch                                       | the setting or API that opts out                                       |
-| bites                                              | the failure, and when it happens                                       |
+| bites, hits (of a failure)                         | the failure, and when it happens                                       |
 | for free                                           | without extra code, or what's actually included                        |
 | pull the other way                                 | the opposing claim, and who makes it                                   |
 | reach for                                          | use                                                                    |
 | carry (a claim, a header, a note)                  | supports, has, includes, or records                                    |
 | held back (a pin, an update)                       | pinned below, delayed by, or blocked by                                |
 | it lost, it won, beats (of an option)              | the cost that rules the option out, or the benefit that decides for it |
+| whatever the condition                             | regardless of the condition                                            |
 | worth noting                                       | (delete it, and state the fact)                                        |
 | _honest_, _genuinely_, _quietly_ (as intensifiers) | (delete them)                                                          |
 
