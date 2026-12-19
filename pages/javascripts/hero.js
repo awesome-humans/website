@@ -38,6 +38,10 @@
         }
         frame = requestAnimationFrame(() => {
           frame = 0;
+          // Tracking may have stopped since the frame was queued.
+          if (!tracking.matches) {
+            return;
+          }
           const box = hero.getBoundingClientRect();
           place(
             clamp((pointerX - (box.left + box.width / 2)) * FOLLOW, MAX_X),
@@ -48,12 +52,14 @@
       { passive: true },
     );
 
-    // Back to the centre when the pointer leaves the window, or tracking stops.
-    document.documentElement.addEventListener("mouseleave", () => {
-      if (tracking.matches) {
-        place(0, 0);
-      }
-    });
-    tracking.addEventListener("change", () => place(0, 0));
+    // Back to the centre when the pointer leaves the window, or tracking stops. Cancel
+    // a queued frame first, or it would move the fade off centre again after the reset.
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      place(0, 0);
+    };
+    document.documentElement.addEventListener("mouseleave", reset);
+    tracking.addEventListener("change", reset);
   }
 }
