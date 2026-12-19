@@ -25,9 +25,7 @@ distilled, opinionated guidance, thanks to awesome humans.
 
 </section>
 
-This project documents current best practice in code and updates it as ecosystems evolve. Opinions come from awesome humans: people and publications with at least two years of accurate, independent writing on the subject.
-
-Every opinion states its recommendation first, cites its sources, and targets the latest released versions.
+This project documents current best practice in code and updates it as ecosystems evolve. Opinions come from awesome humans: people and publications with at least two years of accurate, independent writing on the subject. Every opinion states its recommendation first, cites its sources, and targets the latest released versions.
 
 **Agents:** Fetch [`/llms.txt`](llms.txt) and every file it links as raw text. It links every ecosystem's opinions, templates, and skills.
 
