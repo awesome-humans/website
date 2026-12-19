@@ -48,7 +48,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 ## Interaction
 
-- **Animate only colour and border changes on hover,** and keep the transition short. Nothing animates on load, and the stylesheet turns transitions off under `prefers-reduced-motion`.
+- **Animate only colour and border changes on hover,** and keep the transition short. Nothing animates on load, and the stylesheet turns transitions off under `prefers-reduced-motion`. The one exception is the hero's dot grid, whose fade drifts a little towards the pointer, eased, on a device with a hovering pointer. It stays centred on a touch screen and under `prefers-reduced-motion`.
 - **Show focus as a solid `--ah-brand-mark` outline,** as thick as `--ah-stripe` and set slightly off the element, at a contrast of 3:1 or better on every surface in both themes. On the header bar, where the mark's green falls below 3:1, every control takes a `--ah-header-ink` outline instead, the house picker included.
 - **Follow the system's colour scheme, with a manual toggle.** Light mode is Zensical's `default` scheme, and dark mode is its `slate` scheme.
 

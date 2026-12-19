@@ -24,6 +24,7 @@ extra_javascript = [
   "javascripts/date-sort.js",
   "javascripts/houses.js",
   "javascripts/house.js",
+  "javascripts/hero.js",
 ]
 
 [project.theme]
