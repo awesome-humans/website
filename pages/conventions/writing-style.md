@@ -55,7 +55,7 @@ Apart from spelling, which [Spelling](#spelling) covers, awesome-humans departs 
 A reader should understand each sentence on the first pass, without working out what it leaves unsaid.
 
 - **Give every pronoun a clear referent.** Write "rustfilt demangles v0 names", not "rustfilt reads them".
-- **Write out what an ellipsis or _either way_ leaves out, unless the rest of its sentence supplies it.** Write "doesn't need a harness crate", not "needs none", and name the two ways that _either way_ covers when its sentence doesn't.
+- **Write out the words a clause leaves out, and what _either way_ covers, unless the sentence supplies them.** Write "doesn't need a harness crate", not "needs none", and name the two ways _either way_ covers.
 - **Write each clause in full.** Write "and there's no binary to benefit", not "and no binary gains", and "Uses every instruction the build machine's CPU supports", not "Every instruction the build machine has".
 - **Attach a clause to the noun it describes.** Write "can crash an application even when its own code hasn't changed", not "can crash an application whose developers changed nothing".
 - **Keep the subject next to its verb.** Write "Both programs pass, as does the fragment inside a `main`", not "The two programs, and the fragment inside a `main`, pass".
