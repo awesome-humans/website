@@ -23,7 +23,7 @@ Each skill that changes a repository works on its own branch and opens a pull re
 - Every cited source is on the roster and citable
 - Every link resolves
 
-The agent reviewer (currently Greptile, on trial until 2026-12-20) also checks the change, with the maintainer's agent answering each finding. Its review is advisory: the maintainer reviews and merges the pull request.
+Greptile, the agent reviewer, also checks the change, with the maintainer's agent answering each finding. Its review is advisory: the maintainer reviews and merges the pull request.
 
 Three skills report findings and change nothing:
 

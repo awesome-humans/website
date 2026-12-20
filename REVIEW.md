@@ -1,6 +1,6 @@
 # Review instructions
 
-These instructions guide automated pull request reviews in this repository. The agent reviewer (currently Greptile, on trial until 2026-12-20) reads them, and so can any other agent asked to review a pull request here. They add review-specific guidance, such as what each severity means, to [AGENTS.md](AGENTS.md) and the files under `agents/` that it indexes, which stay the source of every other rule.
+These instructions guide automated pull request reviews in this repository. Greptile, the agent reviewer, reads them, and so can any other agent asked to review a pull request here. They add review-specific guidance, such as what each severity means, to [AGENTS.md](AGENTS.md) and the files under `agents/` that it indexes, which stay the source of every other rule.
 
 This repository builds and deploys awesome-humans.net from every ecosystem's staged pages. A finding matters when it would break the build or the deployment, publish something it shouldn't, or misstate a shared convention that every repository links.
 
