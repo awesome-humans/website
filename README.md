@@ -1,6 +1,6 @@
 # awesome-humans.net
 
-The source of [awesome-humans.net](https://awesome-humans.net), an agentic take on awesome lists. It publishes the opinions, templates, skills, and source rosters of every awesome-humans ecosystem.
+This repository is the source of [awesome-humans.net](https://awesome-humans.net), an agentic take on awesome lists. It publishes the opinions, templates, skills, and source rosters of every awesome-humans ecosystem.
 
 Each ecosystem's content lives in its own repository. This repository owns everything specific to publishing it: the [Zensical](https://zensical.org) configuration, the theme, the home and shared pages, the "Want in or out?" intake, and the Cloudflare deployment.
 
@@ -35,7 +35,7 @@ The site never runs an ecosystem's tooling directly. It runs the ecosystem's `st
 | `llms-<profile>.txt`  | One for each house profile the ecosystem holds opinions for, linking files with only that profile's house opinions. The site checks each profile against [`houses.toml`](houses.toml)                                                |
 | `raw/`                | Optional. Copies of files that differ by house profile, for the `llms` files to link, such as `raw/none/` and `raw/<profile>/`. Name a Markdown copy `*.md.txt`, because the site renders every `.md` file as a page                 |
 
-The site puts its reading rules after the summary of each staged `llms.txt` and `llms-<profile>.txt`, so every ecosystem's agents get the same ones: fetch each file as raw text, read every opinion the project uses, say what was read, and use the linked copy. They're `READING` in [`scripts/stage.py`](scripts/stage.py). Don't stage a copy of them. To change one, change it there, and run `just test-llms` to see what agents then read.
+The site puts its reading rules after the summary of each staged `llms.txt` and `llms-<profile>.txt`, so every ecosystem's agents get the same rules. They say to fetch each file as raw text, read every opinion the project uses, say what was read, and use the linked copy. They're `READING` in [`scripts/stage.py`](scripts/stage.py). Don't stage a copy of them. To change one, change it there, and run `just test-llms` to see what agents then read.
 
 The `stage` command exits 0 when it staged everything, 1 when it found problems in the content, and 2 when it wasn't run from the repository root. On anything but 0, the site build stops.
 
@@ -90,7 +90,7 @@ Each opinion page opens with a metadata strip, directly under its `h1`. Write it
 
 ## Skills index
 
-A consumer skill is one a project runs on its own code: `follow-opinions`, `research-topic`, and `review-project`. The site publishes each ecosystem's for [`npx skills`](https://github.com/vercel-labs/skills), so a project installs them once and its agent reads the opinions from disk:
+A consumer skill is one a project runs on its own code: `follow-opinions`, `research-topic`, and `review-project`. The site publishes each ecosystem's consumer skills for [`npx skills`](https://github.com/vercel-labs/skills), so a project installs them once and its agent reads the opinions from disk:
 
 ```sh
 npx skills add https://awesome-humans.net                     # every ecosystem
@@ -104,14 +104,14 @@ The address needs `https://`. Without it, the skills CLI reads a GitHub reposito
 `just skills` runs [`scripts/publish_skills.py`](scripts/publish_skills.py) after the site build, because Zensical drops every path that starts with a dot. It reads what `just stage` left in `build/docs/`, and writes into `build/public/`:
 
 - **An archive for each skill an ecosystem lists** in the `skills` key of [`ecosystems.toml`](ecosystems.toml), from the staged `raw/none/skills/<skill>/SKILL.md.txt`. An ecosystem stages nothing more for it.
-- **One copy of the opinions and templates for each ecosystem.** The archive of the first skill listed also holds every opinion and template the ecosystem's `llms.txt` links, and the roster and house opinions record from its Optional section, under `references/`. Each other skill reads that copy from `../<first skill>/references/`, because skills install side by side. If the first skill isn't installed, or holds another profile's copy, the other stops and gives the command that installs it.
+- **One copy of the opinions and templates for each ecosystem.** The archive of the first skill listed also holds every opinion and template the ecosystem's `llms.txt` links, and the roster and house opinions record from its Optional section, under `references/`. Each other skill reads that copy from `../<first skill>/references/`, because skills install side by side. If the first skill isn't installed, or holds another profile's copy, the other skill stops and gives the command that installs it.
 - **An archive for each house profile** the ecosystem staged an `llms-<profile>.txt` for, with that profile's copies.
 - **An index at `.well-known/agent-skills/index.json`** under `/`, `/<id>/`, `/<profile>/`, and `/<id>/<profile>/`. A profile's root index gives the default copy for an ecosystem that holds none of its opinions. A profile's address is its id alone, so the build fails when a page or an ecosystem has the same one.
 - **A page at each profile's address,** which sends a reader who opens the address in a browser to the site with the profile chosen. The skills CLI reads only the index under it.
 
 The site changes three things in a published skill:
 
-- **Its name:** `<verb>-<id>-<rest>`, such as `review-dotnet-project`. A project installs every ecosystem's skills side by side, and two named `review-project` would overwrite each other.
+- **Its name:** `<verb>-<id>-<rest>`, such as `review-dotnet-project`. A project installs every ecosystem's skills side by side, and two skills named `review-project` would overwrite each other.
 - **Its links:** A link to an opinion or a template points at the copy in the archive.
 - **One added section,** before the skill's first, which says where the opinions and templates are, to read each one from its first line to its last, and how to update them. In a copy with no house opinions, it also says to tell the user when the project names a house profile. It's `BUNDLE` in the script, and it repeats two of the reading rules from `READING` in `scripts/stage.py`, so change them together.
 
