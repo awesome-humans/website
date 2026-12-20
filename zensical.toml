@@ -76,9 +76,10 @@ toggle.icon = "lucide/moon"
 toggle.name = "Switch to system preference"
 
 # Markdown extensions. Listing any replaces Zensical's defaults, so this restates them
-# (zensical/config.py, DEFAULT_MARKDOWN_EXTENSIONS, as of 0.0.74) after the site's own
-# awesome_humans_markdown, which nests list content under its marker, as Prettier
-# writes it and GitHub renders it. Recheck the defaults when Renovate bumps zensical.
+# after the site's own awesome_humans_markdown, which nests list content under its
+# marker, as Prettier writes it and GitHub renders it. toc sets anchorlink instead of
+# the default permalink, so each heading's text links to its anchor. Recheck the
+# defaults when Renovate bumps zensical.
 [project.markdown_extensions.awesome_humans_markdown]
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
