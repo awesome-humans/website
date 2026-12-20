@@ -9,7 +9,7 @@ This repository builds and deploys awesome-humans.net from every ecosystem's sta
 Reserve Important for these. Everything else is Nit at most.
 
 - **A portrait or personal data.** A committed image of a person's face, or a person's details beyond what the source roster already publishes. The site shows no portraits.
-- **A broken staging contract.** A change to `scripts/stage.py`, `scripts/merge_nav.py`, `scripts/collate_sources.py`, or `schemas/` that an ecosystem's staged `nav.json`, `sources.json`, or `llms.txt` written to the [staging contract](README.md#staging-contract) would no longer pass, without the matching change in `README.md` and each ecosystem.
+- **A broken staging contract.** A change to `scripts/stage.py`, `scripts/merge_nav.py`, `scripts/collate_sources.py`, or `schemas/` that would reject an ecosystem's staged `nav.json`, `sources.json`, or `llms.txt` written to the [staging contract](README.md#staging-contract), made without the matching change in `README.md` and each ecosystem.
 - **A house opinion shown by default.** A page, stylesheet, or script change that shows a `data-house` element, or puts house opinions in `llms.txt`, for a reader who chose no profile. Also a profile added to `houses.toml` without the maintainer's approval date.
 - **A shared convention changed by accident.** An edit under `pages/conventions/` that changes what a rule requires while presenting itself as a wording fix. Every ecosystem's `AGENTS.md`, each repository's `greptile.json`, and CodeRabbit's central configuration read these pages, so name the rule and quote the old and new requirement.
 - **An unsafe workflow.** A `pull_request_target` job that checks out or runs the pull request's code, a secret passed to a step or a reusable workflow that doesn't need it, a Cloudflare deployment reachable from an untrusted ref, or an action pinned to a tag instead of a commit SHA. Issue intake in `intake.yml` treats issue text as untrusted input.
@@ -21,7 +21,7 @@ Reserve Important for these. Everything else is Nit at most.
 
 Report at most five Nits per review, the ones a reader would notice first. Writing-style findings, from [Writing style](pages/conventions/writing-style.md) and `AGENTS.md`, are Nit at most.
 
-## Do not report
+## Don't report
 
 - Anything CI already enforces: Prettier, taplo, Ruff, markdownlint, stylelint, ESLint, actionlint, zizmor, pyright, cspell, links, and the strict site build.
 - Generated files and copied fonts: `package-lock.json`, `uv.lock`, and `pages/assets/fonts/`.
@@ -32,7 +32,7 @@ Report at most five Nits per review, the ones a reader would notice first. Writi
 ## Always check
 
 - A new script has a `justfile` recipe, and the workflow calls the recipe instead of `npm`, `uv`, or inline logic.
-- A new or renamed page under `pages/` is in the navigation in `scripts/merge_nav.py`. A page under `pages/conventions/` goes in `CONVENTIONS` in `scripts/ecosystems.py` instead, which gives both the navigation and the root `llms.txt`, placed wide to narrow by how much work it applies to.
+- A new or renamed page under `pages/` is in the navigation in `scripts/merge_nav.py`. A page under `pages/conventions/` goes in `CONVENTIONS` in `scripts/ecosystems.py` instead, which gives both the navigation and the root `llms.txt`. Place the page there by how much work it applies to, from wide to narrow.
 - A change to `ecosystems.toml` keeps an ecosystem that has no opinions yet at `soon`.
 - A transition note says what ends it and closes with `**Review by YYYY-MM-DD.**`, and the date is in the future.
 
