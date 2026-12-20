@@ -19,6 +19,7 @@ katex
 lede
 llms
 llmstxt
+lockfiles
 lycheecache
 lycheeverse
 mckenna

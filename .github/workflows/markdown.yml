@@ -67,10 +67,10 @@ jobs:
 
   links:
     runs-on: ubuntu-latest
-    # Blocking everywhere, pull requests included, as in the ecosystems. A
-    # third-party host being down fails an otherwise good pull request.
-    # lychee.toml keeps that rare (retries, a browser user agent, 403 and 429
-    # accepted), and an unrelated outage is a re-run once the host recovers.
+    # Blocks everywhere, pull requests included, as in the ecosystems. A third-party
+    # host that's down fails an otherwise good pull request. lychee.toml keeps that
+    # rare with retries, a browser user agent, and accepting 403 and 429. After an
+    # unrelated outage, re-run the job once the host recovers.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:

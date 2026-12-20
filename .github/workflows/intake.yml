@@ -43,9 +43,8 @@ jobs:
 
       # The app moves issues to, and opens them in, the ecosystems' repositories, which
       # this workflow's own token can't reach. Add each ecosystem's repository here as it
-      # goes live in ecosystems.toml. With issues write alone, transferIssue failed with
-      # "Resource not accessible by integration" on 2026-10-17 (#57), so the token also
-      # asks for contents write, which GitHub might count as write access to the repository.
+      # goes live in ecosystems.toml. transferIssue also needs contents write, which GitHub
+      # might count as write access to the repository.
       - name: Mint the app token
         id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0

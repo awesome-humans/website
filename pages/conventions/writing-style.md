@@ -6,7 +6,7 @@ Each repository's `AGENTS.md` adds what only it can say: who its reader is, the 
 
 Aim for docs that are clear, concise, and technically accurate. The voice follows the [Google developer documentation style guide](https://developers.google.com/style): conversational but direct, plain, and easy to scan. Start with its [highlights](https://developers.google.com/style/highlights). The rules below adapt it to awesome-humans. When a question comes up, use [Google's own order of precedence](https://developers.google.com/style#reference-hierarchy):
 
-1. The rules on this page, and the repository's own in its `AGENTS.md`. Where the repository's rule is narrower, it wins.
+1. The rules on this page, and the repository's own in its `AGENTS.md`. Where the repository's rule is narrower, it takes precedence.
 2. The Google developer documentation style guide.
 3. For a technical term that neither settles, the [Microsoft Writing Style Guide](https://learn.microsoft.com/style-guide/welcome/), which Google names as its technical reference.
 
@@ -20,7 +20,7 @@ Apart from spelling, which [Spelling](#spelling) covers, awesome-humans departs 
 - **Write for a working developer.** Each repository's `AGENTS.md` says what its reader already knows. Don't explain that.
 - **Address the reader as "you", and use the imperative for instructions.** Write "Set `persist-credentials` to `false`", not "The developer should set `persist-credentials`" or "One might disable persisted credentials".
 - **Use active voice and present tense.** Write "The analyzer reports `CA1307`", not "`CA1307` will be reported by the analyzer".
-- **Use common contractions.** _It's_, _don't_, _isn't_, _can't_, and _you're_ read naturally. Prefer the negative contractions: a reader scanning the page can miss _not_, but rarely misreads _don't_. Avoid rare ones, such as _it'll_ or _should've_.
+- **Use common contractions.** _It's_, _don't_, _isn't_, _can't_, and _you're_ read naturally. Prefer the negative contractions, because a reader scanning the page can miss _not_ but rarely misreads _don't_. Avoid rare ones, such as _it'll_ or _should've_.
 - **Use plain words.** Write _use_, not _utilize_; _about_, not _with regard to_; _for example_, not _e.g._; _that is_, not _i.e._ Use _can_ for ability and _might_ for possibility. Reserve _must_ for a hard requirement.
 - **Drop filler from instructions.** Don't write _please_, _simply_, _easy_, _quickly_, or _let's_, and don't open with a placeholder such as _please note_ or _at this time_. Avoid exclamation marks.
 - **Write for a global audience.** Avoid figurative language, idioms, personification such as "a binary break hits developers", and cultural references. They don't translate, and a reader whose first language isn't English can take them literally. [Stock phrases](#stock-phrases) lists the ones that got in.
@@ -33,7 +33,7 @@ Apart from spelling, which [Spelling](#spelling) covers, awesome-humans departs 
 - **Give every sentence a fact the reader can act on or check.** Name the exact type, member, lint, key, diagnostic ID, and version ([`CA1307`](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1307), [`clippy::large_futures`](https://rust-lang.github.io/rust-clippy/stable/index.html#large_futures), `[workspace.lints]`, .NET 10, Rust 1.99) instead of describing it. Write a measured number, not an adjective: "5.5 ms to 0.826 ms", not "much faster".
 - **Link a diagnostic to its documentation the first time a section names it.** A lint, a compiler error, or a code-analysis rule has an ID that a reader can't check by reading it: "CA1852 reports it, and MA0053 doesn't". Put the link on the ID itself, so the reader doesn't look for it in a citation at the end of the paragraph. Link the diagnostic's own page, at the version the templates pin where the page has one. Skip an ID in a code block, and in a quoted example of wording such as the one in this rule. Each ecosystem's `agents/writing-opinions.md` says where its diagnostics are documented.
 - **Write the shortest piece that does the job.** Before you finish, cut each section to what its reader needs to act or check, and leave detail to the place that uses it: the code, the linked issue, or the page it belongs on.
-- **Keep a code or configuration comment to what the line can't say.** Give a setting one or two lines: what it does and why. Leave out history, rejected alternatives, and source-line citations: git keeps the history, and the pull request's review holds the rest.
+- **Keep a code or configuration comment to what the line can't say:** what a setting, permission, or workaround does and why it exists, in a line or two. Leave out how it came to be, rejected alternatives, and source-line citations, which git and the review keep.
 - **Cut what doesn't add a fact.** Delete a sentence that restates the one before it. Delete one that comments on the text instead of the subject, such as "which is worth noticing" or "the part that matters".
 - **Keep sentences short.** Aim for about 20 words. Split any sentence over 35 words at the clause that does separate work.
 - **Keep paragraphs short.** Three or four sentences is plenty. Break up a longer one, or turn it into a list.
@@ -55,13 +55,13 @@ Apart from spelling, which [Spelling](#spelling) covers, awesome-humans departs 
 A reader should understand each sentence on the first pass, without working out what it leaves unsaid.
 
 - **Give every pronoun a clear referent.** Write "rustfilt demangles v0 names", not "rustfilt reads them".
-- **Write out what an ellipsis or _either way_ leaves out, unless the rest of its sentence supplies it.** Write "doesn't need a harness crate", not "needs none", and name the two ways that _either way_ covers when its sentence doesn't.
+- **Write out the words a clause leaves out, and what _either way_ covers, unless the sentence supplies them.** Write "doesn't need a harness crate", not "needs none", and name the two ways _either way_ covers.
 - **Write each clause in full.** Write "and there's no binary to benefit", not "and no binary gains", and "Uses every instruction the build machine's CPU supports", not "Every instruction the build machine has".
 - **Attach a clause to the noun it describes.** Write "can crash an application even when its own code hasn't changed", not "can crash an application whose developers changed nothing".
 - **Keep the subject next to its verb.** Write "Both programs pass, as does the fragment inside a `main`", not "The two programs, and the fragment inside a `main`, pass".
 - **State the claim outright.** Write "An added optional parameter looks safe but is a binary break", not "An added optional parameter is the break that looks safe".
-- **Give the reason with _because_.** Write "It needs no extra crate, because `size_of` is in the prelude", not "which needs no crate: `size_of` is in the prelude". Shorthand such as "every 0.0.z release is major" needs its reason most.
-- **Make a bold lead say what to do.** Write "**Count allocations per instruction, not in total.**", not "**Cut allocations by rate.**"
+- **Give the reason with _because_:** "needs no crate, because `size_of` is in the prelude". Use a colon instead where _because_ would overstate, or before an example or a list. Shorthand such as "every 0.0.z release is major" needs its reason most.
+- **Make an instruction's bold lead say what to do,** as in "**Count allocations per instruction.**" A fact's lead can state the fact.
 - **Tie a claim to a release, not to the calendar.** Write "allocates four times on Rust 1.100", not "allocates four times today".
 - **Use the perfect tense with _since_.** Write "has had frame pointers since 1.79", not "has frame pointers since 1.79".
 
@@ -125,7 +125,7 @@ A literal use isn't an idiom. _Silently_ for a failure that raises no error stay
 
 Every repository squash-merges a pull request with its title as the commit subject and its description as the commit body. GitHub renders the description as Markdown, but `git log` shows the same text as plain text, which GitHub wraps at 72 characters when it builds the commit. Write the description so it reads well both ways.
 
-- **Title the pull request as a [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) subject.** Use the form `<type>[(scope)]: <description>`, in lowercase and the imperative, so it completes "If applied, this commit will". Each repository's `AGENTS.md` lists its types, and a skill that sets its own title says so. Keep it to 72 characters or fewer, counting the space and the `(#123)` that GitHub appends.
+- **Title the pull request as a [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) subject.** Use the form `<type>[(scope)]: <description>`, in lowercase and the imperative, so it completes "If applied, this commit will". Each repository's `AGENTS.md`, or a file it links, lists its types, and a skill that sets its own title says so. Keep it to 72 characters or fewer, counting the space and the `(#123)` that GitHub appends.
 - **Describe the change as a reader sees it, not file by file.** The diff already lists the files. Say what's different afterwards, and what you ran to check it.
 - **Keep a description under about 200 words.** The diff, the code comments, and the linked issue hold the detail. Give each known risk one line.
 - **Say why.** State the problem or the decision in the present tense, as the code stands without the change. It's the part of the commit that `git blame` can't recover.
@@ -133,7 +133,7 @@ Every repository squash-merges a pull request with its title as the commit subje
 - **Link with references.** Write an issue or pull request as `#93`, or `awesome-humans/rust#20` in another repository, and a commit as its short SHA. GitHub links them in the pull request and the commit, and they read as plain text. For any other link, use a reference-style link, `[text][1]`, with `[1]: https://…` in its own paragraph after the last section and before the trailers.
 - **End with trailers.** The last paragraph holds one trailer per line, as `Token: value`, which is a Conventional Commits footer and a git trailer at once. Put it after any link definitions because git reads trailers only from the last paragraph. Use `Closes: #93` for an issue the change finishes, `Refs: #93` for one it only relates to, and `Link: https://…` for background, such as a discussion or a specification. Each issue gets its own line. The description still has to make sense without opening any of them.
 - **Delete the template's comment.** A template's `<!-- … -->` guidance would become part of the commit. The required `attribution / check` fails a description that still has one, or that has a table, a checkbox, or an inline link.
-- **Keep agent attribution out.** A description and its trailers never include a `Co-authored-by` line or a "Generated with" footer. Each repository's `AGENTS.md` explains why, and where agent attribution goes instead.
+- **Keep agent attribution out.** A description and its trailers never include a `Co-authored-by` line or a "Generated with" footer. Each repository's `AGENTS.md`, or a file it links, explains why, and where agent attribution goes instead.
 - **Sign an agent's comment with one line in small italics.** It names the harness, the model, and the skill running, if any: `<sub><i>Written by an agent: Claude Code, Opus 5.5, running review-project.</i></sub>`. GitHub renders the HTML tags in a comment, so the line reads as a footnote, like CodeRabbit's own notice. Leave out a vendor name the harness already gives, so write `Opus 5.5`, not `Claude Opus 5.5`.
 
 For example:
@@ -158,7 +158,7 @@ To read a commit's message rendered as Markdown in a terminal, pipe it through a
 - **Use Australian spelling, except where a platform names the word.** Write _defence_, _modelling_, _catalogue_, _behaviour_, and _colour_, and where a word takes either _-ise_ or _-ize_, use _-ise_, as in _organise_. This overrides Google's American spelling and its dictionary, Merriam-Webster.
 - **Use the platform's spelling for its own concept,** so prose and identifiers match and a search for one finds the other. Each repository's `AGENTS.md` gives its platform's examples.
 - **Don't extend the exception to words that only share a stem with an API.** "A behaviour change in SQLite" keeps its Australian spelling, even though a library has a `Behavior` type. Never anglicise an API name, a CSS property, or a configuration key, such as `color`.
-- **`just spell` checks spelling.** When it flags a correctly spelled name or term, add the word to the repository's `cspell.words.txt` in the same commit. Never add an American spelling there: a platform's spelling for its own concept goes in `words` in the repository's `cspell.jsonc`. In Markdown, it skips link text, inline code, and double-quoted text, so a cited title or a quotation keeps its spelling. For a title outside those, such as an italic book title, put `<!-- cspell:ignore <word> -->` above the paragraph.
+- **`just spell` checks spelling.** When it flags a correctly spelled name or term, add the word to the repository's `cspell.words.txt` in the same commit. Never add an American spelling there: a platform's spelling for its own concept goes in `words` in the repository's `cspell.jsonc`. In Markdown, `just spell` skips link text, inline code, and double-quoted text, so a cited title or a quotation keeps its spelling. For a title outside those, such as an italic book title, put `<!-- cspell:ignore <word> -->` above the paragraph.
 
 ## Scope of these rules
 

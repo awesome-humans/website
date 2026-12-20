@@ -4,7 +4,7 @@ Try the opinions and skills from the site without installing anything, or instal
 
 ## Try it without installing
 
-Nothing to install. Your coding agent fetches the opinions and skills from the site each time. Each prompt asks for raw text, so your agent reads the rules in full and not a summary of them.
+Your coding agent fetches the opinions and skills from the site each time. Each prompt asks for raw text, so your agent reads the rules in full and not a summary of them.
 
 - **Check an existing project.** Ask your agent to run `review-project`, for [.NET](dotnet/skills/review-project.md) or [Rust](rust/skills/review-project.md):
 
@@ -40,7 +40,7 @@ Nothing to install. Your coding agent fetches the opinions and skills from the s
   Fetch awesome-humans.net/llms.txt and every file it links as raw text, then use its research-topic skill to research whether to adopt cargo-nextest
   ```
 
-To have your agent follow the opinions every time it writes code, [install the skills](#install-it-in-your-project). If your agent can't install skills, end the prompt with "then follow its conventions when writing code" instead. It picks the ecosystem from your project's files, such as `Cargo.toml` or a `.csproj`, but you need to repeat the prompt in each session.
+To have your agent follow the opinions every time it writes code, [install the skills](#install-it-in-your-project). If your agent can't install skills, end the prompt with "then follow its conventions when writing code" instead. Your agent picks the ecosystem from your project's files, such as `Cargo.toml` or a `.csproj`, but you need to repeat the prompt in each session.
 
 ## Install it in your project
 
@@ -54,7 +54,7 @@ Each ecosystem installs three skills, named for the ecosystem:
 | [`research-dotnet-topic`](dotnet/skills/research-topic.md)   | [`research-rust-topic`](rust/skills/research-topic.md)   | Answers a question from the opinions and vetted sources, citing each claim  |
 | [`review-dotnet-project`](dotnet/skills/review-project.md)   | [`review-rust-project`](rust/skills/review-project.md)   | Checks a project against the opinions and templates, and reports deviations |
 
-Choose one address to suit your needs:
+Choose one address:
 
 - **Every ecosystem:**
 
@@ -75,7 +75,7 @@ Choose one address to suit your needs:
   npx skills add https://awesome-humans.net/dotnet/simon-mckenna
   ```
 
-The CLI asks which skills to install. Keep the `follow-<ecosystem>-opinions` skill selected, because it carries the opinions and templates the other two read.
+The CLI asks which skills to install. Keep the `follow-<ecosystem>-opinions` skill selected, because it holds the opinions and templates the other two read.
 
 Each command installs into the project you run it in, and records what it installed in `skills-lock.json`.
 
@@ -87,6 +87,6 @@ Each command installs into the project you run it in, and records what it instal
 npx skills add https://awesome-humans.net/dotnet --global
 ```
 
-- **A collaborator or a CI agent doesn't get the skills.** When they need them, install in the project.
+- **Install in the project when a collaborator or a CI agent needs the skills.** A global install reaches neither.
 - **Choose the default opinions or a house profile.** Their skills have the same names, so a second install replaces the first.
 - **Add `--global` to the other commands too.** `npx skills check --global` tells you when an opinion has changed, `npx skills update --global` fetches it, and `npx skills remove awesome-humans.net --global` uninstalls.

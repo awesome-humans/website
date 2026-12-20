@@ -21,7 +21,7 @@ The ecosystem repositories are [awesome-humans/dotnet](https://github.com/awesom
 
 [Suggest a source for vetting](https://github.com/awesome-humans/website/issues/new?template=suggest-source.yml) with the issue form. It asks for the ecosystem, the source's main URL, three sample posts, and why the source qualifies. You can suggest yourself.
 
-1. **Intake checks the suggestion.** A source that's already on that ecosystem's roster, or opted out of any, gets a reply with its standing, and the issue closes as a duplicate.
+1. **Intake checks the suggestion.** A source that's already on that ecosystem's roster, or opted out of any roster, gets a reply with its standing, and the issue closes as a duplicate.
 2. **The issue moves to the ecosystem's repository,** where the `vet-source` skill checks the source against the [admission criteria](conventions/admission-criteria.md).
 3. **The decision log records the outcome** in a pull request that closes the issue. The issue gets a comment with the decision.
 
@@ -40,7 +40,7 @@ A new sourced opinion starts as a research topic, which saves the evidence in on
 - **Research it yourself.** Run the ecosystem's `stage-research` skill with your coding agent, and open its pull request with the [research pull request template](https://github.com/awesome-humans/.github/blob/main/PULL_REQUEST_TEMPLATE/research.md). A topic can cite a source from outside the roster if the topic flags that source.
 - **Ask the maintainer to research it.** Open an issue in the ecosystem's repository that names the topic and links what you've read.
 
-Either way, the maintainer promotes or discards the topic with the `resolve-research` skill.
+Whether you research it or the maintainer does, the maintainer promotes or discards the topic with the `resolve-research` skill.
 
 ### Propose a house opinion
 
@@ -56,9 +56,9 @@ To use a pull request template, add `template=<file>` to the new pull request's 
 ### What to expect
 
 - **CI checks every pull request:** formatting, linting, spelling, links, each file's metadata, and that every cited source is on the roster and citable. Each repository's `AGENTS.md` says how to run the same checks locally.
-- **The agent reviewer (currently Greptile, on trial until 2026-12-20) reviews it.** Its findings are advisory, but answer each one: fix it, or reply with the reason you didn't.
+- **Greptile, the agent reviewer, reviews it.** Its findings are advisory, but answer each one: fix it, or reply with the reason you didn't.
 - **The maintainer reviews and merges it.** CI and the agent reviewer never merge a pull request on their own.
-- **The title follows [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/),** such as `docs: correct the EF Core version in data-access`. Every repository squash-merges a pull request, so its title becomes the commit subject and its description the commit body.
+- **The title follows [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/),** such as `docs: correct the EF Core version in data-access`. Every repository squash-merges a pull request, so its title becomes the commit subject and its description becomes the commit body.
 - **The prose follows the [writing style](conventions/writing-style.md),** which every repository shares.
 
 ## Opt out
@@ -85,7 +85,7 @@ Email <contact@awesome-humans.net> from an address on the source's domain, and n
 2. **Within 30 days, your work leaves every opinion and roster.** Each opinion that cited you is re-sourced from another vetted source, or cut back to what other sources support. Your roster ID moves to an Opted out section, so nobody suggests you again.
 3. **Your issue closes** with links to every pull request, and is locked.
 
-The pages are versioned in git, like any public repository. An opt-out removes citations of your work, but it can't remove the fact that a published opinion once linked it.
+The pages are versioned in git, like any public repository. An opt-out removes citations of your work, but it can't remove the fact that a published opinion once linked your work.
 
 ### Opt back in
 

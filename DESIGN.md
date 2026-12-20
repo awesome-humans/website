@@ -6,7 +6,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 ## Colour
 
-- **Neutrals carry the page.** Set `--ah-ink` on `--ah-bg`. Use `--ah-surface` for the metadata strip, `--ah-code` for code blocks, and `--ah-line` for hairline borders. A border that carries a meaning takes that meaning's colour: a state chip its state, a house note `--ah-house`, and a preview note `--ah-muted`.
+- **Build the page from neutrals.** Set `--ah-ink` on `--ah-bg`. Use `--ah-surface` for the metadata strip, `--ah-code` for code blocks, and `--ah-line` for hairline borders. A border that has a meaning takes that meaning's colour: a state chip's border takes its state's colour, a house note's takes `--ah-house`, and a preview note's takes `--ah-muted`.
 - **Green is the one brand hue.** `--ah-brand` is for links, the fresh state, the hero kicker, and the full stop that ends the hero's heading. A button is `--ah-ink` on `--ah-bg` inside a hairline, and turns `--ah-brand` on hover: no button has a brand fill. Text on a brand fill, where the theme draws one, is `--ah-on-brand`. `--ah-brand-mark` is for the logo, the focus ring, and large graphics only.
 - **Each section has one accent.** An ecosystem's section takes its own token, such as `--ah-dotnet`, and every other page takes `--ah-brand`. `pages/javascripts/ecosystem.js` sets it from the URL, as `--ah-eco`.
 - **The accent fills the header bar and tints the page.** The bar is `--ah-header-bg` with `--ah-header-ink` on it: the accent itself in light mode, and the accent mixed into `--ah-bg` in dark mode. The accent also tints `--ah-bg`, `--ah-surface`, and `--ah-raised`, faintly in light mode and fainter still in dark mode. Code blocks keep the plain `--ah-code`, because the syntax colours are set against it.
@@ -23,12 +23,12 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 - **Use Geist for everything read,** from the hero to small print, through `--ah-font-sans`. Headings are weight 600 with slight negative tracking. The home page's hero heading is the one display size, `--ah-display`, tightly tracked, in two tones: its second phrase in `--ah-muted`. Body text is weight 400. The content column runs wide on a large screen so the widest diagram fits, so cap the measure where prose stands alone: the hero's text, and prose beside a diagram.
 - **Use Geist Mono for everything machine-shaped,** through `--ah-font-mono`: code, chips, and uppercase labels.
-- **Serve the fonts from `pages/assets/fonts/`.** Don't load them from a font CDN. The site serves upstream Geist and Geist Mono, not a Nerd Font build: the patch adds only icon glyphs, and the site's icons are SVG.
+- **Serve the fonts from `pages/assets/fonts/`.** Don't load them from a font CDN. The site serves upstream Geist and Geist Mono, not a Nerd Font build, because the patch adds only icon glyphs and the site's icons are SVG.
 
 ## Space and shape
 
 - **Space on the one scale,** from `--ah-space-1` to `--ah-space-12`, in even steps.
-- **Keep corners tight.** Use `--ah-radius-xs` for chips, and `--ah-radius-sm` for code, cards, notes, and buttons. The hero has no box, so no corners.
+- **Keep corners tight.** Use `--ah-radius-xs` for chips, and `--ah-radius-sm` for code, cards, notes, and buttons. The hero has no box, so it has no corners.
 - **Keep the home page in an inner page's column.** It hides its table of contents, and keeps the space the table takes, `--ah-toc-space` or `--ah-toc-space-wide` by width, so its content lines up with every other page's.
 - **Build structure from borders, not shadows.** Use `--ah-hairline` borders on `--ah-line`. Only two heavier rules exist. `--ah-tick` draws the tick under the page title, a card's top rule, and the left edge of a house or preview note. `--ah-stripe` draws the tab underline and the focus ring.
 - **The header bar is the one element with a shadow.** It lifts off the page with `--ah-header-shadow`, which is deeper in dark mode because a light shadow doesn't show on a near-black page. Nothing else casts a shadow. The search button's key hint draws its hairline with an inset `box-shadow`, which is a border, not a shadow.
