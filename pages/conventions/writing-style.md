@@ -6,7 +6,7 @@ Each repository's `AGENTS.md` adds what only it can say: who its reader is, the 
 
 Aim for docs that are clear, concise, and technically accurate. The voice follows the [Google developer documentation style guide](https://developers.google.com/style): conversational but direct, plain, and easy to scan. Start with its [highlights](https://developers.google.com/style/highlights). The rules below adapt it to awesome-humans. When a question comes up, use [Google's own order of precedence](https://developers.google.com/style#reference-hierarchy):
 
-1. The rules on this page, and the repository's own in its `AGENTS.md`. Where the repository's rule is narrower, it wins.
+1. The rules on this page, and the repository's own in its `AGENTS.md`. Where the repository's rule is narrower, it takes precedence.
 2. The Google developer documentation style guide.
 3. For a technical term that neither settles, the [Microsoft Writing Style Guide](https://learn.microsoft.com/style-guide/welcome/), which Google names as its technical reference.
 
