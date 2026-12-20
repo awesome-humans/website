@@ -62,7 +62,7 @@ A reader should understand each sentence on the first pass, without working out 
 - **State the claim outright.** Write "An added optional parameter looks safe but is a binary break", not "An added optional parameter is the break that looks safe".
 - **Give the reason with _because_.** Write "It needs no extra crate, because `size_of` is in the prelude", not "which needs no crate: `size_of` is in the prelude". Shorthand such as "every 0.0.z release is major" needs its reason most.
 - **Make a bold lead say what to do.** Write "**Count allocations per instruction, not in total.**", not "**Cut allocations by rate.**"
-- **Tie a claim to a release, not to the calendar.** Write "allocates four times on current Rust", not "allocates four times today".
+- **Tie a claim to a release, not to the calendar.** Write "allocates four times on Rust 1.100", not "allocates four times today".
 - **Use the perfect tense with _since_.** Write "has had frame pointers since 1.79", not "has frame pointers since 1.79".
 
 ## Terms
