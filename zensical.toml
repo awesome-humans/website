@@ -79,7 +79,8 @@ toggle.name = "Switch to system preference"
 # after the site's own awesome_humans_markdown, which nests list content under its
 # marker, as Prettier writes it and GitHub renders it. toc sets anchorlink instead of
 # the default permalink, so each heading's text links to its anchor. Recheck the
-# defaults when Renovate bumps zensical.
+# defaults, DEFAULT_MARKDOWN_EXTENSIONS in zensical/config.py, when Renovate bumps
+# zensical.
 [project.markdown_extensions.awesome_humans_markdown]
 [project.markdown_extensions.abbr]
 [project.markdown_extensions.admonition]
