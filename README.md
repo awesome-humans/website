@@ -192,7 +192,7 @@ Every build takes every live ecosystem at `main`, except the one a preview names
 
 ```text
 ├── .github/ISSUE_TEMPLATE/ ← the Suggest a source and Opt out issue forms
-├── .github/workflows/      ← build.yml and deploy.yml, which ecosystems call too, site.yml, skills-drift.yml, intake.yml, markdown.yml, and attribution.yml
+├── .github/workflows/      ← build.yml and deploy.yml, which ecosystems call too, site.yml, skills-drift.yml, intake.yml, markdown.yml, attribution.yml, and claude.yml
 ├── AGENTS.md               ← how agents work in this repository
 ├── DESIGN.md               ← the design rules for the site, and the tokens they use
 ├── REVIEW.md               ← how agents review a pull request here
