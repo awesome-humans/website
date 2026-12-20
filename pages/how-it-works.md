@@ -9,9 +9,9 @@ Agent skills maintain each ecosystem's repository, and nothing becomes an opinio
 
 ## Each ecosystem has its own repository
 
-An ecosystem's opinions, templates, skills, and source roster live in its own repository, and the `website` repository publishes them. When an ecosystem's `main` changes, it asks `website` to rebuild. A production build always uses every ecosystem's `main`, whichever repository triggered it. A pull request in an ecosystem builds a full-site preview from its own branch and every other ecosystem's `main`.
+An ecosystem's opinions, templates, skills, and source roster live in its own repository, and the `website` repository publishes them. When an ecosystem's `main` changes, its repository asks `website` to rebuild. A production build always uses every ecosystem's `main`, whichever repository triggered it. A pull request in an ecosystem builds a full-site preview from its own branch and every other ecosystem's `main`.
 
-Suggestions from the site's issue forms move to the ecosystem they name. Two shared repositories serve every pull request: `.github` holds the attribution check, and `coderabbit` the configuration for CodeRabbit's reviews, which run on request.
+Suggestions from the site's issue forms move to the ecosystem they name. Two shared repositories serve every pull request: `.github` holds the attribution check, and `coderabbit` holds the configuration for CodeRabbit's reviews, which run on request.
 
 <!-- diagram: repositories -->
 
