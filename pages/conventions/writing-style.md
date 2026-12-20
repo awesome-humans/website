@@ -60,7 +60,7 @@ A reader should understand each sentence on the first pass, without working out 
 - **Attach a clause to the noun it describes.** Write "can crash an application even when its own code hasn't changed", not "can crash an application whose developers changed nothing".
 - **Keep the subject next to its verb.** Write "Both programs pass, as does the fragment inside a `main`", not "The two programs, and the fragment inside a `main`, pass".
 - **State the claim outright.** Write "An added optional parameter looks safe but is a binary break", not "An added optional parameter is the break that looks safe".
-- **Give the reason with _because_.** Write "It needs no extra crate, because `size_of` is in the prelude", not "which needs no crate: `size_of` is in the prelude". Shorthand such as "every 0.0.z release is major" needs its reason most.
+- **Give the reason with _because_:** "needs no crate, because `size_of` is in the prelude". Use a colon where _because_ would overstate, or for an example or list. Shorthand such as "every 0.0.z release is major" needs its reason most.
 - **Make an instruction's bold lead say what to do,** as in "**Count allocations per instruction.**" A fact's lead can state it.
 - **Tie a claim to a release, not to the calendar.** Write "allocates four times on Rust 1.100", not "allocates four times today".
 - **Use the perfect tense with _since_.** Write "has had frame pointers since 1.79", not "has frame pointers since 1.79".
