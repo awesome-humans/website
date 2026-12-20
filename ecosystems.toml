@@ -15,7 +15,7 @@
 # skills      Optional. The ecosystem's consumer skills, which a project runs on its own
 #             code. The site publishes each for `npx skills add`, as <verb>-<id>-<rest>,
 #             with the opinions and templates it reads (see README.md: Skills index).
-#             The first one listed carries those files, and the others read its copy.
+#             The first one listed holds those files, and the others read its copy.
 
 [[ecosystem]]
 id = "dotnet"

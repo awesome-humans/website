@@ -34,7 +34,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      # A reusable workflow runs in the caller's repository, so name this one. Called from
+      # A reusable workflow runs in the caller's repository, so name this repository. Called from
       # here, it builds the commit that triggered the run. Called from an ecosystem, it
       # builds website at main.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
