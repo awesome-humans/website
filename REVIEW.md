@@ -34,7 +34,7 @@ Report at most five Nits per review, the ones a reader would notice first. Writi
 - A new script has a `justfile` recipe, and the workflow calls the recipe instead of `npm`, `uv`, or inline logic.
 - A new or renamed page under `pages/` is in the navigation in `scripts/merge_nav.py`. A page under `pages/conventions/` goes in `CONVENTIONS` in `scripts/ecosystems.py` instead, which gives both the navigation and the root `llms.txt`. Place the page there by how much work it applies to, from wide to narrow.
 - A change to `ecosystems.toml` keeps an ecosystem that has no opinions yet at `soon`.
-- A note that expires says what ends it and closes with `**Review by YYYY-MM-DD.**`, and the date is in the future.
+- A note that expires says what ends it and closes with `**Review by YYYY-MM-DD.**`, or `Review by YYYY-MM-DD.` in a configuration file's comment, and the date is in the future.
 
 ## Evidence
 
