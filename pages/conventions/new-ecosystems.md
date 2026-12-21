@@ -6,7 +6,7 @@ No third ecosystem starts until `dotnet` and `rust` have settled the multi-repos
 
 ## Stages
 
-Each stage ends with a check you can run or read. For the full steps, see Rust's `PLAN.md`.
+Each stage ends with a check you can run or read. For the full steps, see [Rust's `PLAN.md`](https://github.com/awesome-humans/rust/blob/f64f0d94eccdc8b8469d5b69295cca1b7b651a44/PLAN.md), as it stood when Rust's setup finished.
 
 1. **Scaffold the repository.** Copy the layout, `AGENTS.md`, `REVIEW.md`, and CI from an existing ecosystem. Port the checks to the ecosystem's own language, such as Go for a Kubernetes ecosystem, so the repository's own code is in the language its opinions cover. Adapt `REVIEW.md` to match, because it names the checks CI runs and the toolchain an example must build with. From then on, a pull request that changes one ecosystem's `REVIEW.md` links the matching pull request in each other ecosystem, or says why that one doesn't need the change. Done when `just verify` passes on empty `opinions/`, `research/`, and `templates/` directories.
 2. **Vet the roster.** Run `vet-source` for each candidate in `AWESOME-HUMANS.md`. Done when each topic in the plan's first-opinions table has a Citable source expected to support it.
