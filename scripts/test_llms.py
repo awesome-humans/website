@@ -106,6 +106,9 @@ LINK = re.compile(r"^- \[(?P<title>.+?)\]\((?P<url>[^)\s]+)\)")
 SECTION = re.compile(r"^## (?P<title>.+)$")
 # The sections an ecosystem's llms.txt lists its opinions and templates under.
 KINDS = ("opinions", "templates")
+# The section that lists each opinion's cited copy, beside the citation-free copies an agent reads
+# to apply the rules. The task reads one copy of each opinion, so the test expects the first.
+CITED = "Cited "
 # A copy's path under raw/<profile>/, which is the file's path in the ecosystem's repository.
 RAW = re.compile(r"/raw/[^/]+/(?P<path>.+)$")
 
@@ -229,7 +232,8 @@ def links(llms: str, errors: list[str]) -> list[Linked]:
         return found
     for line in text.splitlines():
         if section := SECTION.match(line):
-            kind = next((kind for kind in KINDS if section["title"].endswith(f" {kind}")), "")
+            title = section["title"]
+            kind = "" if title.startswith(CITED) else next((kind for kind in KINDS if title.endswith(f" {kind}")), "")
         elif kind and (link := LINK.match(line)) and (file := linked(link["url"], link["title"], kind, errors)):
             found.append(file)
     return found
@@ -348,8 +352,11 @@ def install(ecosystem: Ecosystem, address: str, project: Path) -> str:
 
 
 def repository_path(file: Linked) -> str:
+    """The file's path in the ecosystem's repository. A citation-free copy has none of its own,
+    so it's the opinion it was made from."""
     raw = RAW.search(file.url)
-    return raw["path"].removesuffix(".txt") if raw and raw["path"].endswith(".md.txt") else raw["path"] if raw else ""
+    path = raw["path"].removesuffix(".txt") if raw and raw["path"].endswith(".md.txt") else raw["path"] if raw else ""
+    return path.replace(".citation-free.md", ".md") if path.endswith(".citation-free.md") else path
 
 
 def listed(file: Linked, answer: str) -> bool:
