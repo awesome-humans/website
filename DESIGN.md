@@ -21,7 +21,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 ## Type
 
-- **Use Geist for everything read,** from the hero to small print, through `--ah-font-sans`. Headings are weight 600 with slight negative tracking. The home page's hero heading is the one display size, `--ah-display`, tightly tracked, in two tones: its second phrase in `--ah-muted`. Body text is weight 400. The content column runs wide on a large screen so the widest diagram fits, so cap the measure where prose stands alone: the hero's text, and prose beside a diagram.
+- **Use Geist for everything read,** from the hero to small print, through `--ah-font-sans`. Headings are weight 600 with slight negative tracking. The home page's hero heading is the one display size, `--ah-display`, tightly tracked, in two tones: its second phrase in `--ah-muted`. Body text is weight 400, at `--ah-text-body`. Tables, admonitions, and details take `--ah-text-small`, and the navigation and table of contents `--ah-text-nav`. The content column runs wide on a large screen so the widest diagram fits, so cap the measure where prose stands alone: the hero's text, and prose beside a diagram.
 - **Use Geist Mono for everything machine-shaped,** through `--ah-font-mono`: code, chips, and uppercase labels.
 - **Serve the fonts from `pages/assets/fonts/`.** Don't load them from a font CDN. The site serves upstream Geist and Geist Mono, not a Nerd Font build, because the patch adds only icon glyphs and the site's icons are SVG.
 
