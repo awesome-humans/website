@@ -27,10 +27,10 @@ Your coding agent fetches the opinions and skills from the site each time. Each 
   If the project's files record a decision that departs from an opinion, such as another test framework, your agent asks whether to accept it. When nobody can answer, as in a one-shot run, the review reports the departure as a violation, and lists the decision for you to accept or not. To accept the project's decisions up front, say so in the prompt:
 
   ```text
-  Fetch awesome-humans.net/llms.txt and every file it links as raw text, then use its review-project skill on <repository>, accept the decisions its AGENTS.md records
+  Fetch awesome-humans.net/llms.txt and every file it links as raw text, then use its review-project skill on <repository>, accept the decisions its files record
   ```
 
-  The review then reports each one as an acknowledged departure. To have them reported as violations without being asked, end the prompt with "don't accept the decisions its AGENTS.md records" instead.
+  The review then reports each one as an acknowledged departure. To have them reported as violations without being asked, end the prompt with "don't accept the decisions its files record" instead.
 
 - **Research a topic.** Ask your agent to run `research-topic`, for [.NET](dotnet/skills/research-topic.md) or [Rust](rust/skills/research-topic.md), which answers from the opinions and the vetted sources, citing each claim:
 
