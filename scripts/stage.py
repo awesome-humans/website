@@ -114,6 +114,14 @@ READING = [
 # How an ecosystem's own copy of the reading rules opened before the site added them. The
 # site drops that paragraph, so a file doesn't carry both until its ecosystem stops writing it.
 OLD_READING = "When you read a linked file,"
+# What the root llms.txt says about the two copies of an opinion that each ecosystem's llms.txt
+# links, as that file's own sections say: the citation-free copy leaves out the inline
+# citations, which an agent that applies the rules never uses (website#176).
+CITATION_FREE = (
+    "Each ecosystem's llms.txt links two copies of every opinion. To apply the rules, read its citation-free"
+    " copy, which leaves out the inline citations. To research a question, or to check a rule against its"
+    " sources, read its cited copy. Read one copy of an opinion, not both."
+)
 # Where the root llms.txt links each convention: a copy on the site, as each ecosystem
 # stages its own files, so an agent that can fetch only awesome-humans.net reads every
 # one. A convention has no house opinions, so it has only the default copy, under
@@ -463,6 +471,8 @@ def write_llms(ecosystems: list[Ecosystem], staged: dict[str, list[str]], errors
         "## Ecosystems",
         "",
         "Read the llms.txt for the project's ecosystem. Each links its opinions, templates, and skills as raw Markdown.",
+        "",
+        CITATION_FREE,
         "",
         "With no project and no ecosystem named, read every llms.txt whose opinions cover the request, and say which.",
         "",

@@ -11,7 +11,8 @@ ecosystem names its own in the `skills` key of ecosystems.toml. For each one, th
 an archive of the skill. The archive of the first skill an ecosystem lists also holds every
 opinion and template the ecosystem's llms.txt links, and its roster, so an agent reads them from disk and
 fetches nothing. Each other skill reads that copy, from the directory beside its own, so a
-project holds each opinion once. It publishes the skill as
+project holds the opinions once. Where llms.txt links an opinion's citation-free copy
+beside its cited one, the archive holds both, and each skill's section says which one it reads. It publishes the skill as
 <verb>-<id>-<rest>, such as review-dotnet-project, because two ecosystems' skills are
 installed side by side, and one named review-project would overwrite the other.
 
@@ -127,6 +128,22 @@ SHARES = (
     '\n\n**If `../{holder}/SKILL.md` doesn\'t describe its copy as "{profile}", stop as well.** That copy came from'
     " another address, so its opinions aren't the ones this skill follows. Tell the user to run the same command."
 )
+
+# Each opinion's citation-free copy, which an ecosystem's llms.txt links beside its cited copy
+# (website#176), and the consumer skills that apply the rules and so read it. Every other skill,
+# such as research-topic, needs the citations and reads the cited copy.
+CITATION_FREE = ".citation-free.md"
+APPLIES_RULES = ("follow-opinions", "review-project")
+# What a skill's section says when the archive carries both copies: what they are, and which
+# one this skill reads.
+COPIES = (
+    "Each opinion is there twice: `<name>.md`, which cites its sources inline, and `<name>.citation-free.md`,"
+    " the same text without the citations. {reads} Read one copy of an opinion, not both."
+)
+READS_CITATION_FREE = (
+    "This skill reads the citation-free copy, and opens the cited copy only when the user asks why a rule exists."
+)
+READS_CITED = "This skill reads the cited copy, because it answers from the sources."
 
 # The page at a house profile's address. The skills CLI reads only the index under the
 # address, so without a page a reader who opens the address gets the site's 404. It sends
@@ -291,6 +308,9 @@ def skill_text(
         holder=holder,
         address=f"{site_url}{scope}",
     )
+    if any(path.endswith(CITATION_FREE) for path in files):
+        reads = READS_CITATION_FREE if skill in APPLIES_RULES else READS_CITED
+        where += "\n\n" + COPIES.format(reads=reads)
     directory = "this skill's directory" if name == holder else f"the `{holder}` skill's directory"
     section = BUNDLE.format(where=where, repository=ecosystem.repository, directory=directory, other=other)
     heading = re.search(r"^## ", body, re.MULTILINE)

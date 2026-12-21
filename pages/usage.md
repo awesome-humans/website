@@ -4,7 +4,7 @@ Try the opinions and skills from the site without installing anything, or instal
 
 ## Try it without installing
 
-Your coding agent fetches the opinions and skills from the site each time. Each prompt asks for raw text, so your agent reads the rules in full and not a summary of them.
+Your coding agent fetches the opinions and skills from the site each time. Each prompt asks for raw text, so your agent reads the rules in full and not a summary of them. To apply the rules, it reads a citation-free copy of each opinion, which is shorter, and every rule in that copy has a cited original on the site.
 
 - **Check an existing project.** Ask your agent to run `review-project`, for [.NET](dotnet/skills/review-project.md) or [Rust](rust/skills/review-project.md):
 
