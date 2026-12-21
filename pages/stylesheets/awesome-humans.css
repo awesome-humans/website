@@ -147,12 +147,20 @@
 
   /* The home hero's heading, the site's one display size. */
   --ah-display: clamp(36px, 4.5vw, 56px);
+  /* The text scale, in rem so it grows with the root on a wide screen. At Zensical's
+     default root of 20px: body text 17px, tables, admonitions, and details 16px, and
+     the navigation and table of contents 15px. Headings and code are set in em, so
+     they grow with the body. */
+  --ah-text-body: 0.85rem;
+  --ah-text-small: 0.8rem;
+  --ah-text-nav: 0.75rem;
   /* How far the hero's dot grid reaches above the hero, over the theme's space above
      the content: the main area's 1.5rem margin, and the content's 0.7rem padding and
      0.4rem spacer. */
   --ah-hero-reach: 2.6rem;
-  /* The sidebar's width on a large screen, down from the theme's 12.1rem. */
-  --ah-sidebar: 10rem;
+  /* The sidebar's width on a large screen, down from the theme's 12.1rem, and wide
+     enough to keep a section title such as "Awesome humans" on one line. */
+  --ah-sidebar: 11rem;
   /* The space the table of contents takes beside the content: the theme's 12.1rem
      sidebar and 0.8rem margin from 60em, then --ah-sidebar and the theme's 1.2rem
      margin from 76.25em. */
@@ -285,20 +293,19 @@
 }
 
 /* ---- Type ---- */
-/* 0.75rem is 15px at Zensical's default root size, a step under its 0.8rem: Geist's
-   x-height is taller than most faces', so it reads large at 16px. */
 .md-typeset {
-  font-size: 0.75rem;
+  font-size: var(--ah-text-body);
   line-height: 1.625;
 }
 /* Zensical sets tables, admonitions, and details at 0.64rem, which reads small beside
-   0.75rem body text. Raise them to 0.7rem: 14px at Zensical's default root size, the size
-   of the house and preview admonitions and the metadata strip. In rem, they still grow
-   with the body text on a wide screen. */
+   the body text, and the navigation and the table of contents at 0.7rem. */
 .md-typeset table:not([class]),
 .md-typeset .admonition,
 .md-typeset details {
-  font-size: 0.7rem;
+  font-size: var(--ah-text-small);
+}
+.md-nav {
+  font-size: var(--ah-text-nav);
 }
 .md-typeset h1,
 .md-typeset h2,
@@ -592,8 +599,8 @@
   color: var(--ah-brand);
 }
 .md-typeset .ah-hero p {
-  font-size: 17px;
-  line-height: 28px;
+  font-size: 19px;
+  line-height: 30px;
   color: var(--ah-ink-2);
   /* In em, not ch: in ch, the box would change width while the fallback draws, and
      the swap would rewrap the text. */
@@ -681,13 +688,13 @@
 }
 .md-typeset .ah-card h3 {
   margin: 0;
-  font-size: 18px;
-  line-height: 26px;
+  font-size: 20px;
+  line-height: 28px;
 }
 .md-typeset .ah-card p {
   margin: 0;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 26px;
   color: var(--ah-ink-2);
 }
 /* Ecosystem logos, on each card and under each section index's title. Never smaller
@@ -772,8 +779,8 @@
   background: var(--ah-surface);
   border: var(--ah-hairline) solid var(--ah-line);
   border-radius: var(--ah-radius-sm);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 26px;
   color: var(--ah-ink-2);
 }
 .ah-meta__item {
@@ -783,7 +790,7 @@
   gap: var(--ah-space-1) var(--ah-space-2);
 }
 .md-typeset .ah-meta code {
-  font: 400 13px/20px var(--ah-font-mono);
+  font: 400 14px/22px var(--ah-font-mono);
   color: var(--ah-ink);
 }
 
@@ -808,8 +815,8 @@
   border-left-width: var(--ah-tick);
   border-radius: var(--ah-radius-sm);
   box-shadow: none;
-  font-size: 14px;
-  line-height: 22px;
+  font-size: var(--ah-text-small);
+  line-height: 1.625;
 }
 .md-typeset .house > .admonition-title,
 .md-typeset .house > summary,

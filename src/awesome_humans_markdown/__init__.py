@@ -11,8 +11,9 @@ per level, and keeps any indentation past an item's content column.
 date_cells marks a table cell that holds only an ISO 8601 date with the ah-date class,
 which the theme keeps on one line. A browser otherwise breaks a date at its hyphens in
 a narrow column, as in a roster's decision log or the Woven table of house opinions.
-It also marks a cell that holds only an id in code, such as a house profile, with the
-ah-id class, which the theme keeps on one line for the same reason.
+It also marks a cell that holds only an id in code, such as a house profile, or only a
+link to one, as in a roster's id column, with the ah-id class, which the theme keeps on
+one line for the same reason.
 
 path_breaks lets a path in a table cell's link text, such as
 templates/projects/Example.Library.Tests.csproj in the Woven table, break after each
@@ -132,7 +133,7 @@ class ListIndentPreprocessor(Preprocessor):
 
 class DateCellTreeprocessor(Treeprocessor):
     """Add the ah-date class to each table cell whose whole text is an ISO 8601 date, and
-    the ah-id class to each that holds only an id in code."""
+    the ah-id class to each that holds only an id in code, or a link to one."""
 
     def run(self, root: etree.Element) -> None:
         for cell in root.iter("td"):
@@ -142,10 +143,26 @@ class DateCellTreeprocessor(Treeprocessor):
                 len(cell) == 1
                 and not (cell.text or "").strip()
                 and not (cell[0].tail or "").strip()
-                and cell[0].tag == "code"
-                and ID.fullmatch(self.code_text(cell[0]))
+                and (code := self.id_code(cell[0])) is not None
+                and ID.fullmatch(self.code_text(code))
             ):
                 cell.set("class", "ah-id")
+
+    def id_code(self, element: etree.Element) -> etree.Element | None:
+        """The inline code that is the whole of a cell's one element: the element itself,
+        or the only content of a link, as in a roster's id column, which links each id to
+        its notes."""
+        if element.tag == "code":
+            return element
+        if (
+            element.tag == "a"
+            and len(element) == 1
+            and not (element.text or "").strip()
+            and not (element[0].tail or "").strip()
+            and element[0].tag == "code"
+        ):
+            return element[0]
+        return None
 
     def code_text(self, code: etree.Element) -> str:
         """The text of inline code, which inlinehilite leaves in the HTML stash until after
