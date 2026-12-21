@@ -24,5 +24,5 @@
 id = "simon-mckenna"
 name = "Simon McKenna"
 kind = "person"
-ecosystems = ["dotnet"]
+ecosystems = ["dotnet", "rust"]
 approved = 2026-10-18
