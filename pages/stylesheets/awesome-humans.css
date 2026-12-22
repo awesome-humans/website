@@ -600,8 +600,8 @@ html {
 
   /* One underline for the home link and the tabs: at the bottom edge of the bar, as wide
      as the link's padded box. Every link holds the border, transparent until it shows, so
-     nothing moves. A hovered link has no line: a soft glow rises behind it from the
-     bar's edge, in --ah-glow. */
+     nothing moves. A hovered link draws it at half strength, under a soft glow in
+     --ah-glow that rises from the bar's edge. */
   .md-header__inner > .md-logo,
   .md-header .md-tabs__item .md-tabs__link {
     border-block: var(--ah-stripe) solid transparent;
@@ -632,6 +632,14 @@ html {
     --ah-glow: color-mix(in srgb, var(--ah-header-ink) 15%, transparent);
 
     opacity: 1;
+  }
+  .md-header__inner > .md-logo:not([aria-current]):hover,
+  .md-header .md-tabs__item:not(.md-tabs__item--active) .md-tabs__link:hover {
+    border-bottom-color: color-mix(
+      in srgb,
+      var(--ah-header-line) 50%,
+      transparent
+    );
   }
   /* Forced colours paint a transparent border, which would underline every link. A
      system colour is kept, so the resting border takes the bar's. */
