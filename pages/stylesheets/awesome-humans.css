@@ -478,46 +478,43 @@ html {
   outline-offset: 2px;
 }
 
-/* ---- The header bar's view transition ----
-   Between pages whose bars differ in colour, the new bar spreads over the old one in a
-   circle, from the point overrides/partials/head.js gives it. Only the bar is captured:
-   the page changes at once. Under reduced motion, or in a browser without cross-document
-   view transitions, so does the bar. */
+/* ---- The header bar's dissolve ----
+   overrides/partials/head.js adds ah-dissolve to the bar when the last page's bar had
+   another colour, --ah-from-bg. The bar starts in it, and this page's colour grows over
+   it as a halftone of dots, a finer echo of the hero's grid, until they join. The layer
+   sits under the bar's labels, so they change with the page and stay readable and
+   clickable. Under reduced motion the class does nothing. */
+@property --ah-dot {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
+  .md-header.ah-dissolve {
+    background-color: var(--ah-from-bg);
   }
-  :root {
-    view-transition-name: none;
-  }
-  .md-header {
-    view-transition-name: ah-header;
-  }
-  /* Clicks reach the page under the transition's layer. */
-  ::view-transition {
+  .md-header.ah-dissolve::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
     pointer-events: none;
+    background-color: var(--ah-header-bg);
+    mask-image: radial-gradient(
+      circle,
+      #000 var(--ah-dot),
+      transparent calc(var(--ah-dot) + 1px)
+    );
+    mask-size: var(--ah-space-3) var(--ah-space-3);
+    animation: ah-dissolve 550ms ease-in-out both;
   }
-  ::view-transition-group(ah-header),
-  ::view-transition-old(ah-header) {
-    animation: none;
-  }
-  ::view-transition-old(ah-header),
-  ::view-transition-new(ah-header) {
-    mix-blend-mode: normal;
-  }
-  ::view-transition-new(ah-header) {
-    animation: ah-spread 450ms ease-in-out both;
-  }
-  @keyframes ah-spread {
+  /* From nothing, to past half the tile's diagonal, where the dots join. */
+  @keyframes ah-dissolve {
     from {
-      clip-path: circle(0 at var(--ah-from-x, 0) var(--ah-from-y, 0));
+      --ah-dot: -1px;
     }
-    /* Without a measured reach, 150% of the bar's box reaches its far end from either
-       end, at any width. */
     to {
-      clip-path: circle(
-        var(--ah-reach, 150%) at var(--ah-from-x, 0) var(--ah-from-y, 0)
-      );
+      --ah-dot: 9px;
     }
   }
 }
