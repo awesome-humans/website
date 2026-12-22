@@ -145,6 +145,19 @@
   --ah-tick: 3px;
   --ah-stripe: 2px;
 
+  /* The header bar's height, the theme's own, then the search box on it: its fill, its
+     fill on hover and focus, and the hairline round its key hint. */
+  --ah-header-height: 2.4rem;
+  --ah-header-wash: rgb(0 0 0 / 18%);
+  --ah-header-wash-hover: rgb(0 0 0 / 28%);
+  --ah-header-hairline: rgb(255 255 255 / 45%);
+  /* The bar's insets: --ah-header-gap inside each link, and between the mark and the
+     name, and --ah-header-inset at each end of the row. They're in rem, unlike the
+     spacing scale's px, so they grow with the root as the page's grid and sidebar do, and
+     the logo stays lined up with the sidebar on a wide screen. */
+  --ah-header-gap: 0.6rem;
+  --ah-header-inset: 0.4rem;
+
   /* The home hero's heading, the site's one display size. */
   --ah-display: clamp(36px, 4.5vw, 56px);
   /* The text scale, in rem so it grows with the root on a wide screen. At Zensical's
@@ -154,10 +167,14 @@
   --ah-text-body: 0.85rem;
   --ah-text-small: 0.8rem;
   --ah-text-nav: 0.75rem;
+  /* The site name on the header bar, the theme's own title size. */
+  --ah-text-title: 0.9rem;
   /* How far the hero's dot grid reaches above the hero, over the theme's space above
      the content: the main area's 1.5rem margin, and the content's 0.7rem padding and
      0.4rem spacer. */
   --ah-hero-reach: 2.6rem;
+  /* How far from the pointer the hero's dots light. */
+  --ah-light-radius: 170px;
   /* The sidebar's width on a large screen, down from the theme's 12.1rem, and wide
      enough to keep a section title such as "Awesome humans" on one line. */
   --ah-sidebar: 11rem;
@@ -168,7 +185,9 @@
   --ah-toc-space-wide: calc(var(--ah-sidebar) + 1.2rem);
 }
 
+:root:has(> body[data-md-color-scheme="default"]),
 [data-md-color-scheme="default"] {
+  color-scheme: light;
   /* The page and its panels take a faint tint of the ecosystem accent, like the
      header's solid bar. */
   --ah-bg: color-mix(in srgb, var(--ah-eco) 3%, #ffffff);
@@ -177,8 +196,8 @@
   /* Code keeps the plain surface, which the theme's syntax colours are set against. */
   --ah-code: #f6f7f8;
   --ah-line: #e3e6ea;
-  /* The hero's dot grid: a step darker than a hairline. */
-  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 25%);
+  /* The hero's dot grid at rest: darker than a hairline, and all a touch screen sees. */
+  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 40%);
   --ah-ink: #0d1117;
   --ah-ink-2: #3b4450;
   --ah-muted: #5b6572;
@@ -199,16 +218,38 @@
   --ah-lane-reports: #8253ac;
   --ah-header-bg: var(--ah-eco);
   --ah-header-ink: #ffffff;
+  /* The bar's underline: its ink softened into its colour, as far as 3:1 against the
+     bar allows on every accent, since it alone marks the home link as current. */
+  --ah-header-line: color-mix(
+    in srgb,
+    var(--ah-header-ink) 63%,
+    var(--ah-header-bg)
+  );
+  /* A hovered link's line, at half the current one's strength, and the glow behind it.
+     The fade's glow along the whole bar is far fainter. */
+  --ah-header-line-hover: color-mix(
+    in srgb,
+    var(--ah-header-line) 50%,
+    transparent
+  );
+  --ah-header-glow: color-mix(in srgb, var(--ah-header-ink) 15%, transparent);
+  --ah-header-glow-fade: color-mix(
+    in srgb,
+    var(--ah-header-ink) 2.5%,
+    transparent
+  );
   --ah-header-shadow: 0 0 4px rgb(0 0 0 / 10%), 0 4px 8px rgb(0 0 0 / 20%);
 }
 
+:root:has(> body[data-md-color-scheme="slate"]),
 [data-md-color-scheme="slate"] {
+  color-scheme: dark;
   --ah-bg: color-mix(in srgb, var(--ah-eco) 2%, #0d1117);
   --ah-surface: color-mix(in srgb, var(--ah-eco) 2%, #151a21);
   --ah-raised: color-mix(in srgb, var(--ah-eco) 2%, #1c232c);
   --ah-code: #151a21;
   --ah-line: #2a323c;
-  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 25%);
+  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 40%);
   --ah-ink: #e8ecf0;
   --ah-ink-2: #c3cad2;
   --ah-muted: #8b95a1;
@@ -229,29 +270,66 @@
   --ah-lane-reports: #c9a5e9;
   --ah-header-bg: color-mix(in srgb, var(--ah-eco) 28%, var(--ah-bg));
   --ah-header-ink: var(--ah-ink);
+  /* As in light mode, at its own strength: dark bars leave room for a softer line. */
+  --ah-header-line: color-mix(
+    in srgb,
+    var(--ah-header-ink) 45%,
+    var(--ah-header-bg)
+  );
+  /* The same strengths as in light mode, for this scheme to tune on its own. */
+  --ah-header-line-hover: color-mix(
+    in srgb,
+    var(--ah-header-line) 50%,
+    transparent
+  );
+  --ah-header-glow: color-mix(in srgb, var(--ah-header-ink) 15%, transparent);
+  --ah-header-glow-fade: color-mix(
+    in srgb,
+    var(--ah-header-ink) 2.5%,
+    transparent
+  );
   /* A black shadow barely shows on a near-black page, so dark mode's is deeper. */
   --ah-header-shadow: 0 0 4px rgb(0 0 0 / 25%), 0 4px 10px rgb(0 0 0 / 45%);
 }
 
-/* The ecosystem accent. javascripts/ecosystem.js sets data-ecosystem on <html> from the
-   first path segment. A segment with no rule here, such as how-it-works, keeps brand. */
+/* The ecosystem accent. overrides/partials/head.js sets data-ecosystem on <html> from
+   the first path segment. A segment with no rule here, such as how-it-works, keeps brand. */
+:root,
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
+  /* The hero's lit dots: brand part of the way from the resting dot's colour. */
+  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 45%, var(--ah-grid));
 }
+:root[data-ecosystem="dotnet"],
 [data-ecosystem="dotnet"] [data-md-color-scheme],
 .ah-eco-dotnet {
   --ah-eco: var(--ah-dotnet);
 }
+:root[data-ecosystem="rust"],
 [data-ecosystem="rust"] [data-md-color-scheme],
 .ah-eco-rust {
   --ah-eco: var(--ah-rust);
 }
+:root[data-ecosystem="typescript"],
 [data-ecosystem="typescript"] [data-md-color-scheme],
 .ah-eco-typescript {
   --ah-eco: var(--ah-typescript);
 }
 .ah-eco-brand {
   --ah-eco: var(--ah-brand);
+}
+
+/* ---- The root: the reader's scheme, for the window's own scrollbar ----
+   The theme sets the scheme on body, so the token blocks above also match the root, by
+   what body holds, the manual toggle included. The scrollbar keeps the system's width.
+   The theme's scrollbar-gutter: stable keeps an empty strip on a page too short to
+   scroll, which the bar and the footer stop short of, so it's auto here. The cost:
+   content moves sideways by half a classic scrollbar's width between a page that scrolls
+   and one that doesn't. */
+html {
+  scrollbar-gutter: auto;
+  background-color: var(--ah-bg);
+  scrollbar-color: var(--ah-muted) var(--ah-surface);
 }
 
 /* ---- Tokens onto Zensical's variables ---- */
@@ -357,40 +435,17 @@
 
 /* ---- Header: a solid bar of the ecosystem accent, with a soft shadow below ----
    In dark mode the accent is a light tint, so the bar takes a deep shade of it instead,
-   with light ink. The tabs below it stay on bg, and only the active one is underlined,
-   in the accent. */
+   with light ink. Where the theme shows tabs, they sit in this bar. */
+/* Beside a scrollbar: overrides/partials/scrollbar.js sets --ah-scroll-gap on a page too
+   short to scroll, to the width a scrollbar would take, so the bar's controls sit where
+   they do on a page that scrolls. The bar itself still reaches the window's edge. */
 .md-header {
+  padding-right: var(--ah-scroll-gap, 0px);
   background-color: var(--ah-header-bg);
   color: var(--ah-header-ink);
   box-shadow: var(--ah-header-shadow);
 }
 .md-header__title {
-  font-weight: 600;
-}
-.md-tabs {
-  background-color: var(--ah-bg);
-  color: var(--ah-ink);
-  box-shadow: none;
-}
-/* A shorter row than the theme's 2.4rem, so the active underline sits closer to its
-   label. */
-.md-tabs__item {
-  height: 2rem;
-}
-.md-tabs__link {
-  margin-top: 0.6rem;
-  color: var(--ah-ink-2);
-  opacity: 1;
-}
-.md-tabs__link:hover,
-.md-tabs__link:focus {
-  color: var(--ah-brand);
-}
-.md-tabs__item--active {
-  border-bottom: var(--ah-stripe) solid var(--ah-eco);
-}
-.md-tabs__item--active .md-tabs__link {
-  color: var(--ah-eco);
   font-weight: 600;
 }
 /* The logo reversed out in the bar's ink, since its green would vanish on the brand
@@ -402,25 +457,58 @@
 @media screen and (min-width: 45em) {
   .md-header .md-search__button {
     color: var(--ah-header-ink);
-    background-color: rgb(0 0 0 / 18%);
+    background-color: var(--ah-header-wash);
   }
   .md-header .md-search__button:hover,
   .md-header .md-search__button:focus {
     color: var(--ah-header-ink);
-    background-color: rgb(0 0 0 / 28%);
+    background-color: var(--ah-header-wash-hover);
   }
   .md-header .md-search__button::before {
     background-color: var(--ah-header-ink);
   }
+  /* The theme's other shortcut for search, shown because it's the same on every system.
+     Its own hint, Ctrl+K or ⌘K, still works. */
   .md-header .md-search__button::after {
+    content: "/";
+    min-width: 1rem;
+    text-align: center;
     color: var(--ah-header-ink);
     background-color: transparent;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 45%);
+    box-shadow: inset 0 0 0 var(--ah-hairline) var(--ah-header-hairline);
   }
 }
 .md-header .md-header__button,
 .md-header .md-source {
   color: var(--ah-header-ink);
+}
+/* The repository link takes its name's width, in place of the theme's fixed 11.5rem,
+   which cuts the name off under a large minimum font size. It never shrinks: the tabs
+   scroll instead, and below their width the title gives way. */
+@media screen and (min-width: 60em) {
+  .md-header .md-header__source {
+    flex: none;
+    width: max-content;
+    max-width: none;
+  }
+  .md-header .md-source__repository {
+    max-width: none;
+  }
+}
+/* Every repository's name in one cell, so the link is as wide as the longest. A hidden
+   one takes its room, and screen readers skip it. source.html writes them. */
+.md-source__repository {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.md-source__repository > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.md-source__repository > .ah-repo--other {
+  visibility: hidden;
 }
 /* The brand-mark focus ring would vanish on the bar, so it takes the bar's ink. */
 .md-header .md-header__button:focus-visible,
@@ -428,6 +516,188 @@
 .md-header .md-source:focus-visible {
   outline: var(--ah-stripe) solid var(--ah-header-ink);
   outline-offset: 2px;
+}
+
+/* ---- The header bar's fade ----
+   overrides/partials/head.js adds ah-fade to the bar on arriving from a page whose bar had
+   another colour, --ah-from-bg, and it fades into this page's, with a far fainter
+   glow than the hover's along its bottom edge on the way. Only the bar's colour moves.
+   Under reduced motion the class does nothing. */
+@media (prefers-reduced-motion: no-preference) {
+  .md-header.ah-fade {
+    background-image: linear-gradient(to top, var(--ah-glow), transparent 40%);
+    animation: ah-fade 450ms ease-out;
+  }
+  @keyframes ah-fade {
+    from {
+      background-color: var(--ah-from-bg);
+    }
+    40% {
+      --ah-glow: var(--ah-header-glow-fade);
+    }
+  }
+}
+
+/* The colour of the glow behind a hovered link in the header bar. Registered so it can
+   fade in. */
+@property --ah-glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+/* ---- Navigation in the header bar, from the width the theme shows tabs at all ----
+   navigation.tabs.sticky in zensical.toml puts tabs.html inside the header, after
+   .md-header__inner. The header becomes one flex row, and the inner element gives up its
+   box, so the tabs sit between the home link and the controls. The tabs stay last in the
+   page's order, so the keyboard reaches them after the controls. Recheck header.html,
+   tabs.html, and these class names when Renovate bumps zensical. Below this width the
+   theme hides the tabs, and its drawer has them. */
+@media screen and (min-width: 76.25em) {
+  .md-header {
+    display: flex;
+    align-items: center;
+    min-height: var(--ah-header-height);
+    /* Lines the row up with the page's grid, 80rem wide at this width. */
+    padding-inline: calc(max(0px, (100% - 80rem) / 2) + var(--ah-header-inset));
+    /* As beside a scrollbar: centred in what it would leave, then moved in by it. */
+    padding-right: calc(
+      max(0px, (100% - var(--ah-scroll-gap, 0px) - 80rem) / 2) +
+        var(--ah-header-inset) + var(--ah-scroll-gap, 0px)
+    );
+  }
+  .md-header__inner {
+    display: contents;
+  }
+  .md-header__inner > * {
+    order: 2;
+  }
+  /* The logo link draws the site name too, from its aria-label, which the theme sets to
+     site_name, so mark and name are one link to the home page. The theme's title, and its
+     swap to the page's title on scroll, give way to it. */
+  .md-header__inner > .md-logo {
+    order: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ah-header-gap);
+    height: var(--ah-header-height);
+    margin: 0;
+    padding: 0 var(--ah-header-gap);
+  }
+  .md-header__inner > .md-logo::after {
+    content: attr(aria-label);
+    font-size: var(--ah-text-title);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .md-header__title {
+    display: none;
+  }
+  .md-header .md-tabs {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    background: transparent;
+    color: var(--ah-header-ink);
+    box-shadow: none;
+  }
+  .md-header .md-tabs > .md-grid {
+    max-width: none;
+    margin: 0;
+  }
+  .md-header .md-tabs__list {
+    margin: 0;
+    /* A focused tab scrolls clear of the theme's 48px fade at each end. */
+    scroll-padding-inline: var(--ah-space-12);
+  }
+  .md-header .md-tabs__item {
+    height: var(--ah-header-height);
+    padding: 0;
+    border: 0;
+  }
+  /* Home is the home link now, so the first tab, which merge_nav.py makes Home, goes.
+     The drawer keeps its Home entry. */
+  .md-header .md-tabs__item:first-child {
+    display: none;
+  }
+  .md-header .md-tabs__item .md-tabs__link {
+    align-items: center;
+    height: 100%;
+    margin: 0;
+    padding: 0 var(--ah-header-gap);
+    color: var(--ah-header-ink);
+    opacity: 1;
+  }
+  .md-header .md-tabs__item--active .md-tabs__link {
+    font-weight: 600;
+  }
+
+  /* One underline for the home link and the tabs: at the bottom edge of the bar, as wide
+     as the link's padded box. Every link holds the border, transparent until it shows, so
+     nothing moves. A hovered link draws it at half strength, under a soft glow in
+     --ah-glow that rises from the bar's edge. */
+  .md-header__inner > .md-logo,
+  .md-header .md-tabs__item .md-tabs__link {
+    border-block: var(--ah-stripe) solid transparent;
+    background-image: radial-gradient(
+      50% 65% at 50% 100%,
+      var(--ah-glow),
+      transparent
+    );
+    /* Or the glow's bright edge would tile into the transparent top border. */
+    background-repeat: no-repeat;
+    transition:
+      border-color 150ms,
+      --ah-glow 200ms;
+  }
+  /* overrides/partials/header-parsed.js marks the home link current on the home page. */
+  .md-header__inner > .md-logo[aria-current="page"],
+  .md-header .md-tabs__item--active .md-tabs__link {
+    border-bottom-color: var(--ah-header-line);
+  }
+  /* The ring sits inside the link: the tab list clips anything outside it, and the bar
+     has no room above or below. */
+  .md-header__inner > .md-logo:focus-visible,
+  .md-header .md-tabs__item .md-tabs__link:focus-visible {
+    outline: var(--ah-stripe) solid var(--ah-header-ink);
+    outline-offset: calc(-1 * var(--ah-stripe));
+  }
+
+  .md-header__inner > .md-logo:hover,
+  .md-header .md-tabs__item .md-tabs__link:hover {
+    --ah-glow: var(--ah-header-glow);
+
+    opacity: 1;
+  }
+  .md-header__inner > .md-logo:not([aria-current]):hover,
+  .md-header .md-tabs__item:not(.md-tabs__item--active) .md-tabs__link:hover {
+    border-bottom-color: var(--ah-header-line-hover);
+  }
+  /* Forced colours paint a transparent border, which would underline every link. A
+     system colour is kept, so the resting border takes the bar's. */
+  @media (forced-colors: active) {
+    .md-header__inner > .md-logo,
+    .md-header .md-tabs__item .md-tabs__link {
+      border-color: Canvas;
+      background-image: none;
+    }
+    .md-header__inner > .md-logo[aria-current="page"],
+    .md-header .md-tabs__item--active .md-tabs__link,
+    .md-header__inner > .md-logo:hover,
+    .md-header .md-tabs__item .md-tabs__link:hover {
+      border-bottom-color: CanvasText;
+    }
+  }
+  /* With no row under the bar, the sidebars and an anchor's target sit one row higher. */
+  .md-header--lifted ~ .md-container .md-sidebar {
+    top: var(--ah-header-height);
+  }
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: calc(var(--ah-header-height) + var(--ah-space-6));
+  }
 }
 
 /* ---- Navigation: the active page takes the ecosystem accent ---- */
@@ -454,7 +724,6 @@
    The header bar's controls take its ink instead, set with the header. */
 .md-typeset a:focus-visible,
 .md-nav__link:focus-visible,
-.md-tabs__link:focus-visible,
 .ah-btn:focus-visible,
 .ah-card:focus-visible,
 .ah-chip:focus-visible {
@@ -528,13 +797,28 @@
   initial-value: 0px;
 }
 
+/* The pointer's place in the hero's lit layer, which javascripts/hero.js sets. Registered
+   as lengths so the layer can ease them. */
+@property --ah-light-x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ah-light-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 /* Hero: the home banner. No box: a display heading on the page itself, over a dot grid
    like graph paper, and a hairline under it. The grid is the site's one texture, in
-   --ah-grid. It and the hairline run out to the window's edges, from under the tabs,
+   --ah-grid. It and the hairline run out to the window's edges, from under the header,
    and the theme's overflow-x: hidden on html stops them widening the page. The grid
    fades out from the hero's centre: the box runs 100vw past the hero on each side, so
    its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
-   half the window's width each way and a little past the box's top and bottom. */
+   half the window's width each way and a little past the box's top and bottom. Under a
+   hovering pointer, the fade drifts towards it, and a second layer of dots in brand
+   green shows around it, each over one of the grid's own. */
 .md-typeset .ah-hero {
   position: relative;
   isolation: isolate;
@@ -569,6 +853,52 @@
     #000 40%,
     transparent 100%
   );
+}
+/* The lit dots, each over one of the grid's own and a little larger. */
+.md-typeset .ah-hero__light {
+  position: absolute;
+  top: calc(-1 * var(--ah-hero-reach));
+  right: -100vw;
+  bottom: 0;
+  left: -100vw;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle,
+    var(--ah-grid-lit) 1.6px,
+    transparent 1.6px
+  );
+  background-position: 100vw 0;
+  background-size: var(--ah-space-6) var(--ah-space-6);
+  mask-image: radial-gradient(
+    circle var(--ah-light-radius) at var(--ah-light-x) var(--ah-light-y),
+    #000 45%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition:
+    opacity 300ms,
+    --ah-light-x 120ms ease-out,
+    --ah-light-y 120ms ease-out;
+}
+.md-typeset .ah-hero__light--on {
+  opacity: 1;
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .md-typeset .ah-hero__light {
+    display: none;
+  }
+}
+/* A halo of the page's colour keeps the dots off the letters: a copy of each letter
+   --ah-stripe to each side, and a soft one behind. */
+.md-typeset .ah-hero h1,
+.md-typeset .ah-hero p {
+  text-shadow:
+    var(--ah-stripe) 0 var(--ah-stripe) var(--ah-bg),
+    calc(-1 * var(--ah-stripe)) 0 var(--ah-stripe) var(--ah-bg),
+    0 var(--ah-stripe) var(--ah-stripe) var(--ah-bg),
+    0 calc(-1 * var(--ah-stripe)) var(--ah-stripe) var(--ah-bg),
+    0 0 var(--ah-space-2) var(--ah-bg);
 }
 .md-typeset .ah-hero::after {
   bottom: 0;
@@ -660,7 +990,10 @@
   color: var(--ah-brand);
 }
 
-/* Ecosystem cards */
+/* Ecosystem cards: the logo beside the name, the scope, and a link label pinned to the
+   bottom. A linked card fades in a diagonal wash of its accent on hover and keyboard
+   focus, the site's one gradient besides the hero's grid. A card coming soon is no link,
+   so it has neither label nor wash. */
 .md-typeset .ah-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -668,11 +1001,13 @@
   margin: var(--ah-space-4) 0 var(--ah-space-6);
 }
 .md-typeset .ah-card {
-  display: grid;
-  gap: var(--ah-space-2);
-  align-content: start;
-  justify-items: start;
-  padding: var(--ah-space-4);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ah-space-4);
+  padding: var(--ah-space-6);
   border: var(--ah-hairline) solid var(--ah-line);
   border-top: var(--ah-tick) solid var(--ah-eco, var(--ah-line));
   border-radius: var(--ah-radius-sm);
@@ -681,10 +1016,35 @@
   text-decoration: none;
   transition: border-color 150ms;
 }
-.md-typeset a.ah-card:hover {
+.md-typeset a.ah-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ah-eco) 7%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.md-typeset a.ah-card:hover,
+.md-typeset a.ah-card:focus-visible {
   border-color: var(--ah-eco);
-  border-top-color: var(--ah-eco);
   color: var(--ah-ink);
+}
+.md-typeset a.ah-card:focus {
+  color: var(--ah-ink);
+}
+.md-typeset a.ah-card:hover::before,
+.md-typeset a.ah-card:focus-visible::before {
+  opacity: 1;
+}
+.md-typeset .ah-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--ah-space-4);
 }
 .md-typeset .ah-card h3 {
   margin: 0;
@@ -696,6 +1056,14 @@
   font-size: 16px;
   line-height: 26px;
   color: var(--ah-ink-2);
+}
+.md-typeset .ah-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ah-space-2);
+  margin-top: auto;
+  font: 500 14px/22px var(--ah-font-sans);
+  color: var(--ah-eco);
 }
 /* Ecosystem logos, on each card and under each section index's title. Never smaller
    than 50px, the .NET style guide's minimum on screen, and with clear space at least the
@@ -944,7 +1312,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
   }
 }

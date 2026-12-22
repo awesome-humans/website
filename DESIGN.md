@@ -7,10 +7,10 @@ The brand is crisp and technical: a reference you trust because every claim is c
 ## Colour
 
 - **Build the page from neutrals.** Set `--ah-ink` on `--ah-bg`. Use `--ah-surface` for the metadata strip, `--ah-code` for code blocks, and `--ah-line` for hairline borders. A border that has a meaning takes that meaning's colour: a state chip's border takes its state's colour, a house note's takes `--ah-house`, and a preview note's takes `--ah-muted`.
-- **Green is the one brand hue.** `--ah-brand` is for links, the fresh state, the hero kicker, and the full stop that ends the hero's heading. A button is `--ah-ink` on `--ah-bg` inside a hairline, and turns `--ah-brand` on hover: no button has a brand fill. Text on a brand fill, where the theme draws one, is `--ah-on-brand`. `--ah-brand-mark` is for the logo, the focus ring, and large graphics only.
-- **Each section has one accent.** An ecosystem's section takes its own token, such as `--ah-dotnet`, and every other page takes `--ah-brand`. `pages/javascripts/ecosystem.js` sets it from the URL, as `--ah-eco`.
+- **Green is the one brand hue.** `--ah-brand` is for links, the fresh state, the hero kicker, and the full stop that ends the hero's heading. A button is `--ah-ink` on `--ah-bg` inside a hairline, and turns `--ah-brand` on hover: no button has a brand fill. Text on a brand fill, where the theme draws one, is `--ah-on-brand`. `--ah-brand` also tints the hero's dots under the pointer. `--ah-brand-mark` is for the logo, the focus ring, and large graphics only.
+- **Each section has one accent.** An ecosystem's section takes its own token, such as `--ah-dotnet`, and every other page takes `--ah-brand`. `overrides/partials/head.js` sets it from the URL, as `--ah-eco`.
 - **The accent fills the header bar and tints the page.** The bar is `--ah-header-bg` with `--ah-header-ink` on it: the accent itself in light mode, and the accent mixed into `--ah-bg` in dark mode. The accent also tints `--ah-bg`, `--ah-surface`, and `--ah-raised`, faintly in light mode and fainter still in dark mode. Code blocks keep the plain `--ah-code`, because the syntax colours are set against it.
-- **Otherwise the accent appears in five places only:** the active tab's underline, the page title with the tick under it, the active navigation link, the ecosystem chip, and an ecosystem card's top rule and hover border. Never use an ecosystem colour for links, body text, or the logo.
+- **Otherwise the accent appears in four places only:** the tick under the page title, the active navigation link, the ecosystem chip, and an ecosystem card. A card takes it on its top rule, its border on hover and focus, its link label, and the wash behind it. Never use an ecosystem colour for any other link, for body text, or for the logo.
 - **States always have a word as well as a colour.** `--ah-house` marks a house profile's opinions and the ageing state. `--ah-stale` marks stale content and "Before" code. Each has a `-tint` token, such as `--ah-house-tint`, for the background behind it.
 
 ## Diagrams
@@ -27,11 +27,11 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 ## Space and shape
 
-- **Space on the one scale,** from `--ah-space-1` to `--ah-space-12`, in even steps.
+- **Space on the one scale,** from `--ah-space-1` to `--ah-space-12`, in even steps. The header bar's insets are the one exception: `--ah-header-gap` and `--ah-header-inset` are in rem, so they grow with the root as the page's grid and sidebar do, and the logo stays lined up with the sidebar on a wide screen.
 - **Keep corners tight.** Use `--ah-radius-xs` for chips, and `--ah-radius-sm` for code, cards, notes, and buttons. The hero has no box, so it has no corners.
 - **Keep the home page in an inner page's column.** It hides its table of contents, and keeps the space the table takes, `--ah-toc-space` or `--ah-toc-space-wide` by width, so its content lines up with every other page's.
-- **Build structure from borders, not shadows.** Use `--ah-hairline` borders on `--ah-line`. Only two heavier rules exist. `--ah-tick` draws the tick under the page title, a card's top rule, and the left edge of a house or preview note. `--ah-stripe` draws the tab underline and the focus ring.
-- **The header bar is the one element with a shadow.** It lifts off the page with `--ah-header-shadow`, which is deeper in dark mode because a light shadow doesn't show on a near-black page. Nothing else casts a shadow. The search button's key hint draws its hairline with an inset `box-shadow`, which is a border, not a shadow.
+- **Build structure from borders, not shadows.** Use `--ah-hairline` borders on `--ah-line`. Only two heavier rules exist. `--ah-tick` draws the tick under the page title, a card's top rule, and the left edge of a house or preview note. `--ah-stripe` draws the header bar's underline and the focus ring.
+- **The header bar is the one element with a shadow.** It lifts off the page with `--ah-header-shadow`, which is deeper in dark mode because a light shadow doesn't show on a near-black page. Nothing else casts a shadow. The hero's heading and text take a halo of `--ah-bg`, which hides the dots next to their letters and lifts nothing. The search button's key hint draws its hairline with an inset `box-shadow`, which is a border, not a shadow.
 
 ## Logo and icons
 
@@ -39,18 +39,27 @@ The brand is crisp and technical: a reference you trust because every claim is c
 - **On the header bar, reverse the mark out in white,** in both themes. Its green would disappear on the green bar of a page outside an ecosystem.
 - **Use Zensical's bundled Lucide icons** (`lucide/...`) at 16px to 20px in `--ah-ink-2`, stroke style only. The header's repository link is the one exception: it shows Git's own logo, `fontawesome/brands/git-alt`, which `zensical.toml` sets as `icon.repo`. The mark's brackets can appear as the literal text `[ ]` in the hero kicker. Don't build other icons from them.
 
+## Header
+
+- **Where the theme shows tabs, they sit in the header bar,** beside the home link, with no row under it. The bar is `--ah-header-height` tall, and doesn't swap the site name for the page's title on scroll. Below that width the theme's drawer holds the navigation.
+- **The mark and the name are one link to the home page,** which is marked as the current page there. It stands in for a Home tab. The drawer keeps its Home entry.
+- **One underline serves the home link and the tabs.** It's `--ah-stripe` thick in `--ah-header-line`, the bar's ink mixed into its colour, as soft as a contrast of 3:1 against the bar allows on every accent. It sits at the bottom edge of the bar, as wide as the link's padded box, and it moves nothing when it shows. The current link draws it. A hovered link draws it at half strength, in `--ah-header-line-hover`, with a soft glow of the bar's ink, `--ah-header-glow`, rising from the bottom edge behind the label. The active tab is set at weight 600. No link in the bar underlines its text.
+- **The repository link shows the whole name,** and is as wide as the longest repository's name on every page, ending at `--ah-header-inset`. The tabs scroll to make room for it.
+- **The search box and the light and dark toggle stay put from page to page.** Anything that only some pages show, such as the house picker, sits on the tabs' side of the toggle, so the tabs give up the room. Where a scrollbar takes width, a page too short to scroll insets the bar's right side by that width, so they sit where they do beside one.
+
 ## Imagery
 
 - **The site shows no photographs,** and [AGENTS.md](AGENTS.md) forbids committing a portrait. Credit people by name and link their work instead.
-- **No stock imagery, illustrations, or gradients.** The only images are the mark and each ecosystem's own logo, from [`pages/assets/ecosystems/`](pages/assets/ecosystems).
-- **The hero's dot grid is the one texture.** It's drawn in `--ah-grid`, a step darker than a hairline, like graph paper, behind the home page's hero only. It runs the window's full width, from under the tabs, `--ah-hero-reach` above the hero, to a full-width hairline, and fades out from its centre towards the window's edges. A gradient draws it, and nothing else uses one.
+- **No stock imagery or illustrations.** The only images are the mark and each ecosystem's own logo, from [`pages/assets/ecosystems/`](pages/assets/ecosystems).
+- **Only three things draw a gradient:** the hero's dot grid, the glow in the header bar, behind a hovered link and along the bar as its colour fades, and an ecosystem card's wash, a diagonal fade of its accent, faint enough that the card's text and link keep a contrast of 4.5:1 or better. No other surface takes one.
+- **The hero's dot grid is the one texture.** At rest it's drawn in `--ah-grid`, darker than a hairline, like graph paper, behind the home page's hero only. It runs the window's full width, from under the header bar, `--ah-hero-reach` above the hero, to a full-width hairline, and fades out from its centre towards the window's edges. Under a hovering pointer, the fade drifts a little towards it, and the dots within `--ah-light-radius` of it light in `--ah-grid-lit`, brand mixed into the resting dot's colour, a little larger, fading out to the edge. It's the grid's one other colour, and no other surface takes it. Gradients draw both.
 - **Show an ecosystem's logo as its owner supplies it,** on its card and under its section's title. Never draw it smaller than the stylesheet's `.ah-eco-logo` size, and swap to its `-dark` copy in dark mode when it has one.
 
 ## Interaction
 
-- **Animate only colour and border changes on hover,** and keep the transition short. Nothing animates on load, and the stylesheet turns transitions off under `prefers-reduced-motion`. The one exception is the hero's dot grid, whose fade drifts a little towards the pointer, eased, on a device with a hovering pointer. It stays centred on a touch screen and under `prefers-reduced-motion`.
-- **Show focus as a solid `--ah-brand-mark` outline,** as thick as `--ah-stripe` and set slightly off the element, at a contrast of 3:1 or better on every surface in both themes. On the header bar, where the mark's green falls below 3:1, every control takes a `--ah-header-ink` outline instead, the house picker included.
-- **Follow the system's colour scheme, with a manual toggle.** Light mode is Zensical's `default` scheme, and dark mode is its `slate` scheme.
+- **Animate only colour and border changes on hover,** and keep the transition short. Nothing but the header's fade animates on load, and the stylesheet turns transitions off under `prefers-reduced-motion`. There are three exceptions. Arriving from a page whose header bar had another colour, the bar fades from that colour into this one's, on load, with a far fainter glow than the hover's, `--ah-header-glow-fade`, along its bottom edge on the way. Only the bar's colour moves, its labels and the page change at once, and nothing moves under `prefers-reduced-motion`. A linked ecosystem card's wash fades in on hover and keyboard focus. The hero's dot grid answers a hovering pointer: its fade drifts a little towards the pointer, eased, and the dots near the pointer light and follow it, fading away when it leaves the hero. A touch screen, and a reader who asks for reduced motion, see only the grid at rest, its fade centred.
+- **Show focus as a solid `--ah-brand-mark` outline,** as thick as `--ah-stripe` and set slightly off the element, at a contrast of 3:1 or better on every surface in both themes. On the header bar, where the mark's green falls below 3:1, every control takes a `--ah-header-ink` outline instead, the house picker included. The home link and the tabs draw that outline just inside their edges, because the tab list clips anything outside it.
+- **Follow the system's colour scheme, with a manual toggle.** Light mode is Zensical's `default` scheme, and dark mode is its `slate` scheme. The root follows the reader's choice too, so the window's scrollbar matches the page: a `--ah-muted` thumb on a `--ah-surface` track, at the system's width. No space is reserved for it on a page that doesn't scroll, so the header bar and the footer run the window's full width.
 
 ## Content in the interface
 

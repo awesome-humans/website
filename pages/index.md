@@ -6,6 +6,7 @@ hide:
 <!-- The hero and the ecosystem cards are the stylesheet's ah-hero and ah-card components,
      written as HTML. The hero's h1 is the page title and ends with a full stop, which
      ah-hero__stop sets in brand green, after ah-hero__dim steps its second phrase back.
+     Each card holds its logo beside its name, its scope, and, when live, a link label.
      The page hides its table of contents, and the stylesheet keeps the space the table takes.
      scripts/stage.py replaces each marker from ecosystems.toml. -->
 <!-- markdownlint-disable MD026 MD033 MD041 -->
@@ -25,7 +26,7 @@ distilled, opinionated guidance, thanks to awesome humans.
 
 </section>
 
-This project documents current best practice in code and updates it as ecosystems evolve. Opinions come from awesome humans: people and publications with at least two years of accurate, independent writing on the subject. Every opinion states its recommendation first, cites its sources, and targets the latest released versions.
+This project documents current best practice and updates it as ecosystems evolve. Opinions come from awesome humans: people and publications with at least two years of accurate, independent writing on the subject. Every opinion states its recommendation first, cites its sources, and targets the latest released versions.
 
 **Agents:** Fetch [`/llms.txt`](llms.txt) and every file it links as raw text. It links every ecosystem's opinions, templates, and skills.
 

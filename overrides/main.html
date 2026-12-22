@@ -8,4 +8,25 @@ describedby, because alternate means a Markdown copy of this page. -#} {% block 
   title="llms.txt"
   href="{{ 'llms.txt' | url }}"
 />
+{#- The accent, and the header bar's fade. Inline, so it costs no request, and in
+<head>, so it runs before the first frame. rel="expect" holds that frame until the
+content is parsed, so pagereveal finds the bar, and the bar knows whether the page
+scrolls before it first shows. -#}
+<link rel="expect" href="#ah-content-parsed" blocking="render" />
+<script>
+  {% include "partials/head.js" %}
+</script>
+{% endblock %}
+{% block header %}
+{{ super() }}
+<script id="ah-header-parsed">
+  {% include "partials/header-parsed.js" %}
+</script>
+{% endblock %}
+{#- Before the theme's scripts, so the first frame doesn't wait for them. -#}
+{% block scripts %}
+<script id="ah-content-parsed">
+  {% include "partials/scrollbar.js" %}
+</script>
+{{ super() }}
 {% endblock %}

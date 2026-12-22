@@ -26,8 +26,6 @@ to preview an ecosystem change before pushing it. Then it:
 - Fills the home page's ecosystem cards and the hero's Browse buttons from
   ecosystems.toml, and adds each ecosystem's logo to its card and its section index.
 - Draws the diagrams on How it works from diagrams.py.
-- Writes javascripts/repositories.js, which points the header's repository link at each
-  ecosystem's repository under its /<id>/ pages.
 - Writes javascripts/houses.js, which lists the staged profiles for the header's picker.
 
 fetch and stage cover every live ecosystem, and the one the PREVIEW_ECOSYSTEM
@@ -242,7 +240,6 @@ def stage(ecosystems: list[Ecosystem], local: dict[str, str]) -> int:
         write_buttons(errors)
         write_section_logos(ecosystems)
         write_diagrams(errors)
-        write_repositories(ecosystems)
         write_houses(staged)
     return report(errors)
 
@@ -286,11 +283,19 @@ def write_houses(staged: dict[str, list[str]]) -> None:
     )
 
 
+# Lucide's arrow-right, after a card's link label. Decorative, so hidden from readers.
+ARROW = (
+    '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+)
+
+
 def write_cards(errors: list[str]) -> None:
-    """Replace the home page's marker with a card per ecosystem, as an ah-card:
-    a link for a live one, and a muted card for one coming soon. Only
-    a coming-soon card has a chip, which says so in words, so the state doesn't rest on
-    colour alone."""
+    """Replace the home page's marker with a card per ecosystem, as an ah-card: the logo
+    beside the name, then the scope. A live one is one link, which ends in a "Browse" label.
+    One coming soon is a muted card with no link or label, and only it has a chip, which
+    says so in words, so the state doesn't rest on colour alone."""
     path = DOCS / "index.md"
     text = path.read_text(encoding="utf-8")
     if text.count(CARDS_MARKER) != 1:
@@ -300,17 +305,18 @@ def write_cards(errors: list[str]) -> None:
     cards = []
     for ecosystem in registry():
         name, scope = escape(ecosystem.name), escape(ecosystem.scope)
-        logo = logo_html(ecosystem.id, "")
+        head = f'<div class="ah-card__head">{logo_html(ecosystem.id, "")}<h3>{name}</h3></div>'
         if ecosystem.status == "live":
             cards.append(
                 f'<a class="ah-card ah-eco-{ecosystem.id}" href="{ecosystem.id}/">'
-                f"{logo}<h3>{name}</h3><p>{scope}</p></a>"
+                f"{head}<p>{scope}</p>"
+                f'<span class="ah-card__go">Browse {name}{ARROW}</span></a>'
             )
         else:
             cards.append(
                 f'<div class="ah-card ah-card--soon ah-eco-{ecosystem.id}">'
                 f'<span class="ah-chip ah-chip--eco ah-chip--dot">next</span>'
-                f"{logo}<h3>{name}</h3><p>{scope}</p></div>"
+                f"{head}<p>{scope}</p></div>"
             )
     block = '<div class="ah-cards">\n' + "\n".join(cards) + "\n</div>"
     path.write_text(text.replace(CARDS_MARKER, block), encoding="utf-8")
@@ -379,17 +385,6 @@ def write_diagrams(errors: list[str]) -> None:
     if count == 0:
         errors.append(f"{PAGES / DIAGRAM_PAGE}: expected a <!-- diagram: <name> --> line")
     path.write_text(text, encoding="utf-8")
-
-
-def write_repositories(ecosystems: list[Ecosystem]) -> None:
-    """Write each live ecosystem's repository for javascripts/ecosystem.js, which loads after
-    this file and before the theme reads the header's repository link."""
-    repositories = {ecosystem.id: ecosystem.repository for ecosystem in ecosystems}
-    (DOCS / "javascripts" / "repositories.js").write_text(
-        "// Written by scripts/stage.py from ecosystems.toml. javascripts/ecosystem.js reads it.\n"
-        f"window.ahRepositories = {json.dumps(repositories)};\n",
-        encoding="utf-8",
-    )
 
 
 def absolute_links(page: str, text: str, site_url: str) -> str:

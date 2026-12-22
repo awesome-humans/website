@@ -1,9 +1,11 @@
-// Draws the home hero's dot grid a little towards the pointer. Sets --ah-grid-x and
-// --ah-grid-y on .ah-hero, the offset of the grid's fade from the hero's centre, at a
-// sixth of the pointer's distance from that centre and no more than MAX_X or MAX_Y.
-// stylesheets/awesome-humans.css eases each change, so the fade trails the pointer.
-// A device with no hovering pointer, such as a phone, and a reader who asks for reduced
-// motion keep the fade centred.
+// Moves the home hero's dot grid with a hovering pointer, in two ways that
+// stylesheets/awesome-humans.css eases. The grid's fade drifts towards the pointer: this
+// sets --ah-grid-x and --ah-grid-y on .ah-hero, the offset of the fade from the hero's
+// centre, at a sixth of the pointer's distance from that centre and no more than MAX_X
+// or MAX_Y. And the dots near the pointer light: this adds a layer of them, and sets
+// --ah-light-x and --ah-light-y on it, the pointer's place in that layer. Only the fade
+// and the light move, never a dot, so the two layers stay in line. A device with no
+// hovering pointer, and a reader who asks for reduced motion, see the grid at rest.
 // A block, so these names stay out of the global scope, which the theme's own scripts
 // share. The helpers are arrow functions, because a function declaration in a block
 // still reaches the global scope in a classic script.
@@ -18,12 +20,20 @@
 
   const clamp = (value, max) => Math.max(-max, Math.min(max, value));
 
-  const place = (x, y) => {
-    hero.style.setProperty("--ah-grid-x", `${Math.round(x)}px`);
-    hero.style.setProperty("--ah-grid-y", `${Math.round(y)}px`);
-  };
-
   if (hero) {
+    const light = document.createElement("div");
+    light.className = "ah-hero__light";
+    light.setAttribute("aria-hidden", "true");
+    hero.append(light);
+
+    const set = (element, name, value) => {
+      element.style.setProperty(name, `${Math.round(value)}px`);
+    };
+    const drift = (x, y) => {
+      set(hero, "--ah-grid-x", x);
+      set(hero, "--ah-grid-y", y);
+    };
+
     let frame = 0;
     let pointerX = 0;
     let pointerY = 0;
@@ -31,6 +41,9 @@
     addEventListener(
       "pointermove",
       (event) => {
+        if (event.pointerType === "touch") {
+          return;
+        }
         pointerX = event.clientX;
         pointerY = event.clientY;
         if (frame || !tracking.matches) {
@@ -43,21 +56,30 @@
             return;
           }
           const box = hero.getBoundingClientRect();
-          place(
+          drift(
             clamp((pointerX - (box.left + box.width / 2)) * FOLLOW, MAX_X),
             clamp((pointerY - (box.top + box.height / 2)) * FOLLOW, MAX_Y),
           );
+          // The layer spans the window, so only the pointer's height can leave it.
+          const lit = light.getBoundingClientRect();
+          const over = pointerY >= lit.top && pointerY <= lit.bottom;
+          light.classList.toggle("ah-hero__light--on", over);
+          if (over) {
+            set(light, "--ah-light-x", pointerX - lit.left);
+            set(light, "--ah-light-y", pointerY - lit.top);
+          }
         });
       },
       { passive: true },
     );
 
-    // Back to the centre when the pointer leaves the window, or tracking stops. Cancel
-    // a queued frame first, or it would move the fade off centre again after the reset.
+    // The fade goes back to the centre, and the light goes out, when the pointer leaves
+    // the window or tracking stops. Cancel a queued frame first, or it would undo this.
     const reset = () => {
       cancelAnimationFrame(frame);
       frame = 0;
-      place(0, 0);
+      drift(0, 0);
+      light.classList.remove("ah-hero__light--on");
     };
     document.documentElement.addEventListener("mouseleave", reset);
     tracking.addEventListener("change", reset);

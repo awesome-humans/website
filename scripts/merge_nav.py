@@ -9,13 +9,14 @@
 Run it after stage.py. The navigation is the site's own pages, then each built
 ecosystem's section under its name from ecosystems.toml, in registry order. Each
 section's paths gain the ecosystem's directory as a prefix. zensical.toml stays the
-base configuration, and the copy in build/ adds only the nav, so Zensical then
-builds from build/:
+base configuration, and the copy in build/ adds only the nav and each built
+ecosystem's repository, so Zensical then builds from build/:
 
     uv run zensical build --strict -f build/zensical.toml
 
 Exit codes: 0 written, 1 a nav.json is missing, invalid, or names a page that
-wasn't staged, 2 not run from the repository root.
+wasn't staged, or zensical.toml has a nav or a [project.extra] of its own, 2 not run
+from the repository root.
 """
 
 import json
@@ -79,8 +80,13 @@ def main() -> int:
 
     config = SITE_CONFIG.read_text(encoding="utf-8")
     with SITE_CONFIG.open("rb") as file:
-        if "nav" in tomllib.load(file)["project"]:
-            errors.append(f"{SITE_CONFIG}: has a nav of its own. merge_nav.py writes the navigation, so remove it")
+        project = tomllib.load(file)["project"]
+    if "nav" in project:
+        errors.append(f"{SITE_CONFIG}: has a nav of its own. merge_nav.py writes the navigation, so remove it")
+    if "extra" in project:
+        errors.append(
+            f"{SITE_CONFIG}: has a [project.extra] table. merge_nav.py writes that table, so add the keys there"
+        )
 
     table = "[project]\n"
     if table not in config:
@@ -90,6 +96,12 @@ def main() -> int:
 
     entries = ",\n  ".join(toml(item) for item in nav)
     merged = config.replace(table, f"{table}nav = [\n  {entries},\n]\n", 1)
+    # For overrides/partials/source.html, which gives each ecosystem's pages a link to its
+    # repository, as wide as the longest of the names.
+    repositories = ", ".join(
+        f"{{ id = {json.dumps(ecosystem.id)}, name = {json.dumps(ecosystem.repository)} }}" for ecosystem in built()
+    )
+    merged += f"\n[project.extra]\nrepositories = [{repositories}]\n"
 
     # Parse the result, so a quoting mistake fails here instead of in Zensical.
     if tomllib.loads(merged)["project"]["nav"] != nav:
