@@ -181,7 +181,9 @@
   --ah-toc-space-wide: calc(var(--ah-sidebar) + 1.2rem);
 }
 
+:root:has(> body[data-md-color-scheme="default"]),
 [data-md-color-scheme="default"] {
+  color-scheme: light;
   /* The page and its panels take a faint tint of the ecosystem accent, like the
      header's solid bar. */
   --ah-bg: color-mix(in srgb, var(--ah-eco) 3%, #ffffff);
@@ -222,7 +224,9 @@
   --ah-header-shadow: 0 0 4px rgb(0 0 0 / 10%), 0 4px 8px rgb(0 0 0 / 20%);
 }
 
+:root:has(> body[data-md-color-scheme="slate"]),
 [data-md-color-scheme="slate"] {
+  color-scheme: dark;
   --ah-bg: color-mix(in srgb, var(--ah-eco) 2%, #0d1117);
   --ah-surface: color-mix(in srgb, var(--ah-eco) 2%, #151a21);
   --ah-raised: color-mix(in srgb, var(--ah-eco) 2%, #1c232c);
@@ -261,23 +265,35 @@
 
 /* The ecosystem accent. javascripts/ecosystem.js sets data-ecosystem on <html> from the
    first path segment. A segment with no rule here, such as how-it-works, keeps brand. */
+:root,
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
 }
+:root[data-ecosystem="dotnet"],
 [data-ecosystem="dotnet"] [data-md-color-scheme],
 .ah-eco-dotnet {
   --ah-eco: var(--ah-dotnet);
 }
+:root[data-ecosystem="rust"],
 [data-ecosystem="rust"] [data-md-color-scheme],
 .ah-eco-rust {
   --ah-eco: var(--ah-rust);
 }
+:root[data-ecosystem="typescript"],
 [data-ecosystem="typescript"] [data-md-color-scheme],
 .ah-eco-typescript {
   --ah-eco: var(--ah-typescript);
 }
 .ah-eco-brand {
   --ah-eco: var(--ah-brand);
+}
+
+/* ---- The root: the reader's scheme, for the window's own scrollbar ----
+   The theme sets the scheme on body, so the token blocks above also match the root, by
+   what body holds, the manual toggle included. The scrollbar keeps the system's width. */
+html {
+  background-color: var(--ah-bg);
+  scrollbar-color: var(--ah-muted) var(--ah-surface);
 }
 
 /* ---- Tokens onto Zensical's variables ---- */
@@ -420,6 +436,19 @@
 .md-header .md-header__button,
 .md-header .md-source {
   color: var(--ah-header-ink);
+}
+/* The repository link takes its name's width, in place of the theme's fixed 11.5rem,
+   which cuts the name off under a large minimum font size. It never shrinks: the tabs
+   scroll instead, and below their width the title gives way. */
+@media screen and (min-width: 60em) {
+  .md-header .md-header__source {
+    flex: none;
+    width: max-content;
+    max-width: none;
+  }
+  .md-header .md-source__repository {
+    max-width: none;
+  }
 }
 /* The brand-mark focus ring would vanish on the bar, so it takes the bar's ink. */
 .md-header .md-header__button:focus-visible,

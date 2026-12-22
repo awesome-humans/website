@@ -44,6 +44,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 - **Where the theme shows tabs, they sit in the header bar,** beside the home link, with no row under it. The bar is `--ah-header-height` tall, and doesn't swap the site name for the page's title on scroll. Below that width the theme's drawer holds the navigation.
 - **The mark and the name are one link to the home page,** which is marked as the current page there. It stands in for a Home tab. The drawer keeps its Home entry.
 - **One underline serves the home link and the tabs.** It's `--ah-stripe` thick in `--ah-header-line`, the bar's ink mixed into its colour, as soft as a contrast of 3:1 against the bar allows on every accent. It sits at the bottom edge of the bar, as wide as the link's padded box, and it moves nothing when it shows. The current link and a hovered one both draw it. A hovered link also takes `--ah-header-wash` behind it, and the active tab is set at weight 600. No link in the bar underlines its text.
+- **The repository link shows the whole name,** at the width of its text, ending at `--ah-header-inset`. The tabs scroll to make room for it.
 
 ## Imagery
 
@@ -57,7 +58,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 - **Animate only colour and border changes on hover,** and keep the transition short. Nothing animates on load, and the stylesheet turns transitions off under `prefers-reduced-motion`. There are two exceptions. A linked ecosystem card's wash fades in on hover and keyboard focus. The hero's dot grid has a fade that drifts a little towards the pointer, eased, on a device with a hovering pointer. It stays centred on a touch screen and under `prefers-reduced-motion`.
 - **Show focus as a solid `--ah-brand-mark` outline,** as thick as `--ah-stripe` and set slightly off the element, at a contrast of 3:1 or better on every surface in both themes. On the header bar, where the mark's green falls below 3:1, every control takes a `--ah-header-ink` outline instead, the house picker included. The home link and the tabs draw that outline just inside their edges, because the tab list clips anything outside it.
-- **Follow the system's colour scheme, with a manual toggle.** Light mode is Zensical's `default` scheme, and dark mode is its `slate` scheme.
+- **Follow the system's colour scheme, with a manual toggle.** Light mode is Zensical's `default` scheme, and dark mode is its `slate` scheme. The root follows the reader's choice too, so the window's scrollbar matches the page: a `--ah-muted` thumb on a `--ah-surface` track, at the system's width.
 
 ## Content in the interface
 
