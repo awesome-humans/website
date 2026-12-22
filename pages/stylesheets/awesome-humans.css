@@ -275,7 +275,7 @@
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
   /* The hero's lit dots: brand part of the way from the resting dot's colour. */
-  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 75%, var(--ah-grid));
+  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 62%, var(--ah-grid));
 }
 :root[data-ecosystem="dotnet"],
 [data-ecosystem="dotnet"] [data-md-color-scheme],
@@ -520,7 +520,7 @@ html {
   .md-header.ah-dissolve--ripple {
     --ah-pulse: color-mix(
       in srgb,
-      var(--ah-header-tint) 16%,
+      var(--ah-header-tint) 9%,
       var(--ah-header-bg)
     );
   }
@@ -551,7 +551,7 @@ html {
       background-color: var(--ah-pulse);
     }
     50% {
-      --ah-dot: 2.5px;
+      --ah-dot: 2.25px;
 
       background-color: var(--ah-pulse);
     }
@@ -884,8 +884,8 @@ html {
   pointer-events: none;
   background-image: radial-gradient(
     circle,
-    var(--ah-grid-lit) 1.75px,
-    transparent 1.75px
+    var(--ah-grid-lit) 1.65px,
+    transparent 1.65px
   );
   background-position: 100vw 0;
   background-size: var(--ah-space-6) var(--ah-space-6);
