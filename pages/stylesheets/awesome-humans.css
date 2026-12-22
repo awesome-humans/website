@@ -150,10 +150,9 @@
   --ah-header-height: 2.4rem;
   --ah-header-wash: rgb(0 0 0 / 18%);
   /* The bar's insets: --ah-header-gap inside each link, and between the mark and the
-     name, and --ah-header-inset at each end of the row, and above and below each link.
-     They're in rem, unlike the spacing scale's px, so they grow with the root as the
-     page's grid and sidebar do, and the logo stays lined up with the sidebar on a wide
-     screen. */
+     name, and --ah-header-inset at each end of the row. They're in rem, unlike the
+     spacing scale's px, so they grow with the root as the page's grid and sidebar do, and
+     the logo stays lined up with the sidebar on a wide screen. */
   --ah-header-gap: 0.6rem;
   --ah-header-inset: 0.4rem;
 
