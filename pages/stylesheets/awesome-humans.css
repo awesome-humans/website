@@ -493,7 +493,7 @@ html {
    class does nothing. */
 @media (prefers-reduced-motion: no-preference) {
   .md-header.ah-fade {
-    background-image: linear-gradient(to top, var(--ah-glow), transparent 50%);
+    background-image: linear-gradient(to top, var(--ah-glow), transparent 40%);
     animation: ah-fade 450ms ease-out;
   }
   @keyframes ah-fade {
@@ -501,7 +501,7 @@ html {
       background-color: var(--ah-from-bg);
     }
     40% {
-      --ah-glow: color-mix(in srgb, var(--ah-header-ink) 6%, transparent);
+      --ah-glow: color-mix(in srgb, var(--ah-header-ink) 2.5%, transparent);
     }
   }
 }
