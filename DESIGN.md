@@ -27,7 +27,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 ## Space and shape
 
-- **Space on the one scale,** from `--ah-space-1` to `--ah-space-12`, in even steps.
+- **Space on the one scale,** from `--ah-space-1` to `--ah-space-12`, in even steps. The header bar's insets are the one exception: `--ah-header-gap` and `--ah-header-inset` are in rem, so they grow with the root as the page's grid and sidebar do, and the logo stays lined up with the sidebar on a wide screen.
 - **Keep corners tight.** Use `--ah-radius-xs` for chips, and `--ah-radius-sm` for code, cards, notes, and buttons. The hero has no box, so it has no corners.
 - **Keep the home page in an inner page's column.** It hides its table of contents, and keeps the space the table takes, `--ah-toc-space` or `--ah-toc-space-wide` by width, so its content lines up with every other page's.
 - **Build structure from borders, not shadows.** Use `--ah-hairline` borders on `--ah-line`. Only two heavier rules exist. `--ah-tick` draws the tick under the page title, a card's top rule, and the left edge of a house or preview note. `--ah-stripe` draws the header bar's underline and the focus ring.
