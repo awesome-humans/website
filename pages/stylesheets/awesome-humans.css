@@ -502,6 +502,14 @@ html {
   }
 }
 
+/* The colour of the glow behind a hovered link in the header bar. Registered so it can
+   fade in. */
+@property --ah-glow {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
 /* ---- Navigation in the header bar, from the width the theme shows tabs at all ----
    navigation.tabs.sticky in zensical.toml puts tabs.html inside the header, after
    .md-header__inner. The header becomes one flex row, and the inner element gives up its
@@ -536,6 +544,7 @@ html {
     display: inline-flex;
     align-items: center;
     gap: var(--ah-header-gap);
+    height: var(--ah-header-height);
     margin: 0;
     padding: 0 var(--ah-header-gap);
   }
@@ -569,8 +578,6 @@ html {
     scroll-padding-inline: var(--ah-space-12);
   }
   .md-header .md-tabs__item {
-    display: flex;
-    align-items: center;
     height: var(--ah-header-height);
     padding: 0;
     border: 0;
@@ -582,6 +589,7 @@ html {
   }
   .md-header .md-tabs__item .md-tabs__link {
     align-items: center;
+    height: 100%;
     margin: 0;
     padding: 0 var(--ah-header-gap);
     color: var(--ah-header-ink);
@@ -591,42 +599,26 @@ html {
     font-weight: 600;
   }
 
-  /* One underline for the home link and the tabs: inside the bar, under the label, as
-     wide as the link's padded box, which stands --ah-header-inset off the bar's edges.
-     Every link holds the border, transparent until it shows, so nothing moves. A wash
-     sets a hovered link apart from the current one. */
+  /* One underline for the home link and the tabs: at the bottom edge of the bar, as wide
+     as the link's padded box. Every link holds the border, transparent until it shows, so
+     nothing moves. A hovered link has no line: a soft glow rises behind it from the
+     bar's edge, in --ah-glow. */
   .md-header__inner > .md-logo,
   .md-header .md-tabs__item .md-tabs__link {
-    height: calc(var(--ah-header-height) - 2 * var(--ah-header-inset));
     border-block: var(--ah-stripe) solid transparent;
+    background-image: radial-gradient(
+      50% 65% at 50% 100%,
+      var(--ah-glow),
+      transparent
+    );
     transition:
       border-color 150ms,
-      background-color 150ms;
+      --ah-glow 200ms;
   }
   /* overrides/partials/header-parsed.js marks the home link current on the home page. */
   .md-header__inner > .md-logo[aria-current="page"],
   .md-header .md-tabs__item--active .md-tabs__link {
     border-bottom-color: var(--ah-header-line);
-  }
-  .md-header__inner > .md-logo:hover,
-  .md-header .md-tabs__item .md-tabs__link:hover {
-    border-bottom-color: var(--ah-header-line);
-    background-color: var(--ah-header-wash);
-    opacity: 1;
-  }
-  /* Forced colours paint a transparent border, which would underline every link. A
-     system colour is kept, so the resting border takes the bar's. */
-  @media (forced-colors: active) {
-    .md-header__inner > .md-logo,
-    .md-header .md-tabs__item .md-tabs__link {
-      border-color: Canvas;
-    }
-    .md-header__inner > .md-logo[aria-current="page"],
-    .md-header .md-tabs__item--active .md-tabs__link,
-    .md-header__inner > .md-logo:hover,
-    .md-header .md-tabs__item .md-tabs__link:hover {
-      border-bottom-color: CanvasText;
-    }
   }
   /* The ring sits inside the link: the tab list clips anything outside it, and the bar
      has no room above or below. */
@@ -636,6 +628,27 @@ html {
     outline-offset: calc(-1 * var(--ah-stripe));
   }
 
+  .md-header__inner > .md-logo:hover,
+  .md-header .md-tabs__item .md-tabs__link:hover {
+    --ah-glow: color-mix(in srgb, var(--ah-header-ink) 15%, transparent);
+
+    opacity: 1;
+  }
+  /* Forced colours paint a transparent border, which would underline every link. A
+     system colour is kept, so the resting border takes the bar's. */
+  @media (forced-colors: active) {
+    .md-header__inner > .md-logo,
+    .md-header .md-tabs__item .md-tabs__link {
+      border-color: Canvas;
+      background-image: none;
+    }
+    .md-header__inner > .md-logo[aria-current="page"],
+    .md-header .md-tabs__item--active .md-tabs__link,
+    .md-header__inner > .md-logo:hover,
+    .md-header .md-tabs__item .md-tabs__link:hover {
+      border-bottom-color: CanvasText;
+    }
+  }
   /* With no row under the bar, the sidebars and an anchor's target sit one row higher. */
   .md-header--lifted ~ .md-container .md-sidebar {
     top: var(--ah-header-height);
