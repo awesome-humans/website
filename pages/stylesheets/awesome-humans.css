@@ -172,7 +172,7 @@
      0.4rem spacer. */
   --ah-hero-reach: 2.6rem;
   /* How far from the pointer the hero's dots light. */
-  --ah-light-radius: 200px;
+  --ah-light-radius: 170px;
   /* The sidebar's width on a large screen, down from the theme's 12.1rem, and wide
      enough to keep a section title such as "Awesome humans" on one line. */
   --ah-sidebar: 11rem;
@@ -270,6 +270,8 @@
 :root,
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
+  /* The hero's lit dots: brand part of the way from the resting dot's colour. */
+  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 75%, var(--ah-grid));
 }
 :root[data-ecosystem="dotnet"],
 [data-ecosystem="dotnet"] [data-md-color-scheme],
@@ -790,7 +792,7 @@ html {
   background-size: var(--ah-space-6) var(--ah-space-6);
   mask-image: radial-gradient(50vw 60% at 50% 50%, #000 40%, transparent 100%);
 }
-/* The lit dots, over the grid's own and a little larger. */
+/* The lit dots, each over one of the grid's own and a little larger. */
 .md-typeset .ah-hero__light {
   position: absolute;
   top: calc(-1 * var(--ah-hero-reach));
@@ -801,14 +803,14 @@ html {
   pointer-events: none;
   background-image: radial-gradient(
     circle,
-    var(--ah-brand) 2px,
-    transparent 2px
+    var(--ah-grid-lit) 1.75px,
+    transparent 1.75px
   );
   background-position: 100vw 0;
   background-size: var(--ah-space-6) var(--ah-space-6);
   mask-image: radial-gradient(
     circle var(--ah-light-radius) at var(--ah-light-x) var(--ah-light-y),
-    #000 40%,
+    #000 45%,
     transparent 100%
   );
   opacity: 0;
