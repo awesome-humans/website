@@ -45,7 +45,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 - **The mark and the name are one link to the home page,** which is marked as the current page there. It stands in for a Home tab. The drawer keeps its Home entry.
 - **One underline serves the home link and the tabs.** It's `--ah-stripe` thick in `--ah-header-line`, the bar's ink mixed into its colour, as soft as a contrast of 3:1 against the bar allows on every accent. It sits at the bottom edge of the bar, as wide as the link's padded box, and it moves nothing when it shows. The current link and a hovered one both draw it. A hovered link also takes `--ah-header-wash` behind it, and the active tab is set at weight 600. No link in the bar underlines its text.
 - **The repository link shows the whole name,** and is as wide as the longest repository's name on every page, ending at `--ah-header-inset`. The tabs scroll to make room for it.
-- **The search box and the light and dark toggle stay put from page to page.** Anything that only some pages show, such as the house picker, sits on the tabs' side of the toggle, so the tabs give up the room. A scrollbar on one page and not the next still moves them by its width.
+- **The search box and the light and dark toggle stay put from page to page.** Anything that only some pages show, such as the house picker, sits on the tabs' side of the toggle, so the tabs give up the room. Where a scrollbar takes width, a page too short to scroll insets the bar's right side by that width, so they sit where they do beside one.
 
 ## Imagery
 

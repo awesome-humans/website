@@ -413,7 +413,11 @@ html {
 /* ---- Header: a solid bar of the ecosystem accent, with a soft shadow below ----
    In dark mode the accent is a light tint, so the bar takes a deep shade of it instead,
    with light ink. Where the theme shows tabs, they sit in this bar. */
+/* Beside a scrollbar: overrides/partials/scrollbar.js sets --ah-scroll-gap on a page too
+   short to scroll, to the width a scrollbar would take, so the bar's controls sit where
+   they do on a page that scrolls. The bar itself still reaches the window's edge. */
 .md-header {
+  padding-right: var(--ah-scroll-gap, 0px);
   background-color: var(--ah-header-bg);
   color: var(--ah-header-ink);
   box-shadow: var(--ah-header-shadow);
@@ -588,6 +592,11 @@ html {
     min-height: var(--ah-header-height);
     /* Lines the row up with the page's grid, 80rem wide at this width. */
     padding-inline: calc(max(0px, (100% - 80rem) / 2) + var(--ah-header-inset));
+    /* As beside a scrollbar: centred in what it would leave, then moved in by it. */
+    padding-right: calc(
+      max(0px, (100% - var(--ah-scroll-gap, 0px) - 80rem) / 2) +
+        var(--ah-header-inset) + var(--ah-scroll-gap, 0px)
+    );
   }
   .md-header__inner {
     display: contents;

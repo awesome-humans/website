@@ -10,8 +10,9 @@ describedby, because alternate means a Markdown copy of this page. -#} {% block 
 />
 {#- The accent, and the header bar's dissolve. Inline, so it costs no request, and in
 <head>, so it runs before the first frame. rel="expect" holds that frame until the
-header is parsed, or pagereveal could find no bar. -#}
-<link rel="expect" href="#ah-header-parsed" blocking="render" />
+content is parsed, so pagereveal finds the bar, and the bar knows whether the page
+scrolls before it first shows. -#}
+<link rel="expect" href="#ah-content-parsed" blocking="render" />
 <script>
   window.ahTabOf = {{ config.extra.tab_of | tojson }};
   {% include "partials/head.js" %}
@@ -22,4 +23,11 @@ header is parsed, or pagereveal could find no bar. -#}
 <script id="ah-header-parsed">
   {% include "partials/header-parsed.js" %}
 </script>
+{% endblock %}
+{#- Before the theme's scripts, so the first frame doesn't wait for them. -#}
+{% block scripts %}
+<script id="ah-content-parsed">
+  {% include "partials/scrollbar.js" %}
+</script>
+{{ super() }}
 {% endblock %}
