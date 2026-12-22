@@ -149,9 +149,12 @@
      on it. */
   --ah-header-height: 2.4rem;
   --ah-header-wash: rgb(0 0 0 / 18%);
-  /* The space inside each link on the bar, between the mark and the name, and after the
-     home link. */
-  --ah-header-gap: var(--ah-space-3);
+  /* The bar's insets: --ah-header-gap inside each link, between the mark and the name,
+     and after the home link, and --ah-header-inset at each end of the row. They're in
+     rem, unlike the spacing scale's px, so they grow with the root as the page's grid
+     and sidebar do, and the logo stays lined up with the sidebar on a wide screen. */
+  --ah-header-gap: 0.6rem;
+  --ah-header-inset: 0.4rem;
 
   /* The home hero's heading, the site's one display size. */
   --ah-display: clamp(36px, 4.5vw, 56px);
@@ -426,7 +429,7 @@
     align-items: center;
     min-height: var(--ah-header-height);
     /* Lines the row up with the page's grid, 80rem wide at this width. */
-    padding-inline: calc(max(0px, (100% - 80rem) / 2) + var(--ah-space-2));
+    padding-inline: calc(max(0px, (100% - 80rem) / 2) + var(--ah-header-inset));
   }
   .md-header__inner {
     display: contents;
