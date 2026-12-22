@@ -2,17 +2,28 @@
 data-md-component="source", so the theme's bundle doesn't call the GitHub API for
 the stars, forks, and latest release. The repositories have no releases, so that
 call fails with 404, and a visitor past GitHub's unauthenticated rate limit gets
-403, both as console errors. javascripts/ecosystem.js finds the link by
-data-ah-source instead. -#}
-<a
-  href="{{ config.repo_url }}"
-  title="{{ lang.t('source') }}"
-  class="md-source"
-  data-ah-source
->
+403, both as console errors.
+
+An ecosystem's pages link its own repository. Every name is stacked in one cell, and
+all but the page's are hidden, so the link is as wide as the longest and the bar's
+controls sit in the same place on every page. merge_nav.py lists the ecosystems. -#}
+{% set here = namespace(name=config.repo_name, url=config.repo_url) %}
+{% set names = namespace(all=[config.repo_name]) %}
+{% for repository in config.extra.repositories %}
+  {% set names.all = names.all + [repository.name] %}
+  {% if page and page.url and page.url[: (repository.id ~ "/") | length] == repository.id ~ "/" %}
+    {% set here.name = repository.name %}
+    {% set here.url = "https://github.com/" ~ repository.name %}
+  {% endif %}
+{% endfor %}
+<a href="{{ here.url }}" title="{{ lang.t('source') }}" class="md-source">
   <div class="md-source__icon md-icon">
     {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
     {% include ".icons/" ~ icon ~ ".svg" %}
   </div>
-  <div class="md-source__repository">{{ config.repo_name }}</div>
+  <div class="md-source__repository">
+    {% for name in names.all %}
+      <span{% if name != here.name %} class="ah-repo--other"{% endif %}>{{ name }}</span>
+    {% endfor %}
+  </div>
 </a>

@@ -455,6 +455,21 @@ html {
     max-width: none;
   }
 }
+/* Every repository's name in one cell, so the link is as wide as the longest. A hidden
+   one takes its room, and screen readers skip it. source.html writes them. */
+.md-source__repository {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.md-source__repository > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.md-source__repository > .ah-repo--other {
+  visibility: hidden;
+}
 /* The brand-mark focus ring would vanish on the bar, so it takes the bar's ink. */
 .md-header .md-header__button:focus-visible,
 .md-header .md-search__button:focus-visible,

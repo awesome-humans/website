@@ -26,8 +26,6 @@ to preview an ecosystem change before pushing it. Then it:
 - Fills the home page's ecosystem cards and the hero's Browse buttons from
   ecosystems.toml, and adds each ecosystem's logo to its card and its section index.
 - Draws the diagrams on How it works from diagrams.py.
-- Writes javascripts/repositories.js, which points the header's repository link at each
-  ecosystem's repository under its /<id>/ pages.
 - Writes javascripts/houses.js, which lists the staged profiles for the header's picker.
 
 fetch and stage cover every live ecosystem, and the one the PREVIEW_ECOSYSTEM
@@ -242,7 +240,6 @@ def stage(ecosystems: list[Ecosystem], local: dict[str, str]) -> int:
         write_buttons(errors)
         write_section_logos(ecosystems)
         write_diagrams(errors)
-        write_repositories(ecosystems)
         write_houses(staged)
     return report(errors)
 
@@ -388,17 +385,6 @@ def write_diagrams(errors: list[str]) -> None:
     if count == 0:
         errors.append(f"{PAGES / DIAGRAM_PAGE}: expected a <!-- diagram: <name> --> line")
     path.write_text(text, encoding="utf-8")
-
-
-def write_repositories(ecosystems: list[Ecosystem]) -> None:
-    """Write each live ecosystem's repository for javascripts/ecosystem.js, which loads after
-    this file and before the theme reads the header's repository link."""
-    repositories = {ecosystem.id: ecosystem.repository for ecosystem in ecosystems}
-    (DOCS / "javascripts" / "repositories.js").write_text(
-        "// Written by scripts/stage.py from ecosystems.toml. javascripts/ecosystem.js reads it.\n"
-        f"window.ahRepositories = {json.dumps(repositories)};\n",
-        encoding="utf-8",
-    )
 
 
 def absolute_links(page: str, text: str, site_url: str) -> str:

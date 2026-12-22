@@ -60,7 +60,8 @@
   }
   const current = apply(requested ?? stored() ?? none);
 
-  // The picker sits in the header, before the search box, only where it does something: on
+  // The picker sits in the header, before the light and dark toggle, so the tabs make room
+  // for it and the controls after it don't move. It shows only where it does something: on
   // a page with house content, or one marked data-house-picker, such as House profiles. Once
   // a profile is chosen, it shows on every page, so the reader can see it's on and clear it.
   const header = document.querySelector(".md-header__inner");
@@ -93,7 +94,8 @@
     });
     header.insertBefore(
       select,
-      header.querySelector(".md-search") ??
+      header.querySelector(".md-header__option") ??
+        header.querySelector(".md-search") ??
         header.querySelector(".md-header__source"),
     );
   }
