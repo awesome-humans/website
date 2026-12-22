@@ -145,6 +145,11 @@
   --ah-tick: 3px;
   --ah-stripe: 2px;
 
+  /* The header bar's height, the theme's own, and the wash behind a hovered control
+     on it. */
+  --ah-header-height: 2.4rem;
+  --ah-header-wash: rgb(0 0 0 / 18%);
+
   /* The home hero's heading, the site's one display size. */
   --ah-display: clamp(36px, 4.5vw, 56px);
   /* The text scale, in rem so it grows with the root on a wide screen. At Zensical's
@@ -357,40 +362,13 @@
 
 /* ---- Header: a solid bar of the ecosystem accent, with a soft shadow below ----
    In dark mode the accent is a light tint, so the bar takes a deep shade of it instead,
-   with light ink. The tabs below it stay on bg, and only the active one is underlined,
-   in the accent. */
+   with light ink. Where the theme shows tabs, they sit in this bar. */
 .md-header {
   background-color: var(--ah-header-bg);
   color: var(--ah-header-ink);
   box-shadow: var(--ah-header-shadow);
 }
 .md-header__title {
-  font-weight: 600;
-}
-.md-tabs {
-  background-color: var(--ah-bg);
-  color: var(--ah-ink);
-  box-shadow: none;
-}
-/* A shorter row than the theme's 2.4rem, so the active underline sits closer to its
-   label. */
-.md-tabs__item {
-  height: 2rem;
-}
-.md-tabs__link {
-  margin-top: 0.6rem;
-  color: var(--ah-ink-2);
-  opacity: 1;
-}
-.md-tabs__link:hover,
-.md-tabs__link:focus {
-  color: var(--ah-brand);
-}
-.md-tabs__item--active {
-  border-bottom: var(--ah-stripe) solid var(--ah-eco);
-}
-.md-tabs__item--active .md-tabs__link {
-  color: var(--ah-eco);
   font-weight: 600;
 }
 /* The logo reversed out in the bar's ink, since its green would vanish on the brand
@@ -402,7 +380,7 @@
 @media screen and (min-width: 45em) {
   .md-header .md-search__button {
     color: var(--ah-header-ink);
-    background-color: rgb(0 0 0 / 18%);
+    background-color: var(--ah-header-wash);
   }
   .md-header .md-search__button:hover,
   .md-header .md-search__button:focus {
@@ -430,6 +408,128 @@
   outline-offset: 2px;
 }
 
+/* ---- Navigation in the header bar, from the width the theme shows tabs at all ----
+   navigation.tabs.sticky in zensical.toml puts tabs.html inside the header, after
+   .md-header__inner. The header becomes one flex row, and the inner element gives up its
+   box, so the tabs sit between the home link and the controls. The tabs stay last in the
+   page's order, so the keyboard reaches them after the controls. Recheck header.html,
+   tabs.html, and these class names when Renovate bumps zensical. Below this width the
+   theme hides the tabs, and its drawer has them. */
+@media screen and (min-width: 76.25em) {
+  .md-header {
+    display: flex;
+    align-items: center;
+    min-height: var(--ah-header-height);
+    /* Lines the row up with the page's grid, 80rem wide at this width. */
+    padding-inline: calc(max(0px, (100% - 80rem) / 2) + 0.4rem);
+  }
+  .md-header__inner {
+    display: contents;
+  }
+  .md-header__inner > * {
+    order: 2;
+  }
+  /* The logo link draws the site name too, so mark and name are one link to the home
+     page. Its aria-label already names it. The theme's title, and its swap to the page's
+     title on scroll, give way to it. */
+  .md-header__inner > .md-logo {
+    order: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    height: var(--ah-header-height);
+    margin: 0 0.6rem 0 0;
+    padding: 0 0.6rem;
+  }
+  .md-header__inner > .md-logo::after {
+    content: "Awesome Humans";
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  .md-header__title {
+    display: none;
+  }
+  .md-header .md-tabs {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+    background: transparent;
+    color: var(--ah-header-ink);
+    box-shadow: none;
+  }
+  .md-header .md-tabs > .md-grid {
+    max-width: none;
+    margin: 0;
+  }
+  .md-header .md-tabs__list {
+    margin: 0;
+    /* A focused tab scrolls clear of the theme's 48px fade at each end. */
+    scroll-padding-inline: 48px;
+  }
+  .md-header .md-tabs__item {
+    height: var(--ah-header-height);
+    padding: 0;
+    border: 0;
+  }
+  /* Home is the home link now, so the first tab, which merge_nav.py makes Home, goes.
+     The drawer keeps its Home entry. */
+  .md-header .md-tabs__item:first-child {
+    display: none;
+  }
+  .md-header .md-tabs__item .md-tabs__link {
+    align-items: center;
+    height: 100%;
+    margin: 0;
+    padding: 0 0.6rem;
+    color: var(--ah-header-ink);
+    opacity: 1;
+  }
+  .md-header .md-tabs__item--active .md-tabs__link {
+    font-weight: 600;
+  }
+
+  /* One underline for the home link and the tabs: at the bottom edge of the bar, as wide
+     as the link's padded box. Every link holds the border, transparent until it shows, so
+     nothing moves. A wash sets a hovered link apart from the current one. */
+  .md-header__inner > .md-logo,
+  .md-header .md-tabs__item .md-tabs__link {
+    border-block: var(--ah-stripe) solid transparent;
+    transition:
+      border-color 150ms,
+      background-color 150ms;
+  }
+  /* javascripts/ecosystem.js marks the home link as the current page on the home page. */
+  .md-header__inner > .md-logo[aria-current="page"],
+  .md-header .md-tabs__item--active .md-tabs__link {
+    border-bottom-color: var(--ah-header-ink);
+  }
+  .md-header__inner > .md-logo:hover,
+  .md-header .md-tabs__item .md-tabs__link:hover {
+    border-bottom-color: var(--ah-header-ink);
+    background-color: var(--ah-header-wash);
+    opacity: 1;
+  }
+  /* The ring sits inside the link: the tab list clips anything outside it, and the bar
+     has no room above or below. */
+  .md-header__inner > .md-logo:focus-visible,
+  .md-header .md-tabs__item .md-tabs__link:focus-visible {
+    outline: var(--ah-stripe) solid var(--ah-header-ink);
+    outline-offset: calc(-1 * var(--ah-stripe));
+  }
+
+  /* With no row under the bar, the sidebars and an anchor's target sit one row higher. */
+  .md-header--lifted ~ .md-container .md-sidebar {
+    top: var(--ah-header-height);
+  }
+  .md-header--lifted ~ .md-container .md-typeset :target {
+    --md-scroll-margin: 3.6rem;
+  }
+}
+
 /* ---- Navigation: the active page takes the ecosystem accent ---- */
 .md-nav__item .md-nav__link--active,
 .md-nav--primary .md-nav__item .md-nav__link--active {
@@ -454,7 +554,6 @@
    The header bar's controls take its ink instead, set with the header. */
 .md-typeset a:focus-visible,
 .md-nav__link:focus-visible,
-.md-tabs__link:focus-visible,
 .ah-btn:focus-visible,
 .ah-card:focus-visible,
 .ah-chip:focus-visible {
@@ -530,7 +629,7 @@
 
 /* Hero: the home banner. No box: a display heading on the page itself, over a dot grid
    like graph paper, and a hairline under it. The grid is the site's one texture, in
-   --ah-grid. It and the hairline run out to the window's edges, from under the tabs,
+   --ah-grid. It and the hairline run out to the window's edges, from under the header,
    and the theme's overflow-x: hidden on html stops them widening the page. The grid
    fades out from the hero's centre: the box runs 100vw past the hero on each side, so
    its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
@@ -660,7 +759,10 @@
   color: var(--ah-brand);
 }
 
-/* Ecosystem cards */
+/* Ecosystem cards: the logo beside the name, the scope, and a link label pinned to the
+   bottom. A linked card fades in a diagonal wash of its accent on hover and keyboard
+   focus, the site's one gradient besides the hero's grid. A card coming soon is no link,
+   so it has neither label nor wash. */
 .md-typeset .ah-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -668,11 +770,13 @@
   margin: var(--ah-space-4) 0 var(--ah-space-6);
 }
 .md-typeset .ah-card {
-  display: grid;
-  gap: var(--ah-space-2);
-  align-content: start;
-  justify-items: start;
-  padding: var(--ah-space-4);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ah-space-4);
+  padding: var(--ah-space-6);
   border: var(--ah-hairline) solid var(--ah-line);
   border-top: var(--ah-tick) solid var(--ah-eco, var(--ah-line));
   border-radius: var(--ah-radius-sm);
@@ -681,10 +785,35 @@
   text-decoration: none;
   transition: border-color 150ms;
 }
-.md-typeset a.ah-card:hover {
+.md-typeset a.ah-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--ah-eco) 7%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 200ms;
+}
+.md-typeset a.ah-card:hover,
+.md-typeset a.ah-card:focus-visible {
   border-color: var(--ah-eco);
-  border-top-color: var(--ah-eco);
   color: var(--ah-ink);
+}
+.md-typeset a.ah-card:focus {
+  color: var(--ah-ink);
+}
+.md-typeset a.ah-card:hover::before,
+.md-typeset a.ah-card:focus-visible::before {
+  opacity: 1;
+}
+.md-typeset .ah-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--ah-space-4);
 }
 .md-typeset .ah-card h3 {
   margin: 0;
@@ -696,6 +825,14 @@
   font-size: 16px;
   line-height: 26px;
   color: var(--ah-ink-2);
+}
+.md-typeset .ah-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ah-space-2);
+  margin-top: auto;
+  font: 500 14px/22px var(--ah-font-sans);
+  color: var(--ah-eco);
 }
 /* Ecosystem logos, on each card and under each section index's title. Never smaller
    than 50px, the .NET style guide's minimum on screen, and with clear space at least the
@@ -944,7 +1081,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     transition: none !important;
   }
 }

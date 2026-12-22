@@ -7,6 +7,14 @@ if (segment) {
   document.documentElement.dataset.ecosystem = segment;
 }
 
+// Marks the header's home link as the current page on the home page, so
+// stylesheets/awesome-humans.css underlines it as it does the active tab.
+if (!segment || segment === "index.html") {
+  document
+    .querySelector(".md-header a.md-logo")
+    ?.setAttribute("aria-current", "page");
+}
+
 // Points the header's repository link at the ecosystem's own repository under /<id>/,
 // from repositories.js, which stage.py writes. Every other page keeps zensical.toml's
 // repo_url, the website repository. The theme renders the link twice, in the header

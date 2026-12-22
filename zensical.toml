@@ -30,8 +30,8 @@ extra_javascript = [
 [project.theme]
 # Template overrides, relative to the staged copy in build/.
 custom_dir = "../overrides"
-# The look follows DESIGN.md, through stylesheets/awesome-humans.css, which fills the modern variant's header with each
-# section's accent and keeps the tabs on the page background.
+# The look follows DESIGN.md, through stylesheets/awesome-humans.css, which fills the
+# modern variant's header with each section's accent and puts the tabs in that bar.
 variant = "modern"
 # Geist and Geist Mono, self-hosted by awesome-humans.css. The default loads Roboto from Google
 # Fonts, a third-party request on every page view.
@@ -47,6 +47,8 @@ features = [
   "navigation.footer",
   "navigation.indexes",
   "navigation.tabs",
+  # Puts the tabs inside the header, where awesome-humans.css moves them into the bar.
+  "navigation.tabs.sticky",
   "navigation.top",
   "search.highlight",
 ]
