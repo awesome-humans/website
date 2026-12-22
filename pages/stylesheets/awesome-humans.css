@@ -212,6 +212,13 @@
   --ah-lane-reports: #8253ac;
   --ah-header-bg: var(--ah-eco);
   --ah-header-ink: #ffffff;
+  /* The bar's underline: its ink softened into its colour, as far as 3:1 against the
+     bar allows on every accent, since it alone marks the home link as current. */
+  --ah-header-line: color-mix(
+    in srgb,
+    var(--ah-header-ink) 63%,
+    var(--ah-header-bg)
+  );
   --ah-header-shadow: 0 0 4px rgb(0 0 0 / 10%), 0 4px 8px rgb(0 0 0 / 20%);
 }
 
@@ -242,6 +249,12 @@
   --ah-lane-reports: #c9a5e9;
   --ah-header-bg: color-mix(in srgb, var(--ah-eco) 28%, var(--ah-bg));
   --ah-header-ink: var(--ah-ink);
+  /* As in light mode, at its own strength: dark bars leave room for a softer line. */
+  --ah-header-line: color-mix(
+    in srgb,
+    var(--ah-header-ink) 45%,
+    var(--ah-header-bg)
+  );
   /* A black shadow barely shows on a near-black page, so dark mode's is deeper. */
   --ah-header-shadow: 0 0 4px rgb(0 0 0 / 25%), 0 4px 10px rgb(0 0 0 / 45%);
 }
@@ -513,11 +526,11 @@
   /* javascripts/ecosystem.js marks the home link as the current page on the home page. */
   .md-header__inner > .md-logo[aria-current="page"],
   .md-header .md-tabs__item--active .md-tabs__link {
-    border-bottom-color: var(--ah-header-ink);
+    border-bottom-color: var(--ah-header-line);
   }
   .md-header__inner > .md-logo:hover,
   .md-header .md-tabs__item .md-tabs__link:hover {
-    border-bottom-color: var(--ah-header-ink);
+    border-bottom-color: var(--ah-header-line);
     background-color: var(--ah-header-wash);
     opacity: 1;
   }
