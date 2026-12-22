@@ -488,15 +488,20 @@ html {
 
 /* ---- The header bar's fade ----
    overrides/partials/head.js adds ah-fade to the bar on arriving from a page whose bar had
-   another colour, --ah-from-bg, and it fades into this page's. Only the bar's colour
-   moves. Under reduced motion the class does nothing. */
+   another colour, --ah-from-bg, and it fades into this page's, with the hover's glow
+   along its bottom edge on the way. Only the bar's colour moves. Under reduced motion the
+   class does nothing. */
 @media (prefers-reduced-motion: no-preference) {
   .md-header.ah-fade {
-    animation: ah-fade 300ms ease-out;
+    background-image: linear-gradient(to top, var(--ah-glow), transparent 65%);
+    animation: ah-fade 450ms ease-out;
   }
   @keyframes ah-fade {
     from {
       background-color: var(--ah-from-bg);
+    }
+    40% {
+      --ah-glow: color-mix(in srgb, var(--ah-header-ink) 15%, transparent);
     }
   }
 }
@@ -610,6 +615,8 @@ html {
       var(--ah-glow),
       transparent
     );
+    /* Or the glow's bright edge would tile into the transparent top border. */
+    background-repeat: no-repeat;
     transition:
       border-color 150ms,
       --ah-glow 200ms;
