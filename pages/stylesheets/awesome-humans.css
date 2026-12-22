@@ -794,6 +794,19 @@ html {
   align-items: center;
 }
 
+/* The fade's offset from the hero's centre, which javascripts/hero.js moves a little
+   towards the pointer. Registered as lengths so the hero can ease them. */
+@property --ah-grid-x {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+@property --ah-grid-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 /* The pointer's place in the hero's lit layer, which javascripts/hero.js sets. Registered
    as lengths so the layer can ease them. */
 @property --ah-light-x {
@@ -814,10 +827,14 @@ html {
    fades out from the hero's centre: the box runs 100vw past the hero on each side, so
    its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
    half the window's width each way and a little past the box's top and bottom. Under a
-   hovering pointer, a second layer of dots in brand green shows around it. */
+   hovering pointer, the fade drifts towards it, and a second layer of dots in brand
+   green shows around it, each over one of the grid's own. */
 .md-typeset .ah-hero {
   position: relative;
   isolation: isolate;
+  transition:
+    --ah-grid-x 600ms ease-out,
+    --ah-grid-y 600ms ease-out;
   margin: 0 0 var(--ah-space-12);
   padding: var(--ah-space-12) 0;
 }
@@ -841,7 +858,11 @@ html {
   );
   background-position: 100vw 0;
   background-size: var(--ah-space-6) var(--ah-space-6);
-  mask-image: radial-gradient(50vw 60% at 50% 50%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(
+    50vw 60% at calc(50% + var(--ah-grid-x)) calc(50% + var(--ah-grid-y)),
+    #000 40%,
+    transparent 100%
+  );
 }
 /* The lit dots, each over one of the grid's own and a little larger. */
 .md-typeset .ah-hero__light {
@@ -872,10 +893,6 @@ html {
 }
 .md-typeset .ah-hero__light--on {
   opacity: 1;
-}
-/* The pointer has left the window. */
-html:not(:hover) .md-typeset .ah-hero__light {
-  opacity: 0;
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .md-typeset .ah-hero__light {
