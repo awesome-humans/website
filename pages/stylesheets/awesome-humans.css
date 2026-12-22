@@ -513,9 +513,9 @@ html {
 
 /* ---- The header bar's fade ----
    overrides/partials/head.js adds ah-fade to the bar on arriving from a page whose bar had
-   another colour, --ah-from-bg, and it fades into this page's, with the hover's glow
-   along its bottom edge on the way. Only the bar's colour moves. Under reduced motion the
-   class does nothing. */
+   another colour, --ah-from-bg, and it fades into this page's, with a far fainter
+   glow than the hover's along its bottom edge on the way. Only the bar's colour moves.
+   Under reduced motion the class does nothing. */
 @media (prefers-reduced-motion: no-preference) {
   .md-header.ah-fade {
     background-image: linear-gradient(to top, var(--ah-glow), transparent 40%);
@@ -565,9 +565,9 @@ html {
   .md-header__inner > * {
     order: 2;
   }
-  /* The logo link draws the site name too, so mark and name are one link to the home
-     page. Its aria-label already names it. The theme's title, and its swap to the page's
-     title on scroll, give way to it. */
+  /* The logo link draws the site name too, from its aria-label, which the theme sets to
+     site_name, so mark and name are one link to the home page. The theme's title, and its
+     swap to the page's title on scroll, give way to it. */
   .md-header__inner > .md-logo {
     order: 0;
     display: inline-flex;
@@ -578,9 +578,9 @@ html {
     padding: 0 var(--ah-header-gap);
   }
   .md-header__inner > .md-logo::after {
-    content: "Awesome Humans";
+    content: attr(aria-label);
     font-size: var(--ah-text-title);
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: -0.025em;
     white-space: nowrap;
   }

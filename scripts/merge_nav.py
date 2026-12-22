@@ -79,8 +79,13 @@ def main() -> int:
 
     config = SITE_CONFIG.read_text(encoding="utf-8")
     with SITE_CONFIG.open("rb") as file:
-        if "nav" in tomllib.load(file)["project"]:
-            errors.append(f"{SITE_CONFIG}: has a nav of its own. merge_nav.py writes the navigation, so remove it")
+        project = tomllib.load(file)["project"]
+    if "nav" in project:
+        errors.append(f"{SITE_CONFIG}: has a nav of its own. merge_nav.py writes the navigation, so remove it")
+    if "extra" in project:
+        errors.append(
+            f"{SITE_CONFIG}: has a [project.extra] table. merge_nav.py writes that table, so add the keys there"
+        )
 
     table = "[project]\n"
     if table not in config:
