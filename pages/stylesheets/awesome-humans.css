@@ -216,9 +216,6 @@
   --ah-lane-reports: #8253ac;
   --ah-header-bg: var(--ah-eco);
   --ah-header-ink: #ffffff;
-  /* What tints the dissolve's dots. Black here: white labels leave no room to go
-     lighter and keep 4.5:1. */
-  --ah-header-tint: #000000;
   /* The bar's underline: its ink softened into its colour, as far as 3:1 against the
      bar allows on every accent, since it alone marks the home link as current. */
   --ah-header-line: color-mix(
@@ -258,7 +255,6 @@
   --ah-lane-reports: #c9a5e9;
   --ah-header-bg: color-mix(in srgb, var(--ah-eco) 28%, var(--ah-bg));
   --ah-header-ink: var(--ah-ink);
-  --ah-header-tint: var(--ah-header-ink);
   /* As in light mode, at its own strength: dark bars leave room for a softer line. */
   --ah-header-line: color-mix(
     in srgb,
@@ -275,7 +271,7 @@
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
   /* The hero's lit dots: brand part of the way from the resting dot's colour. */
-  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 62%, var(--ah-grid));
+  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 45%, var(--ah-grid));
 }
 :root[data-ecosystem="dotnet"],
 [data-ecosystem="dotnet"] [data-md-color-scheme],
@@ -490,90 +486,17 @@ html {
   outline-offset: 2px;
 }
 
-/* ---- The header bar's dissolve ----
-   overrides/partials/head.js adds ah-dissolve to the bar on arriving from another
-   top-level tab, with the last bar's colour in --ah-from-bg. The bar starts in it, and a
-   halftone of dots in this page's colour, a finer echo of the hero's grid, grows over it
-   until they join. Two bars that are harder to tell apart get tinted dots too:
-   ah-dissolve--close, between two ecosystems, starts them a little off the new colour,
-   and ah-dissolve--ripple, between bars of one colour, passes small tinted dots that
-   never join. The layer sits under the bar's labels, so they change with the page and
-   stay readable and clickable. Under reduced motion the classes do nothing. */
-@property --ah-dot {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
+/* ---- The header bar's fade ----
+   overrides/partials/head.js adds ah-fade to the bar on arriving from a page whose bar had
+   another colour, --ah-from-bg, and it fades into this page's. Only the bar's colour
+   moves. Under reduced motion the class does nothing. */
 @media (prefers-reduced-motion: no-preference) {
-  .md-header.ah-dissolve {
-    --ah-pulse: var(--ah-header-bg);
-
-    background-color: var(--ah-from-bg);
+  .md-header.ah-fade {
+    animation: ah-fade 300ms ease-out;
   }
-  .md-header.ah-dissolve--close {
-    --ah-pulse: color-mix(
-      in srgb,
-      var(--ah-header-tint) 8%,
-      var(--ah-header-bg)
-    );
-  }
-  .md-header.ah-dissolve--ripple {
-    --ah-pulse: color-mix(
-      in srgb,
-      var(--ah-header-tint) 9%,
-      var(--ah-header-bg)
-    );
-  }
-  .md-header.ah-dissolve::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-color: var(--ah-header-bg);
-    mask-image: radial-gradient(
-      circle,
-      #000 var(--ah-dot),
-      transparent calc(var(--ah-dot) + 1px)
-    );
-    mask-size: var(--ah-space-3) var(--ah-space-3);
-    animation: ah-dissolve 550ms ease-in-out both;
-  }
-  /* One colour: the dots grow to well short of the 6px where they'd touch, then go. */
-  .md-header.ah-dissolve--ripple::before {
-    animation-name: ah-ripple;
-  }
-  @keyframes ah-ripple {
-    from,
-    to {
-      --ah-dot: -1px;
-
-      background-color: var(--ah-pulse);
-    }
-    50% {
-      --ah-dot: 2.25px;
-
-      background-color: var(--ah-pulse);
-    }
-  }
-  /* From nothing to 9px, which is past half the tile's diagonal, where the dots
-     join. Any tint has gone by half way, while they're still small. */
-  @keyframes ah-dissolve {
+  @keyframes ah-fade {
     from {
-      --ah-dot: -1px;
-
-      background-color: var(--ah-pulse);
-    }
-    25% {
-      background-color: var(--ah-pulse);
-    }
-    50% {
-      background-color: var(--ah-header-bg);
-    }
-    to {
-      --ah-dot: 9px;
-
-      background-color: var(--ah-header-bg);
+      background-color: var(--ah-from-bg);
     }
   }
 }
@@ -612,8 +535,7 @@ html {
     display: inline-flex;
     align-items: center;
     gap: var(--ah-header-gap);
-    height: var(--ah-header-height);
-    margin: 0 var(--ah-header-gap) 0 0;
+    margin: 0;
     padding: 0 var(--ah-header-gap);
   }
   .md-header__inner > .md-logo::after {
@@ -646,6 +568,8 @@ html {
     scroll-padding-inline: var(--ah-space-12);
   }
   .md-header .md-tabs__item {
+    display: flex;
+    align-items: center;
     height: var(--ah-header-height);
     padding: 0;
     border: 0;
@@ -657,7 +581,6 @@ html {
   }
   .md-header .md-tabs__item .md-tabs__link {
     align-items: center;
-    height: 100%;
     margin: 0;
     padding: 0 var(--ah-header-gap);
     color: var(--ah-header-ink);
@@ -667,11 +590,12 @@ html {
     font-weight: 600;
   }
 
-  /* One underline for the home link and the tabs: at the bottom edge of the bar, as wide
-     as the link's padded box. Every link holds the border, transparent until it shows, so
+  /* One underline for the home link and the tabs: inside the bar, under the label, as
+     wide as the link's padded box, which stands --ah-header-inset off the bar's edges. Every link holds the border, transparent until it shows, so
      nothing moves. A wash sets a hovered link apart from the current one. */
   .md-header__inner > .md-logo,
   .md-header .md-tabs__item .md-tabs__link {
+    height: calc(var(--ah-header-height) - 2 * var(--ah-header-inset));
     border-block: var(--ah-stripe) solid transparent;
     transition:
       border-color 150ms,
@@ -884,8 +808,8 @@ html {
   pointer-events: none;
   background-image: radial-gradient(
     circle,
-    var(--ah-grid-lit) 1.65px,
-    transparent 1.65px
+    var(--ah-grid-lit) 1.6px,
+    transparent 1.6px
   );
   background-position: 100vw 0;
   background-size: var(--ah-space-6) var(--ah-space-6);
