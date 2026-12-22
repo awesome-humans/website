@@ -149,10 +149,11 @@
      on it. */
   --ah-header-height: 2.4rem;
   --ah-header-wash: rgb(0 0 0 / 18%);
-  /* The bar's insets: --ah-header-gap inside each link, between the mark and the name,
-     and after the home link, and --ah-header-inset at each end of the row. They're in
-     rem, unlike the spacing scale's px, so they grow with the root as the page's grid
-     and sidebar do, and the logo stays lined up with the sidebar on a wide screen. */
+  /* The bar's insets: --ah-header-gap inside each link, and between the mark and the
+     name, and --ah-header-inset at each end of the row, and above and below each link.
+     They're in rem, unlike the spacing scale's px, so they grow with the root as the
+     page's grid and sidebar do, and the logo stays lined up with the sidebar on a wide
+     screen. */
   --ah-header-gap: 0.6rem;
   --ah-header-inset: 0.4rem;
 
@@ -591,8 +592,9 @@ html {
   }
 
   /* One underline for the home link and the tabs: inside the bar, under the label, as
-     wide as the link's padded box, which stands --ah-header-inset off the bar's edges. Every link holds the border, transparent until it shows, so
-     nothing moves. A wash sets a hovered link apart from the current one. */
+     wide as the link's padded box, which stands --ah-header-inset off the bar's edges.
+     Every link holds the border, transparent until it shows, so nothing moves. A wash
+     sets a hovered link apart from the current one. */
   .md-header__inner > .md-logo,
   .md-header .md-tabs__item .md-tabs__link {
     height: calc(var(--ah-header-height) - 2 * var(--ah-header-inset));
