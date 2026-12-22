@@ -15,7 +15,8 @@ ecosystem's repository, so Zensical then builds from build/:
     uv run zensical build --strict -f build/zensical.toml
 
 Exit codes: 0 written, 1 a nav.json is missing, invalid, or names a page that
-wasn't staged, 2 not run from the repository root.
+wasn't staged, or zensical.toml has a nav or a [project.extra] of its own, 2 not run
+from the repository root.
 """
 
 import json
