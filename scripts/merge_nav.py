@@ -9,8 +9,8 @@
 Run it after stage.py. The navigation is the site's own pages, then each built
 ecosystem's section under its name from ecosystems.toml, in registry order. Each
 section's paths gain the ecosystem's directory as a prefix. zensical.toml stays the
-base configuration, and the copy in build/ adds only the nav and each built
-ecosystem's repository, so Zensical then builds from build/:
+base configuration, and the copy in build/ adds only the nav, each built
+ecosystem's repository, and which pages share a tab, so Zensical then builds from build/:
 
     uv run zensical build --strict -f build/zensical.toml
 
@@ -57,6 +57,25 @@ def prefixed(items: list[dict], prefix: str, directory: Path, errors: list[str],
     return result
 
 
+def pages(value: str | list) -> list[str]:
+    """The pages of a nav entry's value, in order."""
+    if isinstance(value, str):
+        return [value]
+    return [page for item in value for child in item.values() for page in pages(child)]
+
+
+def tab_of() -> dict[str, str]:
+    """For the header's dissolve: the path segments that share a tab of the site's own
+    pages, each mapped to the tab's first, such as house-profiles to how-it-works. An
+    ecosystem's pages share their first segment, so need no entry."""
+    tabs: dict[str, str] = {}
+    for item in SITE_NAV:
+        ((_, value),) = item.items()
+        first, *rest = [page.removesuffix(".md").split("/")[0] for page in pages(value)]
+        tabs.update({segment: first for segment in rest if segment != first})
+    return tabs
+
+
 def toml(item: dict) -> str:
     """One nav entry as a TOML inline table. JSON's string escapes are valid TOML."""
     ((title, value),) = item.items()
@@ -95,7 +114,8 @@ def main() -> int:
     repositories = ", ".join(
         f"{{ id = {json.dumps(ecosystem.id)}, name = {json.dumps(ecosystem.repository)} }}" for ecosystem in built()
     )
-    merged += f"\n[project.extra]\nrepositories = [{repositories}]\n"
+    tabs = ", ".join(f"{json.dumps(segment)} = {json.dumps(tab)}" for segment, tab in tab_of().items())
+    merged += f"\n[project.extra]\nrepositories = [{repositories}]\ntab_of = {{ {tabs} }}\n"
 
     # Parse the result, so a quoting mistake fails here instead of in Zensical.
     if tomllib.loads(merged)["project"]["nav"] != nav:

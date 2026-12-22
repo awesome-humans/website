@@ -216,6 +216,9 @@
   --ah-lane-reports: #8253ac;
   --ah-header-bg: var(--ah-eco);
   --ah-header-ink: #ffffff;
+  /* What tints the dissolve's dots. Black here: white labels leave no room to go
+     lighter and keep 4.5:1. */
+  --ah-header-tint: #000000;
   /* The bar's underline: its ink softened into its colour, as far as 3:1 against the
      bar allows on every accent, since it alone marks the home link as current. */
   --ah-header-line: color-mix(
@@ -255,6 +258,7 @@
   --ah-lane-reports: #c9a5e9;
   --ah-header-bg: color-mix(in srgb, var(--ah-eco) 28%, var(--ah-bg));
   --ah-header-ink: var(--ah-ink);
+  --ah-header-tint: var(--ah-header-ink);
   /* As in light mode, at its own strength: dark bars leave room for a softer line. */
   --ah-header-line: color-mix(
     in srgb,
@@ -483,11 +487,14 @@ html {
 }
 
 /* ---- The header bar's dissolve ----
-   overrides/partials/head.js adds ah-dissolve to the bar when the last page's bar had
-   another colour, --ah-from-bg. The bar starts in it, and this page's colour grows over
-   it as a halftone of dots, a finer echo of the hero's grid, until they join. The layer
-   sits under the bar's labels, so they change with the page and stay readable and
-   clickable. Under reduced motion the class does nothing. */
+   overrides/partials/head.js adds ah-dissolve to the bar on arriving from another
+   top-level tab, with the last bar's colour in --ah-from-bg. The bar starts in it, and a
+   halftone of dots in this page's colour, a finer echo of the hero's grid, grows over it
+   until they join. Two bars that are harder to tell apart get tinted dots too:
+   ah-dissolve--close, between two ecosystems, starts them a little off the new colour,
+   and ah-dissolve--ripple, between bars of one colour, passes small tinted dots that
+   never join. The layer sits under the bar's labels, so they change with the page and
+   stay readable and clickable. Under reduced motion the classes do nothing. */
 @property --ah-dot {
   syntax: "<length>";
   inherits: false;
@@ -495,7 +502,23 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) {
   .md-header.ah-dissolve {
+    --ah-pulse: var(--ah-header-bg);
+
     background-color: var(--ah-from-bg);
+  }
+  .md-header.ah-dissolve--close {
+    --ah-pulse: color-mix(
+      in srgb,
+      var(--ah-header-tint) 8%,
+      var(--ah-header-bg)
+    );
+  }
+  .md-header.ah-dissolve--ripple {
+    --ah-pulse: color-mix(
+      in srgb,
+      var(--ah-header-tint) 16%,
+      var(--ah-header-bg)
+    );
   }
   .md-header.ah-dissolve::before {
     content: "";
@@ -512,13 +535,41 @@ html {
     mask-size: var(--ah-space-3) var(--ah-space-3);
     animation: ah-dissolve 550ms ease-in-out both;
   }
-  /* From nothing, to past half the tile's diagonal, where the dots join. */
+  /* One colour: the dots grow to well short of the 6px where they'd touch, then go. */
+  .md-header.ah-dissolve--ripple::before {
+    animation-name: ah-ripple;
+  }
+  @keyframes ah-ripple {
+    from,
+    to {
+      --ah-dot: -1px;
+
+      background-color: var(--ah-pulse);
+    }
+    50% {
+      --ah-dot: 2.5px;
+
+      background-color: var(--ah-pulse);
+    }
+  }
+  /* From nothing to 9px, which is past half the tile's diagonal, where the dots
+     join. Any tint has gone by half way, while they're still small. */
   @keyframes ah-dissolve {
     from {
       --ah-dot: -1px;
+
+      background-color: var(--ah-pulse);
+    }
+    25% {
+      background-color: var(--ah-pulse);
+    }
+    50% {
+      background-color: var(--ah-header-bg);
     }
     to {
       --ah-dot: 9px;
+
+      background-color: var(--ah-header-bg);
     }
   }
 }

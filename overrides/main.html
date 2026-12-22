@@ -13,6 +13,7 @@ describedby, because alternate means a Markdown copy of this page. -#} {% block 
 header is parsed, or pagereveal could find no bar. -#}
 <link rel="expect" href="#ah-header-parsed" blocking="render" />
 <script>
+  window.ahTabOf = {{ config.extra.tab_of | tojson }};
   {% include "partials/head.js" %}
 </script>
 {% endblock %}
