@@ -290,8 +290,13 @@
 
 /* ---- The root: the reader's scheme, for the window's own scrollbar ----
    The theme sets the scheme on body, so the token blocks above also match the root, by
-   what body holds, the manual toggle included. The scrollbar keeps the system's width. */
+   what body holds, the manual toggle included. The scrollbar keeps the system's width.
+   The theme's scrollbar-gutter: stable keeps an empty strip on a page too short to
+   scroll, which the bar and the footer stop short of, so it's auto here. The cost:
+   content moves sideways by half a classic scrollbar's width between a page that scrolls
+   and one that doesn't. */
 html {
+  scrollbar-gutter: auto;
   background-color: var(--ah-bg);
   scrollbar-color: var(--ah-muted) var(--ah-surface);
 }
