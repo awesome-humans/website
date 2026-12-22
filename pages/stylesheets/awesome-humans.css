@@ -263,8 +263,8 @@
   --ah-header-shadow: 0 0 4px rgb(0 0 0 / 25%), 0 4px 10px rgb(0 0 0 / 45%);
 }
 
-/* The ecosystem accent. javascripts/ecosystem.js sets data-ecosystem on <html> from the
-   first path segment. A segment with no rule here, such as how-it-works, keeps brand. */
+/* The ecosystem accent. overrides/partials/head.js sets data-ecosystem on <html> from
+   the first path segment. A segment with no rule here, such as how-it-works, keeps brand. */
 :root,
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
@@ -463,6 +463,50 @@ html {
   outline-offset: 2px;
 }
 
+/* ---- The header bar's view transition ----
+   Between pages whose bars differ in colour, the new bar spreads over the old one in a
+   circle, from the point overrides/partials/head.js gives it. Only the bar is captured:
+   the page changes at once. Under reduced motion, or in a browser without cross-document
+   view transitions, so does the bar. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  :root {
+    view-transition-name: none;
+  }
+  .md-header {
+    view-transition-name: ah-header;
+  }
+  /* Clicks reach the page under the transition's layer. */
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-group(ah-header),
+  ::view-transition-old(ah-header) {
+    animation: none;
+  }
+  ::view-transition-old(ah-header),
+  ::view-transition-new(ah-header) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(ah-header) {
+    animation: ah-spread 450ms ease-in-out both;
+  }
+  @keyframes ah-spread {
+    from {
+      clip-path: circle(0 at var(--ah-from-x, 0) var(--ah-from-y, 0));
+    }
+    /* Without a measured reach, 150% of the bar's box reaches its far end from either
+       end, at any width. */
+    to {
+      clip-path: circle(
+        var(--ah-reach, 150%) at var(--ah-from-x, 0) var(--ah-from-y, 0)
+      );
+    }
+  }
+}
+
 /* ---- Navigation in the header bar, from the width the theme shows tabs at all ----
    navigation.tabs.sticky in zensical.toml puts tabs.html inside the header, after
    .md-header__inner. The header becomes one flex row, and the inner element gives up its
@@ -557,7 +601,7 @@ html {
       border-color 150ms,
       background-color 150ms;
   }
-  /* javascripts/ecosystem.js marks the home link as the current page on the home page. */
+  /* overrides/partials/header-parsed.js marks the home link current on the home page. */
   .md-header__inner > .md-logo[aria-current="page"],
   .md-header .md-tabs__item--active .md-tabs__link {
     border-bottom-color: var(--ah-header-line);

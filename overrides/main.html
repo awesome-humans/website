@@ -8,4 +8,17 @@ describedby, because alternate means a Markdown copy of this page. -#} {% block 
   title="llms.txt"
   href="{{ 'llms.txt' | url }}"
 />
+{#- The accent, and the header's view transition. Inline, so it costs no request, and
+in <head>, so it runs before the first frame. rel="expect" holds that frame until the
+header is parsed, or the transition could capture a page with no bar. -#}
+<link rel="expect" href="#ah-header-parsed" blocking="render" />
+<script>
+  {% include "partials/head.js" %}
+</script>
+{% endblock %}
+{% block header %}
+{{ super() }}
+<script id="ah-header-parsed">
+  {% include "partials/header-parsed.js" %}
+</script>
 {% endblock %}
