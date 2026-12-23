@@ -510,8 +510,10 @@ html {
 .md-source__repository > .ah-repo--other {
   visibility: hidden;
 }
-/* The brand-mark focus ring would vanish on the bar, so it takes the bar's ink. */
+/* The brand-mark focus ring would vanish on the bar, so it takes the bar's ink. The light
+   and dark toggle's focus is on a hidden input, so its label draws the ring. */
 .md-header .md-header__button:focus-visible,
+.md-header .md-option:focus-visible + .md-header__button,
 .md-header .md-search__button:focus-visible,
 .md-header .md-source:focus-visible {
   outline: var(--ah-stripe) solid var(--ah-header-ink);

@@ -56,7 +56,7 @@ features = [
 # stylesheets/awesome-humans.css.
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
-toggle.icon = "lucide/sun-moon"
+toggle.icon = "lucide/monitor"
 toggle.name = "Switch to light mode"
 
 [[project.theme.palette]]
