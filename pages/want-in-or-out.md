@@ -82,10 +82,10 @@ Email <contact@awesome-humans.net> from an address on the source's domain, and n
 ### What happens next
 
 1. **Each ecosystem that lists you gets an issue,** linked to yours.
-2. **Within 30 days, your work leaves every opinion and roster.** Each opinion that cited you is re-sourced from another vetted source, or cut back to what other sources support. Your roster ID moves to an Opted out section, so nobody suggests you again.
+2. **Within 30 days, your work leaves every opinion.** Each opinion that cited you is re-sourced from another vetted source, or cut back to what other sources support. Your roster row, with your name and link, moves to an Opted out section, so nobody suggests you again.
 3. **Your issue closes** with links to every pull request, and is locked.
 
-The pages are versioned in git, like any public repository. An opt-out removes citations of your work, but it can't remove the fact that a published opinion once linked your work.
+The pages are versioned in git, like any public repository. An opt-out removes citations of your work, but it can't remove the fact that a published opinion once linked your work. The roster's decision log stays too. For everything the site publishes about people, see [Privacy](privacy.md#what-the-site-publishes-about-people).
 
 ### Opt back in
 

@@ -85,7 +85,7 @@ Choose one address:
 
 The CLI asks which skills to install. Keep the `follow-<ecosystem>-opinions` skill selected, because it holds the opinions and templates the other two read.
 
-Each command installs into the project you run it in, and records what it installed in `skills-lock.json`.
+Each command installs into the project you run it in, and records what it installed in `skills-lock.json`. The CLI also reports the install to its maker, unless you [turn that off](privacy.md#when-your-agent-uses-the-skills).
 
 `npx skills check` tells you when an opinion has changed, and `npx skills update` fetches it.
 
