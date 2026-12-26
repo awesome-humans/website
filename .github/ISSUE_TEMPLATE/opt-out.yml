@@ -9,7 +9,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Once your request is verified, every ecosystem removes your work from its opinions and roster within 30 days. The site shows no portraits or logos, so there's nothing else to remove. For the details, see [Want in or out?](https://awesome-humans.net/want-in-or-out/)
+        Once your request is verified, every ecosystem removes your work from its opinions within 30 days. Your name and link stay in each roster's Opted out section, so nobody suggests you again. For the details, see [Want in or out?](https://awesome-humans.net/want-in-or-out/)
 
         If you'd rather not ask in public, email <contact@awesome-humans.net> from your source's domain instead.
   - type: textarea
