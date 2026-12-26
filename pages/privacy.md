@@ -17,7 +17,12 @@ Written on 2026-12-26 from the live site, the site's code at `d0b3b13`, and the 
 - **Your agent's provider receives what the agent reads,** including your project's code. The skills write their reports in your conversation, and nothing in them sends a report to Awesome Humans.
 - **Without an install, your agent fetches files from the site,** so Cloudflare sees which opinions it asks for. The skills send it to `raw.githubusercontent.com` for some files, which GitHub serves.
 - **`research-topic` reads the web,** so a search provider can see your question, and each site can see the visit. `review-project` can run `cargo audit` and `cargo deny check` on a Rust project, which download the RustSec advisory database.
-- **`npx skills` reports to its maker.** Vercel's CLI sends `skills.sh` an event when you add, update, or remove skills. In the code of versions 1.11.0 and 1.12.2, an install's event has the address you installed from, the skills' names, the agents you installed them for, whether the install was global, the CLI's version, and whether an agent or CI ran it. It doesn't have your project's name or path. To turn the events off, set `DISABLE_TELEMETRY=1` first:
+- **`npx skills` reports to its maker.** Vercel's CLI sends `skills.sh` an event when you add, update, or remove skills. In versions 1.11.0 and 1.12.2, the event for an install holds:
+  - The address you installed from, and the skills' names.
+  - The agents you installed them for, and whether the install was global.
+  - The CLI's version, and whether an agent or CI ran it.
+
+  It doesn't hold your project's name or path. To turn the events off, set `DISABLE_TELEMETRY=1` first:
 
   ```sh
   DISABLE_TELEMETRY=1 npx skills add https://awesome-humans.net
