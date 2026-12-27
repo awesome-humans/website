@@ -63,7 +63,7 @@ Tell your agents to read each block as a house opinion on the opinion file its h
 
 You need a copy of that ecosystem's repository only. The shared conventions and workflows it uses are links to the public `awesome-humans/website` repository, so you don't need a copy of that one.
 
-1. Clone the ecosystem's repository, and push it to a new private repository. Don't fork it, because [a fork of a public repository is always public](https://docs.github.com/en/pull-requests/reference/forks).
+1. Clone the ecosystem's repository, and push it to a new private repository. Don't fork it, because a fork of a public repository is public, and you can't change that ([GitHub Docs: Forks](https://docs.github.com/en/pull-requests/reference/forks)).
 2. Add your profile to the Profiles table in `HOUSE-OPINIONS.md`. Skip `houses.toml`, which lists only the profiles this site hosts.
 3. Add your opinions with the copy's `weave-house-opinion` skill, and run `just validate-sources` to check their marking.
 4. Point your agents at a checkout of your copy, and name your profile when you run its `follow-opinions` or `review-project` skill.

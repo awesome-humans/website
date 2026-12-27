@@ -12,6 +12,7 @@
 ## Scripts
 
 - **The [`justfile`](../justfile) is every local and CI entry point.** Run `just` to list its recipes. Workflows call recipes, never `npm`, `uv`, or inline logic, so a step runs the same way on your machine as in CI. A new script or check gets a recipe, and the workflow calls that. `just` is a task runner, not a toolchain: it only calls npm and uv.
+- **`dispatch.yml` and `harvest-reminder.yml` are the exception, and keep their steps inline.** Each runs in an ecosystem's repository with a token that can write, and the ecosystem pins it to a commit. A recipe would need a checkout of this repository, which the pin doesn't cover.
 - Site scripts live in `scripts/` as Python, and each has a recipe. To run one directly, use `uv run scripts/<name>.py` from the repository root. Each declares its dependencies inline ([PEP 723](https://peps.python.org/pep-0723/)), with exact pins.
 - A script's inline dependencies also go in the dev group in `pyproject.toml`, at the same pin, so pyright can resolve its imports.
 - Python is Zensical's own language, so the site needs one toolchain. Don't add a script in an ecosystem's language here: the ecosystems dogfood their own languages in their own repositories.
