@@ -38,6 +38,7 @@ SITE_NAV: list[dict] = [
             {"Overview": "how-it-works.md"},
             {"House profiles": "house-profiles.md"},
             {"Want in or out?": "want-in-or-out.md"},
+            {"Privacy": "privacy.md"},
             {"Conventions": [{title: f"conventions/{page}.md"} for page, (title, _) in CONVENTIONS.items()]},
         ]
     },
