@@ -2,8 +2,6 @@
 
 A new ecosystem goes through nine stages, from an empty repository to an established set of opinions. This page describes each stage, and what to expect while research outnumbers opinions. A new ecosystem's `PLAN.md` can link here instead of repeating the stages. Rust, started on 2026-10-14, is the worked example.
 
-No third ecosystem starts until `dotnet` and `rust` have settled the multi-repository approach, a hold set on 2026-10-18. Problems with the approach are easier to fix across two repositories than three or more.
-
 ## Stages
 
 Each stage ends with a check you can run or read. For the full steps, see [Rust's `PLAN.md`](https://github.com/awesome-humans/rust/blob/f64f0d94eccdc8b8469d5b69295cca1b7b651a44/PLAN.md), as it stood when Rust's setup finished.
