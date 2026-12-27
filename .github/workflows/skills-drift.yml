@@ -1,8 +1,9 @@
 name: Skills drift
 
-# Checks that the skills and agent instructions the ecosystems copy from each other differ only where
-# skills-drift/ records (README.md: Skill drift). It's a workflow of its own, not a step in
-# build.yml, so that a change to one ecosystem's copy fails here and the site still deploys.
+# Checks that the skills and agent instructions the ecosystems copy from each other differ
+# only where skills-drift/ records (README.md: Skill drift). It's a workflow of its own,
+# not a step in build.yml, so that a change to one ecosystem's copy fails here and the
+# site still deploys.
 on:
   pull_request:
   # Each ecosystem's site-dispatch.yml sends this after a push to its main, which is when

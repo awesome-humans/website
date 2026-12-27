@@ -7,23 +7,26 @@
     uv run scripts/skills_drift.py [--local <id>=<path>]...
     uv run scripts/skills_drift.py --update [--local <id>=<path>]... [<file>]...
 
-Each ecosystem keeps its own copy of the maintenance skills, such as vet-source, and of the
-agent instructions, such as REVIEW.md, and most of each copy is the same text. A change to that text belongs in every copy, and nothing
-else says so when it lands in one. This compares each copy with the first live ecosystem's,
-line by line, and fails when the lines that differ aren't the ones skills-drift/ records.
+Each ecosystem keeps its own copy of the maintenance skills, such as vet-source, and of
+the agent instructions, such as REVIEW.md, and most of each copy is the same text. A
+change to that text belongs in every copy, and nothing else says so when it lands in one.
+This compares each copy with the first live ecosystem's, line by line, and fails when the
+lines that differ aren't the ones skills-drift/ records.
 
 skills-drift/<id>/<file>.diff holds the differences between the first live ecosystem's
 copy of a file and <id>'s: each run of lines that differ, with no line numbers, so a
 change made to both copies alike moves nothing. <file> is a skill's name, such as
-vet-source, or a Markdown file's path in the repository, such as agents/maintaining.md. Before it compares, it writes each
-ecosystem's id, name, and repository as <id>, <name>, and <repository>, so a line that
-differs only by those isn't a difference. The files it checks are the ones recorded there.
+vet-source, or a Markdown file's path in the repository, such as agents/maintaining.md.
+Before it compares, it writes each ecosystem's id, name, and repository as <id>, <name>,
+and <repository>, so a line that differs only by those isn't a difference. The files it
+checks are the ones recorded there.
 
 An ecosystem that's soon in ecosystems.toml is checked as soon as skills-drift/<id>/ exists,
 so its copies don't drift before it goes live. Until then, it's skipped.
 
---update writes the records from the copies as they are, and adds one for each file named. Run it when a difference belongs to the ecosystem, such as its own example, and
-read the change to the file before you commit it.
+--update writes the records from the copies as they are, and adds one for each file named.
+Run it when a difference belongs to the ecosystem, such as its own example, and read the
+change to the file before you commit it.
 
 It reads each copy from build/repos/<id>/, where `just fetch-all` leaves it, or from the
 checkout --local names, as `just stage` does.
