@@ -20,6 +20,8 @@ House opinions are preferences from experience, not from a vetted source. Each b
 
 The site registers every profile in [`houses.toml`](https://github.com/awesome-humans/website/blob/main/houses.toml), with the ecosystems that hold its opinions, and its build fails on a house opinion whose profile isn't registered there for that ecosystem. Before weaving a profile's first opinion in an ecosystem, add the ecosystem to the profile's `ecosystems`. A new profile needs the maintainer's approval, recorded there.
 
+A profile in a private copy of an ecosystem needs no entry in `houses.toml` and no approval from the maintainer, because the site never builds it. For how that works, see [Keep your own profile private](../house-profiles.md#keep-your-own-profile-private).
+
 The `house:` prefix is reserved, as [Admission criteria](admission-criteria.md#reserved-ids-markings-and-references) records. A profile skips the admission criteria because its authority is its owner's experience, which is why it's marked wherever it's used.
 
 A woven block in `opinions/` looks like this:

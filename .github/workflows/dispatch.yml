@@ -1,0 +1,50 @@
+name: Dispatch
+
+# Tells this repository that an ecosystem's main changed, so the Site workflow rebuilds
+# awesome-humans.net with its new pages. Reusable: each ecosystem's site-dispatch.yml calls
+# it after a push to main. The dispatch sends no content, because Site fetches every
+# ecosystem at main itself.
+#
+# It sends the dispatch as the organisation's awesome-humans-app, with a short-lived token
+# limited to this repository. The caller passes the organisation's APP_CLIENT_ID variable
+# and APP_PRIVATE_KEY secret.
+on:
+  workflow_call:
+    inputs:
+      ecosystem:
+        description: The ecosystem's id from ecosystems.toml.
+        type: string
+        required: true
+      app-client-id:
+        description: The client id of awesome-humans-app.
+        type: string
+        required: true
+    secrets:
+      APP_PRIVATE_KEY:
+        required: true
+
+permissions: {}
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mint an app token for website
+        id: token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ inputs.app-client-id }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: awesome-humans
+          repositories: website
+          permission-contents: write
+
+      - name: Send ecosystem-updated to website
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          ECOSYSTEM: ${{ inputs.ecosystem }}
+        run: |
+          gh api repos/awesome-humans/website/dispatches \
+            -f event_type=ecosystem-updated \
+            -f "client_payload[ecosystem]=$ECOSYSTEM" \
+            -f "client_payload[sha]=$GITHUB_SHA"

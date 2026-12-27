@@ -34,7 +34,14 @@ The site registers each profile in [`houses.toml`](https://github.com/awesome-hu
 
 ## Keep your own profile private
 
-An organisation can keep its house opinions in its own repository, with nothing hosted here. Write one overlay file per ecosystem, `house/<ecosystem>.md`, and point your agents at the ecosystem's default `llms.txt` and then at the overlay.
+You can keep a profile in your own repository, with nothing hosted here, in one of two ways:
+
+- **[An overlay file](#an-overlay-file)** holds only your house opinions, and your agents read the rest from the site. Start here, because there's nothing to keep up to date.
+- **[A private copy of an ecosystem](#a-private-copy-of-an-ecosystem)** holds your house opinions beside the sourced text. Choose it when your profile also changes templates, or when you want the ecosystem's checks on your own opinions.
+
+### An overlay file
+
+Write one overlay file per ecosystem, `house/<ecosystem>.md`, and point your agents at the ecosystem's default `llms.txt` and then at the overlay.
 
 The overlay uses the same blocks, grouped under a heading per opinion file they change:
 
@@ -51,3 +58,15 @@ The overlay uses the same blocks, grouped under a heading per opinion file they 
 ```
 
 Tell your agents to read each block as a house opinion on the opinion file its heading names, and to follow the block where it conflicts with that file.
+
+### A private copy of an ecosystem
+
+You need a copy of that ecosystem's repository only. The shared conventions and workflows it uses are links to the public `awesome-humans/website` repository, so you don't need a copy of that one.
+
+1. Clone the ecosystem's repository, and push it to a new private repository. Don't fork it, because a fork of a public repository is public, and you can't change that ([GitHub Docs: Forks](https://docs.github.com/en/pull-requests/reference/forks)).
+2. Add your profile to the Profiles table in `HOUSE-OPINIONS.md`. Skip `houses.toml`, which lists only the profiles this site hosts.
+3. Add your opinions with the copy's `weave-house-opinion` skill, and run `just validate-sources` to check their marking.
+4. Point your agents at a checkout of your copy, and name your profile when you run its `follow-opinions` or `review-project` skill.
+5. To take later changes, merge the public repository's `main` into your copy.
+
+The preview and publishing workflows run only in the awesome-humans organisation, so they skip in your copy.
