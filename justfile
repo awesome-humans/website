@@ -58,6 +58,10 @@ fetch ecosystem="" ref="":
         uv run scripts/stage.py fetch
     fi
 
+# Clone every ecosystem into build/repos/ at main, including one that's still soon
+fetch-all:
+    uv run scripts/stage.py fetch --all
+
 # Stage the shared pages and every ecosystem into build/docs/, each <id>=<path> from that checkout
 stage *locals:
     #!/usr/bin/env bash
@@ -88,8 +92,8 @@ skills:
 test-skills:
     uv run scripts/test_skills.py
 
-# Check that the skills the ecosystems copy differ only where skills-drift/ records. --local <id>=<path>
-# reads that checkout, and --update records the differences as they are. Run fetch first
+# Check that the files the ecosystems copy differ only where skills-drift/ records. --local <id>=<path>
+# reads that checkout, and --update records the differences as they are. Run fetch-all first
 skills-drift *args:
     uv run scripts/skills_drift.py "$@"
 

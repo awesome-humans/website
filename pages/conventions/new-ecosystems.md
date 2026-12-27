@@ -16,6 +16,14 @@ Each stage ends with a check you can run or read. For the full steps, see [Rust'
 8. **Hold the checks to the opinions.** Read every check written in the ecosystem's language against its opinions and templates, and fix what doesn't follow them, so the repository follows the practices it recommends. Done when every check has been read against them, and the fixes have merged.
 9. **Delete the plan.** Once every topic in the table is promoted or discarded, delete `PLAN.md` in the pull request that resolves the last one. The ecosystem is then established.
 
+## What to copy, link, and call
+
+Much of a new repository is the same as an existing one, and every copy has to change when the original does. Keep each piece in one of three ways:
+
+- **Copy what an agent works from,** such as the skills, `AGENTS.md`, `agents/`, and `REVIEW.md`. An agent follows a file in its checkout more reliably than a page it has to fetch. `just skills-drift` in the `website` repository compares the copies that are mostly the same text. Record the new ecosystem's differences with `just skills-drift --update <file>` when the copies land, while it's still `soon`.
+- **Link a rule that's the same in every ecosystem.** It lives once, under `pages/conventions/` in the `website` repository. When a rule would read the same in every copy, move it there instead of adding another copy.
+- **Call a workflow that differs only by the ecosystem's name.** `website` has reusable ones that build and deploy a preview, tell the site to rebuild, and open the harvest reminder. The attribution check and the Claude workflow are in `awesome-humans/.github`.
+
 ## While research outnumbers opinions
 
 Research outnumbers opinions in stages 6 to 9. On 2026-10-25, Rust had one opinion, two merged topics waiting on `resolve-research`, and seven topics in open pull requests. That's normal, and so are these:

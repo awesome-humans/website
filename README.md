@@ -137,11 +137,17 @@ To build the site, you also need each live ecosystem's toolchain: the .NET SDK f
 
 ## Skill drift
 
-Each ecosystem keeps its own copy of the maintenance skills, and five of them are mostly the same text in every copy: `harvest-sources`, `resolve-research`, `stage-research`, `vet-source`, and `weave-house-opinion`. A change to that text belongs in every copy. `just skills-drift` runs [`scripts/skills_drift.py`](scripts/skills_drift.py), which fails when one copy changes and the others don't:
+Each ecosystem keeps its own copy of the skills and the agent instructions, and these are mostly the same text in every copy:
 
-- **It compares each ecosystem's copy with the first live ecosystem's,** line by line, from the checkouts `just fetch` left in `build/repos/`. It writes each ecosystem's id, name, and repository as placeholders first, so a line that differs only by those isn't a difference.
-- **[`skills-drift/<id>/<skill>.diff`](skills-drift/) records the lines that differ,** such as an ecosystem's own example. The check fails when the lines that differ aren't the ones recorded. A file holds no line numbers, so the same change to both copies moves nothing.
-- **The skills it checks are the ones with a file there.** To add one, run `just skills-drift --update <skill>`.
+- **Skills:** `harvest-sources`, `research-topic`, `resolve-research`, `stage-research`, `vet-source`, and `weave-house-opinion`.
+- **Agent instructions:** `REVIEW.md`, and `maintaining.md`, `orchestration.md`, and `pull-requests.md` under `agents/`.
+
+A change to that text belongs in every copy. `just skills-drift` runs [`scripts/skills_drift.py`](scripts/skills_drift.py), which fails when one copy changes and the others don't:
+
+- **It compares each ecosystem's copy with the first live ecosystem's,** line by line, from the checkouts `just fetch-all` left in `build/repos/`. It writes each ecosystem's id, name, and repository as placeholders first, so a line that differs only by those isn't a difference.
+- **[`skills-drift/<id>/<file>.diff`](skills-drift/) records the lines that differ,** such as an ecosystem's own example. The check fails when the lines that differ aren't the ones recorded. A file holds no line numbers, so the same change to both copies moves nothing.
+- **The files it checks are the ones with a record there.** To add one, run `just skills-drift --update <file>`, with a skill's name, such as `vet-source`, or a Markdown file's path, such as `agents/maintaining.md`.
+- **It covers an ecosystem that's still `soon`,** once `skills-drift/<id>/` holds a record, so its copies don't drift before it goes live.
 
 When it fails, make the same change to the other ecosystem's copy. If the difference belongs to one ecosystem, run `just skills-drift --update`, read the change to the recorded file, and commit it. To check a change before you push it, pass your checkouts:
 
@@ -178,13 +184,13 @@ PREVIEW_ECOSYSTEM=<id> just serve <id>=../../<id>/main
 
 ### How the site updates
 
-| Trigger                                    | What runs                                                                                                        |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| A push to `main` here                      | `site.yml` builds and deploys to awesome-humans.net                                                              |
-| A push to an ecosystem's `main`            | Its `site-dispatch.yml` sends `ecosystem-updated` to `site.yml`, which builds and deploys                        |
-| Weekly, Mondays 06:00 UTC, or a manual run | `site.yml` builds and deploys, catching anything missed                                                          |
-| A pull request here                        | `site.yml` builds and deploys a preview, `pr-website-<number>`                                                   |
-| A pull request in an ecosystem             | Its `site-preview.yml` calls `build.yml` and `deploy.yml` with its head commit, for a preview `pr-<id>-<number>` |
+| Trigger                                    | What runs                                                                                                             |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| A push to `main` here                      | `site.yml` builds and deploys to awesome-humans.net                                                                   |
+| A push to an ecosystem's `main`            | Its `site-dispatch.yml` calls `dispatch.yml`, which sends `ecosystem-updated` to `site.yml`, which builds and deploys |
+| Weekly, Mondays 06:00 UTC, or a manual run | `site.yml` builds and deploys, catching anything missed                                                               |
+| A pull request here                        | `site.yml` builds and deploys a preview, `pr-website-<number>`                                                        |
+| A pull request in an ecosystem             | Its `site-preview.yml` calls `build.yml` and `deploy.yml` with its head commit, for a preview `pr-<id>-<number>`      |
 
 Every build takes every live ecosystem at `main`, except the one a preview names. A preview also builds its ecosystem while it's `soon`, so its pull requests get the strict build before production shows it.
 
@@ -192,7 +198,7 @@ Every build takes every live ecosystem at `main`, except the one a preview names
 
 ```text
 ├── .github/ISSUE_TEMPLATE/ ← the Suggest a source and Opt out issue forms
-├── .github/workflows/      ← build.yml and deploy.yml, which ecosystems call too, site.yml, skills-drift.yml, intake.yml, markdown.yml, attribution.yml, and claude.yml
+├── .github/workflows/      ← build.yml, deploy.yml, dispatch.yml, and harvest-reminder.yml, which ecosystems call, site.yml, skills-drift.yml, intake.yml, markdown.yml, attribution.yml, and claude.yml
 ├── AGENTS.md               ← how agents work in this repository
 ├── DESIGN.md               ← the design rules for the site, and the tokens they use
 ├── REVIEW.md               ← how agents review a pull request here
@@ -205,7 +211,7 @@ Every build takes every live ecosystem at `main`, except the one a preview names
 ├── pyproject.toml          ← the site's Python dependencies, and its package of Markdown extensions
 ├── schemas/                ← the staging contract's JSON schemas
 ├── scripts/                ← stage, draw the How it works diagrams, merge the navigation, collate the sources, and route intake issues
-├── skills-drift/           ← the recorded differences between the ecosystems' copies of a skill
+├── skills-drift/           ← the recorded differences between the ecosystems' copies of a skill or an agent instruction file
 ├── src/                    ← the site's Markdown extensions, which zensical.toml loads
 ├── wrangler.jsonc          ← the Cloudflare Worker that serves the site
 └── zensical.toml           ← the site configuration

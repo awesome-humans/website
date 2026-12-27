@@ -1,6 +1,6 @@
 name: Skills drift
 
-# Checks that the maintenance skills the ecosystems copy from each other differ only where
+# Checks that the skills and agent instructions the ecosystems copy from each other differ only where
 # skills-drift/ records (README.md: Skill drift). It's a workflow of its own, not a step in
 # build.yml, so that a change to one ecosystem's copy fails here and the site still deploys.
 on:
@@ -33,10 +33,10 @@ jobs:
         with:
           tool: just@1.59.0
 
-      # Every live ecosystem at main. The check reads the skills as written, so it needs
+      # Every ecosystem at main, soon ones too. The check reads the files as written, so it needs
       # no ecosystem's toolchain.
       - name: Fetch the ecosystems
-        run: just fetch
+        run: just fetch-all
 
-      - name: Check that the copied skills differ only as recorded
+      - name: Check that the copied files differ only as recorded
         run: just skills-drift

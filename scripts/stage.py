@@ -4,7 +4,7 @@
 # ///
 """Fetch every live ecosystem, and stage it with the shared pages into build/docs/.
 
-    uv run scripts/stage.py fetch [--ref <id>=<ref>]...
+    uv run scripts/stage.py fetch [--all] [--ref <id>=<ref>]...
     uv run scripts/stage.py stage [--local <id>=<path>]...
 
 fetch clones each live ecosystem in ecosystems.toml into build/repos/<id>/, at main
@@ -28,7 +28,8 @@ to preview an ecosystem change before pushing it. Then it:
 - Draws the diagrams on How it works from diagrams.py.
 - Writes javascripts/houses.js, which lists the staged profiles for the header's picker.
 
-fetch and stage cover every live ecosystem, and the one the PREVIEW_ECOSYSTEM
+--all fetches the ecosystems that are soon too, for skills_drift.py. Otherwise, fetch and
+stage cover every live ecosystem, and the one the PREVIEW_ECOSYSTEM
 environment variable names, even while it's soon. build.yml sets it to the ecosystem a
 pull request previews.
 
@@ -558,12 +559,16 @@ def main() -> int:
     require_root()
     parser = argparse.ArgumentParser(description="Fetch and stage every live ecosystem.")
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("fetch").add_argument("--ref", action="append", default=[], metavar="ID=REF")
+    fetcher = commands.add_parser("fetch")
+    fetcher.add_argument("--all", action="store_true")
+    fetcher.add_argument("--ref", action="append", default=[], metavar="ID=REF")
     commands.add_parser("stage").add_argument("--local", action="append", default=[], metavar="ID=PATH")
     args = parser.parse_args()
 
     ecosystems = built()
     if args.command == "fetch":
+        if args.all:
+            ecosystems = registry()
         return fetch(ecosystems, pairs(args.ref, "--ref", ecosystems))
     return stage(ecosystems, pairs(args.local, "--local", ecosystems))
 
