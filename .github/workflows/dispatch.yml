@@ -8,6 +8,9 @@ name: Dispatch
 # It sends the dispatch as the organisation's awesome-humans-app, with a short-lived token
 # limited to this repository. The caller passes the organisation's APP_CLIENT_ID variable
 # and APP_PRIVATE_KEY secret.
+#
+# The step is inline, not a just recipe: a recipe would need this repository, uv, and just
+# set up first, which isn't worth it for one step (agents/checks.md).
 on:
   workflow_call:
     inputs:

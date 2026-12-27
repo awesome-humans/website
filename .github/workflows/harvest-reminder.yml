@@ -4,6 +4,9 @@ name: Harvest reminder
 # already open. Reusable: each ecosystem's own harvest-reminder.yml calls it on a schedule,
 # with issues: write. A copy of an ecosystem outside the organisation can call it too: it
 # needs no secret, and opens the issue in the copy.
+#
+# The step is inline, not a just recipe: a recipe would need this repository, uv, and just
+# set up first, which isn't worth it for one step (agents/checks.md).
 on:
   workflow_call:
 
