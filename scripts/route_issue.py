@@ -8,11 +8,12 @@
     uv run scripts/route_issue.py opt-out <number> [--dry-run]
 
 intake.yml runs it with GH_TOKEN set to the app's token. It reads the issue with gh,
-and each live ecosystem's roster from its published sources.json.
+and each live ecosystem's roster from its published sources.json. An ecosystem that's
+soon publishes none, so suggest reads its roster from AWESOME-HUMANS.md in its repository.
 
 suggest checks a new or edited suggestion, and stops at the first of these that applies:
 
-- A source already on the chosen ecosystem's roster, or opted out of any live roster,
+- A source already on the chosen ecosystem's roster, or opted out of any roster,
   gets a comment with its standing, and the issue closes.
 - A Main URL or sample post that isn't a URL, or fewer than three samples, gets a
   comment that says what to fix.
@@ -62,6 +63,14 @@ FIELD = re.compile(r"^### (.+?)\n+(.*?)(?=^### |\Z)", re.MULTILINE | re.DOTALL)
 NO_RESPONSE = "_No response_"
 URL = re.compile(r"^https?://[^\s/]+\.[^\s]+$")
 
+# AWESOME-HUMANS.md, as each ecosystem's build-site reads it to write sources.json. The
+# heading of each standing's table opens with the standing's title in STANDINGS. A row opens
+# with the id as code, then the kind, then the source, whose first link gives its name
+# and URL. A person's name is the start of the link text.
+ROSTER_ROW = re.compile(r"^\| *`(?P<id>[a-z0-9-]+)` *\|(?P<kind>[^|]*)\|(?P<source>[^|]*)\|", re.MULTILINE)
+ROSTER_LINK = re.compile(r"\[(?P<text>[^\]]+)\]\((?P<url>[^)\s]+)\)")
+PERSON = re.compile(r": | \(|'s ")
+
 
 class RouteError(Exception):
     pass
@@ -84,16 +93,58 @@ def gh(*args: str, dry_run: bool = False, writes: bool = False) -> str:
     return result.stdout.strip()
 
 
-def roster(ecosystem: Ecosystem) -> list[dict]:
-    """An ecosystem's sources, from the sources.json the site publishes."""
-    url = f"{SITE}/{ecosystem.id}/sources.json"
+def download(url: str) -> bytes:
     # The site's host refuses urllib's default user agent.
     request = urllib.request.Request(url, headers={"User-Agent": "awesome-humans-intake"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read()
+
+
+def roster(ecosystem: Ecosystem) -> list[dict]:
+    """An ecosystem's sources: from the sources.json the site publishes for a live one, and
+    from the roster in its repository for one that's soon."""
+    if ecosystem.status == "live":
+        url = f"{SITE}/{ecosystem.id}/sources.json"
+    else:
+        url = f"https://raw.githubusercontent.com/{ecosystem.repository}/main/AWESOME-HUMANS.md"
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return json.load(response)["sources"]
+        content = download(url)
+        if ecosystem.status == "live":
+            return json.loads(content)["sources"]
+        return parse_roster(content.decode("utf-8"))
     except (OSError, ValueError, KeyError) as error:
         raise RouteError(f"{url}: {error}") from error
+
+
+def parse_roster(text: str) -> list[dict]:
+    """The id, name, URL, and standing of each source in an AWESOME-HUMANS.md. A roster whose
+    shape has changed is an error, so a listed source is never taken for a new one."""
+    sections = re.split(r"^## ", text, flags=re.MULTILINE)
+    sources = []
+    for standing, (title, _) in STANDINGS.items():
+        section = next((section for section in sections if section.startswith(title)), None)
+        if section is None:
+            raise ValueError(f"no '## {title}' section")
+        rows = list(ROSTER_ROW.finditer(section))
+        if len(rows) != len(re.findall(r"^\| *`", section, re.MULTILINE)):
+            raise ValueError(f"a row under '## {title}' has changed shape")
+        for row in rows:
+            link = ROSTER_LINK.search(row["source"])
+            if link is None:
+                raise ValueError(f"the row for {row['id']} has no link")
+            name = PERSON.split(link["text"])[0] if row["kind"].strip() == "person" else link["text"]
+            sources.append({"id": row["id"], "name": name, "url": link["url"], "standing": standing})
+    if not sources:
+        raise ValueError("no source rows")
+    return sources
+
+
+def standing_url(ecosystem: Ecosystem, page: str) -> str:
+    """Where a reader finds a standing's table: the site's page for a live ecosystem, and the
+    roster in its repository for one that's soon, which has no pages yet."""
+    if ecosystem.status == "live":
+        return f"{SITE}/{ecosystem.id}/awesome-humans/{page}"
+    return f"https://github.com/{ecosystem.repository}/blob/main/AWESOME-HUMANS.md"
 
 
 def normalise(url: str) -> str:
@@ -127,15 +178,15 @@ def suggest(number: int, issue: dict, dry_run: bool) -> int:
         raise RouteError(f"#{number} names the ecosystem {name!r}, which ecosystems.toml doesn't have")
 
     # A source already on the roster needs nothing else from the form, so check that
-    # first. An opt-out from one ecosystem covers them all, so any live roster's
-    # opted-out entry wins over the chosen roster's standing. An ecosystem that isn't
-    # live has no roster to check.
+    # first. An opt-out from one ecosystem covers them all, so any roster's opted-out entry
+    # wins over the chosen roster's standing. That includes an ecosystem that's soon, because
+    # its roster is vetted before it joins the site.
     main_url = form.get("Main URL", "")
     target = normalise(main_url)
     suggested_name = form.get("Name", "").casefold()
     found = [
         (listed, source)
-        for listed in live()
+        for listed in registry()
         for source in roster(listed)
         if normalise(source["url"]) == target or source["name"].casefold() == suggested_name
     ]
@@ -155,7 +206,7 @@ def suggest(number: int, issue: dict, dry_run: bool) -> int:
         upsert_comment(
             number,
             f"{source['name']} is already on the {listed.name} roster as `{source['id']}`, "
-            f"in [{title}]({SITE}/{listed.id}/awesome-humans/{page}). {next_step}",
+            f"in [{title}]({standing_url(listed, page)}). {next_step}",
             dry_run=dry_run,
         )
         close = ("issue", "close", str(number), "-R", REPOSITORY, "--reason", "not planned")
@@ -183,7 +234,7 @@ def suggest(number: int, issue: dict, dry_run: bool) -> int:
     if ecosystem.status != "live":
         upsert_comment(
             number,
-            f"Thanks. {ecosystem.name} isn't live yet, so this suggestion stays here until its roster opens.",
+            f"Thanks. {ecosystem.name} isn't live yet, so this suggestion stays here until it goes live.",
             dry_run=dry_run,
         )
         return 0
