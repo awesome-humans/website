@@ -165,7 +165,13 @@ class Route(unittest.TestCase):
         self.assertNotIn("Not on any", self.comment())
 
     def test_an_unreadable_roster_stops_an_opt_out_before_it_writes(self) -> None:
-        with mock.patch.object(route_issue, "download", side_effect=OSError), self.assertRaises(route_issue.RouteError):
+        # The live roster reads, and only the soon one after it fails.
+        def download(url: str) -> bytes:
+            if "/beta/" in url:
+                raise OSError
+            return self.download(url)
+
+        with mock.patch.object(route_issue, "download", download), self.assertRaises(route_issue.RouteError):
             self.opt_out("live-daily")
         self.assertEqual(self.writes, [])
 
