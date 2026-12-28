@@ -81,7 +81,7 @@ Email <contact@awesome-humans.net> from an address on the source's domain, and n
 
 ### What happens next
 
-1. **Each ecosystem that lists you gets an issue,** linked to yours.
+1. **Each ecosystem that lists you gets an issue,** linked to yours. If an ecosystem isn't live yet, a comment on your issue names it instead, and the maintainer makes the change there.
 2. **Within 30 days, your work leaves every opinion.** Each opinion that cited you is re-sourced from another vetted source, or cut back to what other sources support. Your roster row, with your name and link, moves to an Opted out section, so nobody suggests you again.
 3. **Your issue closes** with links to every pull request, and is locked.
 

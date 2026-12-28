@@ -9,7 +9,7 @@
 
 intake.yml runs it with GH_TOKEN set to the app's token. It reads the issue with gh,
 and each live ecosystem's roster from its published sources.json. An ecosystem that's
-soon publishes none, so suggest reads its roster from AWESOME-HUMANS.md in its repository.
+soon publishes none, so its roster comes from AWESOME-HUMANS.md in its repository.
 
 suggest checks a new or edited suggestion, and stops at the first of these that applies:
 
@@ -23,8 +23,10 @@ Otherwise the issue moves to the ecosystem's repository, labelled vet-source. Th
 keeps one comment per issue, and updates it on each edit.
 
 opt-out runs when the maintainer labels an opt-out verified. It opens an issue in each live
-ecosystem whose roster lists one of the sources, unless one is already open there, and
-comments on the opt-out with what it opened and what it couldn't match.
+ecosystem whose roster lists one of the sources, unless one is already open there. The
+app's token doesn't reach the repository of an ecosystem that's soon, so it opens none there.
+It comments on the opt-out with what it opened, each soon ecosystem that lists a source, for
+the maintainer to act on, and what it couldn't match.
 
 --dry-run prints what it would do instead of doing it. The issue text is untrusted, so
 it only ever reaches gh as an argument or a file, never through a shell.
@@ -42,7 +44,7 @@ import sys
 import urllib.request
 from urllib.parse import urlsplit
 
-from ecosystems import Ecosystem, live, registry, require_root
+from ecosystems import Ecosystem, registry, require_root
 
 REPOSITORY = "awesome-humans/website"
 SITE = "https://awesome-humans.net"
@@ -65,10 +67,13 @@ URL = re.compile(r"^https?://[^\s/]+\.[^\s]+$")
 
 # AWESOME-HUMANS.md, as each ecosystem's build-site reads it to write sources.json. The
 # heading of each standing's table opens with the standing's title in STANDINGS. A row opens
-# with the id as code, then the kind, then the source, whose first link gives its name
-# and URL. A person's name is the start of the link text.
-ROSTER_ROW = re.compile(r"^\| *`(?P<id>[a-z0-9-]+)` *\|(?P<kind>[^|]*)\|(?P<source>[^|]*)\|", re.MULTILINE)
-ROSTER_LINK = re.compile(r"\[(?P<text>[^\]]+)\]\((?P<url>[^)\s]+)\)")
+# with the id as code, then the kind, then the source, whose first link gives its name and
+# URL. A person's name is the start of the link text.
+ROSTER_ROW = re.compile(r"\| *`(?P<id>[a-z0-9-]+)` *\| *(?P<kind>person|publication) *\|(?P<source>[^|]*)\|")
+ROSTER_LINK = re.compile(r"\[(?P<text>[^\]]+)\]\((?P<url>https?://[^)\s]+)\)")
+# A table's header, and the line between it and the rows.
+HEADER = re.compile(r"\|? *id *\|")
+SEPARATOR = re.compile(r"\|?( *:?-+:? *\|)+( *:?-+:? *)?")
 PERSON = re.compile(r": | \(|'s ")
 
 
@@ -125,18 +130,31 @@ def parse_roster(text: str) -> list[dict]:
         section = next((section for section in sections if section.startswith(title)), None)
         if section is None:
             raise ValueError(f"no '## {title}' section")
-        rows = list(ROSTER_ROW.finditer(section))
-        if len(rows) != len(re.findall(r"^\| *`", section, re.MULTILINE)):
-            raise ValueError(f"a row under '## {title}' has changed shape")
-        for row in rows:
-            link = ROSTER_LINK.search(row["source"])
-            if link is None:
-                raise ValueError(f"the row for {row['id']} has no link")
+        for line in table_rows(section):
+            row = ROSTER_ROW.match(line)
+            link = ROSTER_LINK.search(row["source"]) if row else None
+            if row is None or link is None:
+                raise ValueError(f"a row under '## {title}' isn't an id, a kind, and a link: {line}")
             name = PERSON.split(link["text"])[0] if row["kind"].strip() == "person" else link["text"]
             sources.append({"id": row["id"], "name": name, "url": link["url"], "standing": standing})
     if not sources:
         raise ValueError("no source rows")
     return sources
+
+
+def table_rows(section: str) -> list[str]:
+    """The rows of a section's tables, without each header and separator. A table runs to the
+    next blank line, as in GFM, so a row that lost its opening | is still one."""
+    rows = []
+    for block in re.split(r"\n[ \t]*\n", section):
+        lines = [line.strip() for line in block.strip().splitlines()]
+        separator = next((i for i, line in enumerate(lines) if SEPARATOR.fullmatch(line)), 0)
+        if separator and HEADER.match(lines[separator - 1]):
+            rows += [line for line in lines[: separator - 1] if line.startswith("|")] + lines[separator + 1 :]
+        else:
+            # Not a roster table, so a line that looks like a row can't be skipped as a header.
+            rows += [line for line in lines if line.startswith("|")]
+    return rows
 
 
 def standing_url(ecosystem: Ecosystem, page: str) -> str:
@@ -252,25 +270,40 @@ def opt_out(number: int, issue: dict, dry_run: bool) -> int:
     wanted = [entry for entry in wanted if entry]
     url = f"https://github.com/{REPOSITORY}/issues/{number}"
 
+    # Read every roster before the first write, so one that fails can't leave an issue open
+    # in an ecosystem with no comment here to say so.
+    rosters = [(ecosystem, roster(ecosystem)) for ecosystem in registry()]
     matched: set[str] = set()
-    opened = []
-    for ecosystem in live():
+    already: set[str] = set()
+    found = []
+    for ecosystem, sources in rosters:
         ids = []
-        for source in roster(ecosystem):
+        for source in sources:
             keys = {source["id"], source["name"].casefold()}
             hits = [entry for entry in wanted if entry.casefold() in keys]
-            if hits and source["standing"] != "opted-out":
+            if hits and source["standing"] == "opted-out":
+                already.update(hits)
+            elif hits:
                 ids.append(source["id"])
                 matched.update(hits)
         if not ids:
+            continue
+        listed = ", ".join(f"`{id}`" for id in ids)
+
+        # The app's token reaches only the live ecosystems' repositories (intake.yml).
+        if ecosystem.status != "live":
+            found.append(
+                f"- {ecosystem.name}: [its roster]({standing_url(ecosystem, '')}) lists {listed}, but it isn't live yet,"
+                " so no issue is open there. The maintainer needs to opt the source out in that repository,"
+                " within 30 days of the verification."
+            )
             continue
 
         search = ("--state", "open", "--search", f'"{url}" in:body', "--json", "url", "--jq", ".[0].url // empty")
         existing = gh("issue", "list", "-R", ecosystem.repository, *search)
         if existing:
-            opened.append(f"- {ecosystem.name}: already open, {existing}")
+            found.append(f"- {ecosystem.name}: an issue is already open, {existing}")
             continue
-        listed = ", ".join(f"`{id}`" for id in ids)
         body = (
             f"{url} asks to stop citing {listed}, and the maintainer verified it.\n\n"
             "Within 30 days of the verification, in one pull request:\n\n"
@@ -282,15 +315,20 @@ def opt_out(number: int, issue: dict, dry_run: bool) -> int:
         title = f"Opt out: {', '.join(ids)}"
         args = ("issue", "create", "-R", ecosystem.repository, "--title", title, "--body", body, "--label", "opt-out")
         created = gh(*args, dry_run=dry_run, writes=True)
-        opened.append(f"- {ecosystem.name}: {created or '(dry run)'}")
+        found.append(f"- {ecosystem.name}: opened {created or '(dry run)'}")
 
-    unmatched = [entry for entry in wanted if entry not in matched]
-    lines = opened or ["- No live ecosystem's roster lists these sources."]
+    done = [entry for entry in wanted if entry in already - matched]
+    unmatched = [entry for entry in wanted if entry not in matched | already]
+    parts = []
+    if found:
+        parts.append("These ecosystems list the sources:\n\n" + "\n".join(found))
+    if done:
+        parts.append("Already opted out, so there's nothing to change: " + ", ".join(f"`{e}`" for e in done))
     if unmatched:
-        lines.append(
-            "\nNot on any live roster, so the maintainer needs to check: " + ", ".join(f"`{e}`" for e in unmatched)
+        parts.append(
+            "Not on any ecosystem's roster, so the maintainer needs to check: " + ", ".join(f"`{e}`" for e in unmatched)
         )
-    comment(number, "Opened the opt-out in each ecosystem:\n\n" + "\n".join(lines), dry_run=dry_run)
+    comment(number, "\n\n".join(parts) or "The request names no sources.", dry_run=dry_run)
     return 0
 
 
