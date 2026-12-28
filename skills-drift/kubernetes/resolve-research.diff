@@ -1,0 +1,31 @@
+--- awesome-humans/dotnet: skills/resolve-research/SKILL.md
++++ awesome-humans/kubernetes: skills/resolve-research/SKILL.md
+@@
+-compatibility: Requires git; internet access only needed to re-verify a stale research topic's claims
++compatibility: Requires git; internet access only needed to re-verify a stale research topic's claims; a throwaway cluster needed to dry-run manifests
+@@
+-"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/Directory.Build.props`, is relative to the repository's root.
++"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/`, is relative to the repository's root.
++
++Phase 6 of [PLAN.md](../../PLAN.md) adds what isn't here yet: `opinions/` and `templates/`. **Review by 2027-03-31.**
+@@
+-   - The research pull request must have merged, so the topic is reviewed and on record. If it's still open, merge it first.
++   - The research pull request must have merged, so the topic is reviewed and on record. If it's still open, stop and ask the maintainer to review and merge it. Never merge it yourself.
+@@
+-   - **References:** A named package's own documentation, release notes, issues, and pull requests, or the standard behind a named format. They promote as inline links. A reference supports a reference fact without a roster source, and corroborates a roster-sourced claim. References never go in `sources:`, never support a choice or a judgement alone, and don't belong on the roster ([awesome-humans/website: Admission criteria](https://github.com/awesome-humans/website/blob/main/pages/conventions/admission-criteria.md#reserved-ids-markings-and-references)).
++   - **References:** A named tool's own documentation, changelog, issues, and pull requests, or the standard behind a named format. They promote as inline links. A reference supports a reference fact without a roster source, and corroborates a roster-sourced claim. References never go in `sources:`, never support a choice or a judgement alone, and don't belong on the roster ([awesome-humans/website: Admission criteria](https://github.com/awesome-humans/website/blob/main/pages/conventions/admission-criteria.md#reserved-ids-markings-and-references)).
+@@
+-5. **Write it in.** Put the opinion first, the rationale after, and the sources last. Cut the survey and hedging. Give one recommendation, and an alternative at most one line on the cost that rules it out.
++5. **Write it in.** Put the opinion first, the rationale after, and the sources last. Cut the survey and hedging. Give one recommendation, and an alternative at most one line on the cost that rules it out. The one exception is a comparison of tools, within the limits in [AGENTS.md: Maintaining this repository](../../AGENTS.md#maintaining-this-repository).
+@@
+-   - Recompile every code sample you move over against the opinion's `targets`, and recheck each recommended package for advisories at the version the opinion names, because the SDK and packages might have moved since the topic was written. Record the new dates, and if an advisory is open, say so in the opinion.
+-6. **Apply the change to `templates/`** wherever the opinion changes scaffolding, such as a build property, an `.editorconfig` rule, or a package pin. `audit-freshness` reports an opinion whose template leaves out a setting it names, so land both together. Add the source IDs to the template's comment header.
++   - Repeat the strict dry run on every manifest you move over, on the opinion's `targets` and a throwaway cluster of your own, as [agents/writing-opinions.md](../../agents/writing-opinions.md) describes. Check a fragment inside the smallest whole manifest that hosts it. Recheck each recommended tool for advisories at the version the opinion names. <name> and the tools might have moved since the topic was written. Record the new dates, and if an advisory is open, say so in the opinion. List any manifest you couldn't check in the pull request.
++     - No recipe or workflow checks a manifest until phase 6 of [PLAN.md](../../PLAN.md). **Review by 2027-03-31.**
++6. **Apply the change to `templates/`** wherever the opinion changes scaffolding, such as a `securityContext` field, a probe, or an API version. `audit-freshness` reports an opinion whose template leaves out a setting it names, so land both together. Add the source IDs to the template's comment header.
+@@
+-- **The topic is stale:** It's past the `audit-freshness` tolerance, or a major <name> release shipped since. Verify its claims against their sources again, and check whether `refresh-<id>-versions` should run first.
++- **The topic is stale:** It's past the `audit-freshness` tolerance, or a new <name> minor version shipped since. Verify its claims against their sources again, and check whether `refresh-<id>-versions` should run first.
+@@
+-- **It covers a preview feature:** The freshness policy allows only a marked "Coming next" note. Promote that note if it's useful. Otherwise, leave the topic open until GA.
++- **It covers an alpha or beta feature:** The freshness policy allows only a marked "Coming next" note. Promote that note if it's useful. Otherwise, leave the topic open until the feature reaches stable.

@@ -15,14 +15,14 @@ Each kind of change has its own repository and starting point. Find yours in the
 | [Fix a template or a skill](#fix-a-template-a-skill-or-the-site)    | The ecosystem's | A pull request                                          |
 | [Fix the site](#fix-a-template-a-skill-or-the-site)                 | `website`       | A pull request for a small fix, otherwise a blank issue |
 
-The ecosystem repositories are [awesome-humans/dotnet](https://github.com/awesome-humans/dotnet) and [awesome-humans/rust](https://github.com/awesome-humans/rust).
+The ecosystem repositories are [awesome-humans/dotnet](https://github.com/awesome-humans/dotnet), [awesome-humans/rust](https://github.com/awesome-humans/rust), and [awesome-humans/kubernetes](https://github.com/awesome-humans/kubernetes), which has no opinions yet.
 
 ### Suggest a source
 
 [Suggest a source for vetting](https://github.com/awesome-humans/website/issues/new?template=suggest-source.yml) with the issue form. It asks for the ecosystem, the source's main URL, three sample posts, and why the source qualifies. You can suggest yourself.
 
 1. **Intake checks the suggestion.** A source that's already on that ecosystem's roster, or opted out of any roster, gets a reply with its standing, and the issue closes as a duplicate.
-2. **The issue moves to the ecosystem's repository,** where the `vet-source` skill checks the source against the [admission criteria](conventions/admission-criteria.md).
+2. **The issue moves to the ecosystem's repository,** where the `vet-source` skill checks the source against the [admission criteria](conventions/admission-criteria.md). If the ecosystem isn't live yet, the issue stays in `website` until it is.
 3. **The decision log records the outcome** in a pull request that closes the issue. The issue gets a comment with the decision.
 
 Only published writing counts: blog posts, documentation, books, and newsletters. Videos, conference talks, and podcasts are out of scope, as material to cite and as evidence of a track record.
@@ -81,7 +81,7 @@ Email <contact@awesome-humans.net> from an address on the source's domain, and n
 
 ### What happens next
 
-1. **Each ecosystem that lists you gets an issue,** linked to yours.
+1. **Each ecosystem that lists you gets an issue,** linked to yours. If an ecosystem isn't live yet, a comment on your issue names it instead, and the maintainer makes the change there.
 2. **Within 30 days, your work leaves every opinion.** Each opinion that cited you is re-sourced from another vetted source, or cut back to what other sources support. Your roster row, with your name and link, moves to an Opted out section, so nobody suggests you again.
 3. **Your issue closes** with links to every pull request, and is locked.
 

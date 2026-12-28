@@ -27,7 +27,7 @@ format:
     npm run format
 
 # Run every check CI runs on a pull request, except the link check and the site build
-check: format-check lint typecheck spell
+check: format-check lint typecheck spell test-intake
 
 # Check that the formatters leave every file unchanged
 format-check:
@@ -44,6 +44,10 @@ typecheck:
 # Check spelling with cspell
 spell:
     npm run spell
+
+# Test how issue intake reads a roster and routes an issue, with nothing sent to GitHub
+test-intake:
+    npm run test:intake
 
 # Clone each live ecosystem into build/repos/, at main, or <ecosystem> at <ref>
 fetch ecosystem="" ref="":

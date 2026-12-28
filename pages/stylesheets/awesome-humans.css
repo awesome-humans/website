@@ -207,6 +207,7 @@
   --ah-on-brand: #ffffff;
   --ah-dotnet: #512bd4;
   --ah-rust: #b4400f;
+  --ah-kubernetes: #006480;
   --ah-typescript: #2b6cb0;
   --ah-house: #9a6100;
   --ah-house-tint: #fbf2df;
@@ -259,6 +260,7 @@
   --ah-on-brand: #0d1117;
   --ah-dotnet: #a48bff;
   --ah-rust: #f2895b;
+  --ah-kubernetes: #2bb8dc;
   --ah-typescript: #6fa8ee;
   --ah-house: #f2c14e;
   --ah-house-tint: #1d1912;
@@ -309,6 +311,11 @@
 [data-ecosystem="rust"] [data-md-color-scheme],
 .ah-eco-rust {
   --ah-eco: var(--ah-rust);
+}
+:root[data-ecosystem="kubernetes"],
+[data-ecosystem="kubernetes"] [data-md-color-scheme],
+.ah-eco-kubernetes {
+  --ah-eco: var(--ah-kubernetes);
 }
 :root[data-ecosystem="typescript"],
 [data-ecosystem="typescript"] [data-md-color-scheme],

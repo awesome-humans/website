@@ -17,6 +17,7 @@ body:
       options:
         - .NET
         - Rust
+        - Kubernetes
     validations:
       required: true
   - type: input

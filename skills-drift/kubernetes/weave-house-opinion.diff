@@ -1,0 +1,23 @@
+--- awesome-humans/dotnet: skills/weave-house-opinion/SKILL.md
++++ awesome-humans/kubernetes: skills/weave-house-opinion/SKILL.md
+@@
+-compatibility: Requires git
++compatibility: Requires git; a throwaway cluster needed to dry-run manifests
+@@
+-"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/Directory.Build.props`, is relative to the repository's root.
++"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/`, is relative to the repository's root.
++
++Phase 6 of [PLAN.md](../../PLAN.md) adds `opinions/` and `templates/`, so until then an entry waits in the inbox. **Review by 2027-03-31.**
+@@
+-2. **Find where it belongs:** the matching `opinions/` file, and the matching `templates/` file if the opinion changes scaffolding, such as an `.editorconfig` rule or a build property. If no opinion file covers it, create one under the usual rules, including its `README.md` Scope bullet and Repository layout entry, which CI enforces.
++2. **Find where it belongs:** the matching `opinions/` file, and the matching `templates/` file if the opinion changes scaffolding, such as a `securityContext` field or a probe setting. If no opinion file covers it, create one under the usual rules, including its `README.md` Scope bullet and Repository layout entry, which CI enforces.
+@@
+-   - **In `templates/`:** Make the change between `house:<profile> begin` and `house:<profile> end` comment lines, in the file's comment syntax, and add `house:<profile>` to the `sources:` list in the comment header. Put a `**House:**` comment inside the region on the changed setting. The template must still build with the region removed.
++   - **In `templates/`:** Make the change between `house:<profile> begin` and `house:<profile> end` comment lines, in the file's comment syntax: `#` in YAML. Add `house:<profile>` to the `sources:` list in the comment header. Put a `**House:**` comment inside the region on the changed setting. The template must still pass the strict dry run with the region removed. If it's a kustomization, build it with Kustomize first, and dry-run the result.
+@@
+-- **House opinions need no source, but they need the same quality.** Code must compile against the declared `targets`, and the opinion must give one recommendation.
++- **House opinions need no source, but they need the same quality.** A manifest must pass the strict dry run on the declared `targets` and a throwaway cluster of your own, as [agents/writing-opinions.md](../../agents/writing-opinions.md) describes. The opinion must give one recommendation, even beside a sourced comparison of tools, because the profile's experience makes the choice. List any manifest you couldn't check in the pull request.
++  - No recipe or workflow checks a manifest until phase 6 of [PLAN.md](../../PLAN.md). **Review by 2027-03-31.**
+@@
+-- **A house opinion becomes obsolete,** for example because the framework now does it automatically: Mark it as superseded inside its block, name the release that made it obsolete, and cite the source.
++- **A house opinion becomes obsolete,** for example because <name> now does it by default: Mark it as superseded inside its block, name the release that made it obsolete, and cite the source.

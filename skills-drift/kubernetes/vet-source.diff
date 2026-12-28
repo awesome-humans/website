@@ -1,0 +1,16 @@
+--- awesome-humans/dotnet: skills/vet-source/SKILL.md
++++ awesome-humans/kubernetes: skills/vet-source/SKILL.md
+@@
+-"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/Directory.Build.props`, is relative to the repository's root.
++"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/`, is relative to the repository's root.
++
++Phase 6 of [PLAN.md](../../PLAN.md) adds what isn't here yet: `opinions/` and `templates/`. **Review by 2027-03-31.**
+@@
+-   - List the ecosystem repositories with `gh repo list awesome-humans`, and read each roster with `gh api repos/awesome-humans/<repository>/contents/AWESOME-HUMANS.md -H 'Accept: application/vnd.github.raw'`. Today that's `awesome-humans/rust` and `awesome-humans/kubernetes`.
++   - List the ecosystem repositories with `gh repo list awesome-humans`, and read each roster with `gh api repos/awesome-humans/<repository>/contents/AWESOME-HUMANS.md -H 'Accept: application/vnd.github.raw'`. Today that's `awesome-humans/dotnet` and `awesome-humans/rust`.
+@@
+-- **Institutional sources,** such as Microsoft or JetBrains: Longevity belongs to the publication, not individual authors. When you cite one author, still check their depth.
++- **Institutional sources,** such as the <name> project or LearnKube: Longevity belongs to the publication, not individual authors. When you cite one author, still check their depth.
+@@
+-- **Conflicts of interest,** where the candidate sells a product the opinions might recommend: You can admit it, but record the conflict in its `## Source notes` section, so opinions that cite it flag it.
++- **Conflicts of interest,** where the candidate sells a product the opinions might recommend, such as a managed platform or a tool's paid tier: You can admit it, but record the conflict in its `## Source notes` section, so opinions that cite it flag it.
