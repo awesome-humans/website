@@ -15,10 +15,11 @@ Each ecosystem's content lives in its own repository. This repository owns every
 5. Once it's live, add its repository to the app token in [`intake.yml`](.github/workflows/intake.yml).
 6. If the site shows its logo, add it to [`pages/assets/ecosystems/`](pages/assets/ecosystems) as `<id>.svg`, with `<id>-dark.svg` when it doesn't read on a dark ground, and credit it in [`pages/credits.md`](pages/credits.md).
 
-| Ecosystem | Repository                                                        | Status |
-| --------- | ----------------------------------------------------------------- | ------ |
-| .NET      | [awesome-humans/dotnet](https://github.com/awesome-humans/dotnet) | Live   |
-| Rust      | [awesome-humans/rust](https://github.com/awesome-humans/rust)     | Live   |
+| Ecosystem  | Repository                                                                | Status |
+| ---------- | ------------------------------------------------------------------------- | ------ |
+| .NET       | [awesome-humans/dotnet](https://github.com/awesome-humans/dotnet)         | Live   |
+| Rust       | [awesome-humans/rust](https://github.com/awesome-humans/rust)             | Live   |
+| Kubernetes | [awesome-humans/kubernetes](https://github.com/awesome-humans/kubernetes) | Soon   |
 
 ## Staging contract
 
@@ -133,7 +134,7 @@ just format  # format every file
 just check   # what CI checks on a pull request: formatting, linting, types, and spelling
 ```
 
-To build the site, you also need each live ecosystem's toolchain: the .NET SDK for `dotnet`, and rustup for `rust`.
+To build the site, you also need each live ecosystem's toolchain: the .NET SDK for `dotnet`, and rustup for `rust`. To preview `kubernetes` while it's `soon`, you need Go.
 
 ## Skill drift
 
@@ -152,7 +153,7 @@ A change to that text belongs in every copy. `just skills-drift` runs [`scripts/
 When it fails, make the same change to the other ecosystem's copy. If the difference belongs to one ecosystem, run `just skills-drift --update`, read the change to the recorded file, and commit it. To check a change before you push it, pass your checkouts:
 
 ```sh
-just skills-drift --local dotnet=../../dotnet/main --local rust=../../rust/main
+just skills-drift --local dotnet=../../dotnet/main --local rust=../../rust/main --local kubernetes=../../kubernetes/main
 ```
 
 The `Skills drift` workflow runs it on a pull request here, after a push to an ecosystem's `main`, and weekly. It's separate from the `Site` workflow, so a copy that drifts doesn't stop the site deploying. A pull request in an ecosystem doesn't run it, because the first of a pair of pull requests would always fail.

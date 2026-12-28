@@ -36,3 +36,13 @@ stage = "cargo xtask build-site --out {out}"
 status = "live"
 scope = "The language, Cargo, Clippy, and the crates around them."
 skills = ["follow-opinions", "research-topic", "review-project"]
+
+[[ecosystem]]
+id = "kubernetes"
+name = "Kubernetes"
+repository = "awesome-humans/kubernetes"
+toolchain = "go"
+stage = "go tool checks build-site {out}"
+status = "soon"
+scope = "Deploying apps to any conformant cluster, and running the clusters themselves."
+# Add its skills when the first opinion merges: publish_skills.py rejects an llms.txt that links no opinions.

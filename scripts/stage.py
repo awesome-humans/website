@@ -135,7 +135,7 @@ MARKDOWN_LINK = re.compile(r"\]\((?P<target>[^)\s]+)\)")
 FENCE = re.compile(r"^\s*(?P<marker>`{3,}|~{3,})(?P<rest>.*)$")
 
 # The toolchains build.yml has a setup step for. A new one needs a step there too.
-TOOLCHAINS = {"dotnet", "rust"}
+TOOLCHAINS = {"dotnet", "go", "rust"}
 
 SUMMARY = (
     "Opinionated best practices for each software ecosystem, distilled from the published"
@@ -197,11 +197,15 @@ def fetch(ecosystems: list[Ecosystem], refs: dict[str, str]) -> int:
         toolchains = sorted({ecosystem.toolchain for ecosystem in ecosystems})
         with open(output, "a", encoding="utf-8") as file:
             file.write(f"toolchains={' '.join(toolchains)}\n")
-            # setup-dotnet reads the SDK version from the ecosystem's own global.json.
-            for ecosystem in ecosystems:
-                if ecosystem.toolchain == "dotnet":
-                    file.write(f"dotnet-global-json={REPOS / ecosystem.id / 'global.json'}\n")
-                    break
+            # setup-dotnet and setup-go read the version from the ecosystem's own file.
+            for toolchain, output_name, version_file in (
+                ("dotnet", "dotnet-global-json", "global.json"),
+                ("go", "go-mod", "go.mod"),
+            ):
+                for ecosystem in ecosystems:
+                    if ecosystem.toolchain == toolchain:
+                        file.write(f"{output_name}={REPOS / ecosystem.id / version_file}\n")
+                        break
 
     return report(errors)
 

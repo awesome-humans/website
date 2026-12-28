@@ -74,6 +74,14 @@ jobs:
         working-directory: build/repos/rust
         run: rustup toolchain install
 
+      # The ecosystem's own go.mod decides the version. No cache, so a deployed build takes
+      # nothing that another run saved.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        if: contains(format(' {0} ', steps.fetch.outputs.toolchains), ' go ')
+        with:
+          go-version-file: ${{ steps.fetch.outputs.go-mod }}
+          cache: false
+
       - name: Stage the ecosystems and the shared pages
         run: just stage
 

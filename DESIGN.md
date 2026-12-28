@@ -63,7 +63,7 @@ The brand is crisp and technical: a reference you trust because every claim is c
 
 ## Content in the interface
 
-- **Use sentence case** for headings, buttons, and navigation. Ecosystem names keep their own casing: .NET, C#, F#, Rust, and TypeScript.
+- **Use sentence case** for headings, buttons, and navigation. Ecosystem names keep their own casing: .NET, C#, F#, Kubernetes, Rust, and TypeScript.
 - **Set identifiers in a chip or code,** in lowercase mono: source IDs such as `andrew-lock`, targets such as `net10.0`, and skill names. Never title-case them.
 - **No emoji** in content or the interface.
 
