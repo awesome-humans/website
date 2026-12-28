@@ -18,9 +18,9 @@ permissions:
 
 jobs:
   format-and-lint:
-    # Formatting, linting, types, and spelling are deterministic, so they gate pull
-    # requests. On a push to main they would only repeat what the merged pull request
-    # already passed.
+    # Formatting, linting, types, spelling, and the intake tests are deterministic, so
+    # they gate pull requests. On a push to main they would only repeat what the merged
+    # pull request already passed.
     if: github.event_name != 'schedule' && github.event_name != 'push'
     runs-on: ubuntu-latest
     steps:
@@ -64,6 +64,9 @@ jobs:
 
       - name: Check spelling
         run: just spell
+
+      - name: Test the issue intake script
+        run: just test-intake
 
   links:
     runs-on: ubuntu-latest

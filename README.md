@@ -137,7 +137,7 @@ You need [just](https://just.systems/) to run the commands, [uv](https://docs.as
 ```sh
 just install # the Node and Python tools, at the versions package-lock.json and uv.lock pin
 just format  # format every file
-just check   # what CI checks on a pull request: formatting, linting, types, and spelling
+just check   # what CI checks on a pull request: formatting, linting, types, spelling, and the intake tests
 ```
 
 To build the site, you also need each live ecosystem's toolchain: the .NET SDK for `dotnet`, and rustup for `rust`. To preview `kubernetes` while it's `soon`, you need Go.
