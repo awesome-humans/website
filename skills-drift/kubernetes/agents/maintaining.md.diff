@@ -1,0 +1,16 @@
+--- awesome-humans/dotnet: agents/maintaining.md
++++ awesome-humans/kubernetes: agents/maintaining.md
+@@
+-  - A bullet under [Scope](../README.md#scope), in the form `- **[Title](opinions/<file>.md):** one line on what it covers`. Sort the bullets by title, ignoring case, and keep the unlinked **Libraries** bullet last.
++  - A bullet under [Scope](../README.md#scope), in the form `- **[Title](opinions/<file>.md):** one line on what it covers`. Sort the bullets by title, ignoring case.
+@@
+-  The two orders differ: `architecture.md` is titled "Application architecture". When you rename or remove a file, update both places in the same commit. The same goes for a skill directory and its row in the [Maintenance via skills](../README.md#maintenance-via-skills) table, which is sorted by skill name. `scripts/validate-readme-index.cs` fails the pull request if an entry is missing, out of order, or points at a file that doesn't exist.
++  The two orders can differ, because a file's title needn't start like its name. When you rename or remove a file, update both places in the same commit. A skill directory and its row in README.md's Maintenance via skills table follow the same rule. `just validate-readme-index` fails the pull request if an entry is missing, out of order, or points at a file that doesn't exist.
+@@
+-  | `fix`      | Bug fixes in scripts and workflows                       |
+-  | `feat`     | New features in scripts and workflows                    |
++  | `fix`      | Bug fixes in the checks and workflows                    |
++  | `feat`     | New features in the checks and workflows                 |
+@@
+-- **Update a diagram in the same commit as the skill or lifecycle it shows.** `README.md` has diagrams of the maintenance pipeline and of the research and source-admission lifecycles. They're for orientation only, and the prose here and in the `SKILL.md` files stays canonical. `scripts/export-diagrams.cs` draws them as SVG into `assets/diagrams/`. To change one, edit the data at the top of the diagram's class, rerun the script, and commit both. Never edit an SVG by hand: CI reruns the script and fails on any difference.
++- **Update a diagram in the same commit as the skill or lifecycle it shows.** `README.md` has diagrams of the maintenance pipeline and of the research and source-admission lifecycles. They're for orientation only, and the prose here and in the `SKILL.md` files stays canonical. `just export-diagrams` draws them as SVG into `assets/diagrams/`. To change one, edit the data in its file under `internal/diagram/`, rerun the recipe, and commit both. Never edit an SVG by hand: CI redraws the diagrams and fails on any difference.
