@@ -7,9 +7,6 @@
 -compatibility: Requires git and a checkout of this repository; internet access for source reading
 +compatibility: Requires git and a checkout of this repository; internet access for source reading; a throwaway cluster needed to dry-run manifests
 @@
--Research a topic as [research-topic](../research-topic/SKILL.md) does, and save the result as a research topic on a research branch. This skill writes one thing: the research topic. It changes `opinions/` and `templates/` only through the skills it recommends at the end.
-+Research a topic as `research-topic` does, and save the result as a research topic on a research branch. This skill writes one thing: the research topic. It changes `opinions/` and `templates/` only through the skills it recommends at the end.
-@@
 -2. **Look for a saved topic, then start a worktree.** Use the repository's existing kebab-case name for the topic (`union-types`, not `union-type`), so the branch, topic, and opinions share one search term. Before you create anything, look for the topic in two places:
 +2. **Look for a saved topic, then start a worktree.** Use the repository's existing kebab-case name for the topic (`network-policies`, not `netpol`), so the branch, topic, and opinions share one search term. Before you create anything, look for the topic in two places:
 @@
