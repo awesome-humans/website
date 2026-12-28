@@ -13,7 +13,8 @@ Each ecosystem's content lives in its own repository. This repository owns every
 3. Add its accent to [`pages/stylesheets/awesome-humans.css`](pages/stylesheets/awesome-humans.css) as an `--ah-<id>` token, with a light and a dark value, and map it to `--ah-eco` as the other ecosystems do. [DESIGN.md](DESIGN.md) says where an accent appears.
 4. Add it to the Ecosystem dropdown of [`suggest-source.yml`](.github/ISSUE_TEMPLATE/suggest-source.yml).
 5. Once it's live, add its repository to the app token in [`intake.yml`](.github/workflows/intake.yml).
-6. If the site shows its logo, add it to [`pages/assets/ecosystems/`](pages/assets/ecosystems) as `<id>.svg`, with `<id>-dark.svg` when it doesn't read on a dark ground, and credit it in [`pages/credits.md`](pages/credits.md).
+6. Once the site has deployed with it live, and the app token reaches its repository, edit each open [`suggest-source` issue](https://github.com/awesome-humans/website/issues?q=is%3Aissue%20state%3Aopen%20label%3Asuggest-source) that names it, such as by adding a word to the description. Nothing moves the suggestions that waited here, and an edit makes intake route the issue again.
+7. If the site shows its logo, add it to [`pages/assets/ecosystems/`](pages/assets/ecosystems) as `<id>.svg`, with `<id>-dark.svg` when it doesn't read on a dark ground, and credit it in [`pages/credits.md`](pages/credits.md).
 
 | Ecosystem  | Repository                                                                | Status |
 | ---------- | ------------------------------------------------------------------------- | ------ |
@@ -31,10 +32,15 @@ The site never runs an ecosystem's tooling directly. It runs the ecosystem's `st
 | Other `*.md` pages    | Any layout under `<id>/`. A link between them is relative, and a link to the shared pages climbs out with `../`                                                                                                                                                                                       |
 | `assets/`             | Images and diagrams the pages use. Nothing outside `<id>/`                                                                                                                                                                                                                                            |
 | `nav.json`            | The section's navigation, valid against [`schemas/nav.schema.json`](schemas/nav.schema.json). The site places it under the ecosystem's name                                                                                                                                                           |
-| `sources.json`        | The roster, exported from `AWESOME-HUMANS.md` and valid against [`schemas/sources.schema.json`](schemas/sources.schema.json). The site checks every ecosystem's export against the others, and issue intake reads the published copy                                                                  |
+| `sources.json`        | The roster, exported from `AWESOME-HUMANS.md` and valid against [`schemas/sources.schema.json`](schemas/sources.schema.json). The site checks every ecosystem's export against the others, and issue intake reads the published copy of a live ecosystem's                                            |
 | `llms.txt`            | A complete [llms.txt](https://llmstxt.org) for the ecosystem, served at `/<id>/llms.txt`, with no house opinions in the files it links. The site's root `llms.txt` links to each one                                                                                                                  |
 | `llms-<profile>.txt`  | One for each house profile the ecosystem holds opinions for, linking files with only that profile's house opinions. The site checks each profile against [`houses.toml`](houses.toml)                                                                                                                 |
 | `raw/`                | Optional. Copies of files that differ by house profile, for the `llms` files to link, such as `raw/none/` and `raw/<profile>/`. Name a Markdown copy `*.md.txt`, because the site renders every `.md` file as a page. Put an opinion's citation-free copy beside it, as `<name>.citation-free.md.txt` |
+
+An ecosystem that's still `soon` has no published `sources.json`, so issue intake reads `AWESOME-HUMANS.md` from its repository's `main` instead. Intake fails when that file doesn't have this shape:
+
+- **Headings:** three sections, whose headings open with `## Citable`, `## Watch list`, and `## Opted out`. A section with no sources can leave out its table.
+- **Rows:** the table's first column is headed `id`. The first three cells of each row are the source's ID as inline code, its kind (`person` or `publication`), and a link to it. The link text gives the source's name.
 
 The site puts its reading rules after the summary of each staged `llms.txt` and `llms-<profile>.txt`, so every ecosystem's agents get the same rules. They say to fetch each file as raw text, read every opinion the project uses, say what was read, and use the linked copy. They're `READING` in [`scripts/stage.py`](scripts/stage.py). Don't stage a copy of them. To change one, change it there, and run `just test-llms` to see what agents then read.
 

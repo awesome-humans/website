@@ -45,4 +45,4 @@ toolchain = "go"
 stage = "go tool checks build-site {out}"
 status = "soon"
 scope = "Deploying apps to any conformant cluster, and running the clusters themselves."
-# Add its skills when the first opinion merges: publish_skills.py rejects an llms.txt that links no opinions.
+# Add its skills when the first opinion merges: publish_skills.py rejects an llms.txt that links no opinions. Review by 2027-03-31.
