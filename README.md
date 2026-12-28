@@ -40,7 +40,7 @@ The site never runs an ecosystem's tooling directly. It runs the ecosystem's `st
 An ecosystem that's still `soon` has no published `sources.json`, so issue intake reads `AWESOME-HUMANS.md` from its repository's `main` instead. Intake fails when that file doesn't have this shape:
 
 - **Headings:** three sections, whose headings open with `## Citable`, `## Watch list`, and `## Opted out`. A section with no sources can leave out its table.
-- **Rows:** the table's first column is headed `id`. The first three cells of each row are the source's ID as inline code, its kind (`person` or `publication`), and a link to it. The link text gives the source's name.
+- **Rows:** the table's first column is headed `id`. The first three cells of each row are the source's ID as inline code, its kind (`person` or `publication`), and a link to it. The link text gives the source's name. For a person, the name is only the part before a colon, an opening bracket, or a possessive, such as Jane Smith in `Jane Smith: Blog`.
 
 The site puts its reading rules after the summary of each staged `llms.txt` and `llms-<profile>.txt`, so every ecosystem's agents get the same rules. They say to fetch each file as raw text, read every opinion the project uses, say what was read, and use the linked copy. They're `READING` in [`scripts/stage.py`](scripts/stage.py). Don't stage a copy of them. To change one, change it there, and run `just test-llms` to see what agents then read.
 
