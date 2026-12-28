@@ -15,7 +15,7 @@ hide:
 
 # Awesome lists, <span class="ah-hero__dim">distilled<span class="ah-hero__stop">.</span></span>
 
-An agentic take on awesome lists (such as [awesome-dotnet](https://github.com/quozd/awesome-dotnet) and [awesome-rust](https://github.com/rust-unofficial/awesome-rust)):<br>
+An agentic take on [awesome lists](https://github.com/sindresorhus/awesome):<br>
 distilled, opinionated guidance, thanks to awesome humans.
 
 <div class="ah-row">
