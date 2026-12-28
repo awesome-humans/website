@@ -21,7 +21,7 @@
 @@
 -- Anything CI already enforces: Prettier, markdownlint, cspell, analyzer warnings in `scripts/`, `just validate-metadata`, `just validate-sources`, `just validate-readme-index`, `just validate-skills`, redrawn diagrams, links, and the site's strict build.
 -- Generated files: `package-lock.json`, `packages.lock.json`, `.github/state/`, `assets/diagrams/`, and `artifacts/`.
-+- Anything CI already enforces: Prettier, markdownlint, cspell, zizmor, `gofmt`, `go vet`, staticcheck, `just validate-metadata`, `just validate-sources`, `just validate-readme-index`, `just validate-skills`, redrawn diagrams, links, and staging the site.
++- Anything CI already enforces: Prettier, markdownlint, cspell, zizmor, `gofmt`, `go vet`, staticcheck, `just validate-metadata`, `just validate-sources`, `just validate-readme-index`, `just validate-skills`, redrawn diagrams, links, and the site's strict build.
 +- Generated files: `.github/state/`, `assets/diagrams/`, `go.sum`, and `package-lock.json`.
 @@
 -- An opinion gives one recommendation. A second option gets at most one line on the cost that rules it out.
