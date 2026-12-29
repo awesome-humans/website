@@ -310,7 +310,7 @@
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
   /* The hero's lit heads: brand part of the way from the resting head's colour. */
-  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 30%, var(--ah-grid));
+  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 24%, var(--ah-grid));
 }
 :root[data-ecosystem="dotnet"],
 [data-ecosystem="dotnet"] [data-md-color-scheme],
@@ -920,9 +920,7 @@ html {
   );
   mask: url("../assets/brand/heads.svg") 100vw 100%;
 }
-/* The lit heads. The second mask picks which can light: one unit square for each 48px
-   cell of heads.svg, which it has to match in size. The choice is fixed, so the same
-   heads light each time the pointer comes back. */
+/* The lit heads, each over one of the grid's own: every head near the pointer. */
 .md-typeset .ah-hero__light {
   position: absolute;
   top: calc(-1 * var(--ah-hero-reach));
@@ -936,11 +934,7 @@ html {
     var(--ah-grid-lit) 45%,
     transparent 100%
   );
-  mask:
-    url("../assets/brand/heads.svg") 100vw 100%,
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='336' viewBox='0 0 9 7'%3E%3Cpath d='M1 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1z'/%3E%3C/svg%3E")
-      100vw 100%;
-  mask-composite: intersect;
+  mask: url("../assets/brand/heads.svg") 100vw 100%;
   /* Only the light's own circle is drawn, not the window's width, on each move. */
   clip-path: circle(
     var(--ah-light-radius) at var(--ah-light-x) var(--ah-light-y)
@@ -955,12 +949,6 @@ html {
   opacity: 1;
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .md-typeset .ah-hero__light {
-    display: none;
-  }
-}
-/* Without the intersection, the light would fill the squares instead of the heads. */
-@supports not (mask-composite: intersect) {
   .md-typeset .ah-hero__light {
     display: none;
   }
@@ -980,6 +968,11 @@ html {
     calc(-1 * var(--ah-stripe)) calc(-1 * var(--ah-stripe)) var(--ah-stripe)
       var(--ah-bg),
     0 0 var(--ah-space-2) var(--ah-bg);
+}
+/* The brand link has the least contrast to spare, and the halo leaves gaps in it, such as
+   under the dot of an i. So no head shows behind it at all. */
+.md-typeset .ah-hero p a:not(.ah-btn) {
+  background-color: var(--ah-bg);
 }
 .md-typeset .ah-hero::after {
   bottom: 0;

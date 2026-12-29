@@ -2,7 +2,7 @@
 // stylesheets/awesome-humans.css eases. The grid's fade drifts towards the pointer: this
 // sets --ah-grid-x and --ah-grid-y on .ah-hero, the offset of the fade from the hero's
 // centre, at a sixth of the pointer's distance from that centre and no more than MAX_X
-// or MAX_Y. And some of the heads near the pointer light: this adds a layer of them, and sets
+// or MAX_Y. And the heads near the pointer light: this adds a layer of them, and sets
 // --ah-light-x and --ah-light-y on it, the pointer's place in that layer. Only the fade
 // and the light move, never a head, so the two layers stay in line. A device with no
 // hovering pointer, and a reader who asks for reduced motion, see the grid at rest.
