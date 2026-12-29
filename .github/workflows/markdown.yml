@@ -41,6 +41,8 @@ jobs:
       - uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: just@1.59.0
+          # Fail instead of installing a tool that the action has no checksum for.
+          fallback: none
 
       # npm ci and uv sync --locked, not npm install and uv sync: each honours its lockfile
       # exactly and fails if the lock and manifest disagree, so CI can't float a version.
