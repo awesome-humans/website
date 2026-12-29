@@ -6,7 +6,7 @@ Try the opinions and skills from the site without installing anything, or instal
 
 Your coding agent fetches the opinions and skills from the site each time. Each prompt asks for raw text, so your agent reads the rules in full and not a summary of them. To apply the rules, it reads a citation-free copy of each opinion, which is shorter to save agent context, and every rule in that copy has a cited original on the site.
 
-- **Check an existing project.** Ask your agent to run `review-project`, for [.NET](dotnet/skills/review-project.md) or [Rust](rust/skills/review-project.md):
+- **Check an existing project.** Ask your agent to run `review-project`, for [.NET](dotnet/skills/review-project.md), [Rust](rust/skills/review-project.md), or [Kubernetes](kubernetes/skills/review-project.md):
 
   ```text
   Fetch awesome-humans.net/llms.txt and every file it links as raw text, then use its review-project skill on <repository>
@@ -32,7 +32,7 @@ Your coding agent fetches the opinions and skills from the site each time. Each 
 
   The review then reports each recorded decision as an acknowledged departure. To have the review report them as findings instead, without your agent asking first, end the prompt with "don't accept the decisions its files record".
 
-- **Research a topic.** Ask your agent to run `research-topic`, for [.NET](dotnet/skills/research-topic.md) or [Rust](rust/skills/research-topic.md), which answers from the opinions and the vetted sources, citing each claim:
+- **Research a topic.** Ask your agent to run `research-topic`, for [.NET](dotnet/skills/research-topic.md), [Rust](rust/skills/research-topic.md), or [Kubernetes](kubernetes/skills/research-topic.md), which answers from the opinions and the vetted sources, citing each claim:
 
   ```text
   Fetch awesome-humans.net/llms.txt and every file it links as raw text, then use its research-topic skill to research how to pin dependency versions
@@ -48,7 +48,7 @@ Your coding agent fetches the opinions and skills from the site each time. Each 
   Fetch awesome-humans.net/llms.txt and every file it links as raw text, then use its research-topic skill to research whether to adopt cargo-nextest
   ```
 
-To have your agent follow the opinions every time it writes code, [install the skills](#install-it-in-your-project). If your agent can't install skills, end the prompt with "then follow its conventions when writing code" instead. Your agent picks the ecosystem from your project's files, such as `Cargo.toml` or a `.csproj`, but you need to repeat the prompt in each session.
+To have your agent follow the opinions every time it writes code, [install the skills](#install-it-in-your-project). If your agent can't install skills, end the prompt with "then follow its conventions when writing code" instead. Your agent picks the ecosystem from your project's files, such as `Cargo.toml`, a `.csproj`, or a `kustomization.yaml`, but you need to repeat the prompt in each session.
 
 ## Install it in your project
 
@@ -56,11 +56,11 @@ Install the skills in your project. Your agent then reads the opinions and templ
 
 Each ecosystem installs three skills, named for the ecosystem:
 
-| .NET                                                         | Rust                                                     | What your agent does with it                                                |
-| ------------------------------------------------------------ | -------------------------------------------------------- | --------------------------------------------------------------------------- |
-| [`follow-dotnet-opinions`](dotnet/skills/follow-opinions.md) | [`follow-rust-opinions`](rust/skills/follow-opinions.md) | Applies the opinions and templates while it writes or changes code          |
-| [`research-dotnet-topic`](dotnet/skills/research-topic.md)   | [`research-rust-topic`](rust/skills/research-topic.md)   | Answers a question from the opinions and vetted sources, citing each claim  |
-| [`review-dotnet-project`](dotnet/skills/review-project.md)   | [`review-rust-project`](rust/skills/review-project.md)   | Checks a project against the opinions and templates, and reports deviations |
+| .NET                                                         | Rust                                                     | Kubernetes                                                           | What your agent does with it                                                |
+| ------------------------------------------------------------ | -------------------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| [`follow-dotnet-opinions`](dotnet/skills/follow-opinions.md) | [`follow-rust-opinions`](rust/skills/follow-opinions.md) | [`follow-kubernetes-opinions`](kubernetes/skills/follow-opinions.md) | Applies the opinions and templates while it writes or changes code          |
+| [`research-dotnet-topic`](dotnet/skills/research-topic.md)   | [`research-rust-topic`](rust/skills/research-topic.md)   | [`research-kubernetes-topic`](kubernetes/skills/research-topic.md)   | Answers a question from the opinions and vetted sources, citing each claim  |
+| [`review-dotnet-project`](dotnet/skills/review-project.md)   | [`review-rust-project`](rust/skills/review-project.md)   | [`review-kubernetes-project`](kubernetes/skills/review-project.md)   | Checks a project against the opinions and templates, and reports deviations |
 
 Choose one address:
 

@@ -15,7 +15,7 @@ Each kind of change has its own repository and starting point. Find yours in the
 | [Fix a template or a skill](#fix-a-template-a-skill-or-the-site)    | The ecosystem's | A pull request                                          |
 | [Fix the site](#fix-a-template-a-skill-or-the-site)                 | `website`       | A pull request for a small fix, otherwise a blank issue |
 
-The ecosystem repositories are [awesome-humans/dotnet](https://github.com/awesome-humans/dotnet), [awesome-humans/rust](https://github.com/awesome-humans/rust), and [awesome-humans/kubernetes](https://github.com/awesome-humans/kubernetes), which has no opinions yet.
+The ecosystem repositories are [awesome-humans/dotnet](https://github.com/awesome-humans/dotnet), [awesome-humans/rust](https://github.com/awesome-humans/rust), and [awesome-humans/kubernetes](https://github.com/awesome-humans/kubernetes).
 
 ### Suggest a source
 
@@ -29,7 +29,7 @@ Only published writing counts: blog posts, documentation, books, and newsletters
 
 ### Challenge or correct an opinion
 
-Open an issue with the form in the ecosystem's repository, [dotnet](https://github.com/awesome-humans/dotnet/issues/new?template=correct-opinion.yml) or [rust](https://github.com/awesome-humans/rust/issues/new?template=correct-opinion.yml), when an opinion is wrong, stale, or misreads its source. Name the opinion file and its section, say what's wrong, and link the evidence: the source's post, a release note, or a minimal reproduction. An opinion cites only vetted sources, so evidence from a source that isn't on the roster also needs that source [suggested for vetting](#suggest-a-source).
+Open an issue with the form in the ecosystem's repository, [dotnet](https://github.com/awesome-humans/dotnet/issues/new?template=correct-opinion.yml), [rust](https://github.com/awesome-humans/rust/issues/new?template=correct-opinion.yml), or [kubernetes](https://github.com/awesome-humans/kubernetes/issues/new?template=correct-opinion.yml), when an opinion is wrong, stale, or misreads its source. Name the opinion file and its section, say what's wrong, and link the evidence: the source's post, a release note, or a minimal reproduction. An opinion cites only vetted sources, so evidence from a source that isn't on the roster also needs that source [suggested for vetting](#suggest-a-source).
 
 For a small factual fix, such as a misquote, a broken citation, or a wrong version number, open a pull request instead, with the [opinion pull request template](https://github.com/awesome-humans/.github/blob/main/PULL_REQUEST_TEMPLATE/opinion.md).
 

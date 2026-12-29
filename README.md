@@ -20,7 +20,7 @@ Each ecosystem's content lives in its own repository. This repository owns every
 | ---------- | ------------------------------------------------------------------------- | ------ |
 | .NET       | [awesome-humans/dotnet](https://github.com/awesome-humans/dotnet)         | Live   |
 | Rust       | [awesome-humans/rust](https://github.com/awesome-humans/rust)             | Live   |
-| Kubernetes | [awesome-humans/kubernetes](https://github.com/awesome-humans/kubernetes) | Soon   |
+| Kubernetes | [awesome-humans/kubernetes](https://github.com/awesome-humans/kubernetes) | Live   |
 
 ## Staging contract
 
@@ -140,7 +140,7 @@ just format  # format every file
 just check   # what CI checks on a pull request: formatting, linting, types, spelling, and the intake tests
 ```
 
-To build the site, you also need each live ecosystem's toolchain: the .NET SDK for `dotnet`, and rustup for `rust`. To preview `kubernetes` while it's `soon`, you need Go.
+To build the site, you also need each live ecosystem's toolchain: the .NET SDK for `dotnet`, rustup for `rust`, and Go for `kubernetes`.
 
 ## Skill drift
 
