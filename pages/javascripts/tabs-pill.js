@@ -11,9 +11,13 @@
   const tabOf = (target) =>
     target instanceof Element ? target.closest(".md-tabs__link") : null;
 
+  // Measured against the list, because offsetLeft counts from the nearest positioned
+  // ancestor, and the theme positions the active tab's own item.
   const place = (list, tab) => {
-    list.style.setProperty("--ah-pill-x", `${tab.offsetLeft}px`);
-    list.style.setProperty("--ah-pill-w", `${tab.offsetWidth}px`);
+    const { left, width } = tab.getBoundingClientRect();
+    const x = left - list.getBoundingClientRect().left + list.scrollLeft;
+    list.style.setProperty("--ah-pill-x", `${x}px`);
+    list.style.setProperty("--ah-pill-w", `${width}px`);
   };
 
   // A font that loads, or a new text size, changes the tab under the pill.
