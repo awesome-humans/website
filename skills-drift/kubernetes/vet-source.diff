@@ -3,8 +3,6 @@
 @@
 -"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/Directory.Build.props`, is relative to the repository's root.
 +"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/`, is relative to the repository's root.
-+
-+Phase 6 of [PLAN.md](../../PLAN.md) adds what isn't here yet: `opinions/` and `templates/`. **Review by 2027-03-31.**
 @@
 -   - List the ecosystem repositories with `gh repo list awesome-humans`, and read each roster with `gh api repos/awesome-humans/<repository>/contents/AWESOME-HUMANS.md -H 'Accept: application/vnd.github.raw'`. Today that's `awesome-humans/rust` and `awesome-humans/kubernetes`.
 +   - List the ecosystem repositories with `gh repo list awesome-humans`, and read each roster with `gh api repos/awesome-humans/<repository>/contents/AWESOME-HUMANS.md -H 'Accept: application/vnd.github.raw'`. Today that's `awesome-humans/dotnet` and `awesome-humans/rust`.

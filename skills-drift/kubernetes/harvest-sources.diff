@@ -5,7 +5,7 @@
 +description: Scan the vetted sources in AWESOME-HUMANS.md for new posts and updates, then fold notable guidance into the opinion files. Use on a periodic cadence, or when asked to check what the awesome humans have published lately, or after a major community post (such as a <name> release announcement or a <name> Blog post on upcoming removals) ships.
 @@
 -"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/Directory.Build.props`, is relative to the repository's root.
-+**Don't run a harvest before phase 6 of [PLAN.md](../../PLAN.md),** which adds the first opinion. Stop, and record nothing in the decision log. The first harvest then starts from the date the roster was vetted, so it misses no post. The `Harvest reminder` workflow has no schedule until then, so it opens an issue only when someone runs it by hand. **Review by 2027-03-31.**
++The first harvest starts from the date the roster was vetted, so it misses no post. The `Harvest reminder` workflow has no schedule until phase 6 of [PLAN.md](../../PLAN.md), so it opens an issue only when someone runs it by hand. **Review by 2027-03-31.**
 +
 +"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/`, is relative to the repository's root.
 @@
