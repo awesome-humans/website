@@ -52,7 +52,7 @@ jobs:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           owner: awesome-humans
-          repositories: website,dotnet,rust
+          repositories: website,dotnet,rust,kubernetes
           permission-issues: write
           permission-contents: write
 
