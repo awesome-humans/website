@@ -224,21 +224,15 @@
   --ah-lane-reports: #8253ac;
   --ah-header-bg: var(--ah-eco);
   --ah-header-ink: #ffffff;
-  /* The bar's underline: its ink softened into its colour, as far as 3:1 against the
-     bar allows on every accent, since it alone marks the home link as current. */
+  /* The pill's outline: the bar's ink softened into its colour, as far as 3:1 against the
+     bar allows on every accent, since the pill marks the current page. */
   --ah-header-line: color-mix(
     in srgb,
     var(--ah-header-ink) 63%,
     var(--ah-header-bg)
   );
-  /* The hovered home link's line, at half the current one's strength, and the glow
-     behind it.
-     The fade's glow along the whole bar is far fainter. */
-  --ah-header-line-hover: color-mix(
-    in srgb,
-    var(--ah-header-line) 50%,
-    transparent
-  );
+  /* The glow behind the hovered home link. The fade's, along the whole bar, is far
+     fainter. */
   --ah-header-glow: color-mix(in srgb, var(--ah-header-ink) 15%, transparent);
   --ah-header-glow-fade: color-mix(
     in srgb,
@@ -287,11 +281,6 @@
     var(--ah-header-bg)
   );
   /* The same strengths as in light mode, for this scheme to tune on its own. */
-  --ah-header-line-hover: color-mix(
-    in srgb,
-    var(--ah-header-line) 50%,
-    transparent
-  );
   --ah-header-glow: color-mix(in srgb, var(--ah-header-ink) 15%, transparent);
   --ah-header-glow-fade: color-mix(
     in srgb,
@@ -608,11 +597,7 @@ html {
       var(--ah-glow),
       transparent
     );
-    /* Or the glow's bright edge would tile into the transparent top border. */
-    background-repeat: no-repeat;
-    transition:
-      border-color 150ms,
-      --ah-glow 200ms;
+    transition: --ah-glow 200ms;
   }
   .md-header__inner > .md-logo::after {
     content: attr(aria-label);
@@ -654,6 +639,8 @@ html {
     display: none;
   }
   .md-header .md-tabs__item .md-tabs__link {
+    position: relative;
+    isolation: isolate;
     align-items: center;
     height: 100%;
     margin: 0;
@@ -665,20 +652,6 @@ html {
     font-weight: 600;
   }
 
-  /* One underline marks the current link, the home link or a tab: at the bottom edge of
-     the bar, as wide as the link's padded box. Every link holds the border, transparent
-     until it shows, so nothing moves. The hovered home link draws it at half strength,
-     under a soft glow in --ah-glow that rises from the bar's edge. A hovered tab takes
-     the pill below instead. */
-  .md-header__inner > .md-logo,
-  .md-header .md-tabs__item .md-tabs__link {
-    border-block: var(--ah-stripe) solid transparent;
-  }
-  /* overrides/partials/header-parsed.js marks the home link current on the home page. */
-  .md-header__inner > .md-logo[aria-current="page"],
-  .md-header .md-tabs__item--active .md-tabs__link {
-    border-bottom-color: var(--ah-header-line);
-  }
   /* The ring sits inside the link: the tab list clips anything outside it, and the bar
      has no room above or below. */
   .md-header__inner > .md-logo:focus-visible,
@@ -687,26 +660,28 @@ html {
     outline-offset: calc(-1 * var(--ah-stripe));
   }
 
+  /* The home link never takes the pill below, so its hover is the glow alone. */
   .md-header__inner > .md-logo:hover {
     --ah-glow: var(--ah-header-glow);
 
     opacity: 1;
   }
-  .md-header__inner > .md-logo:not([aria-current]):hover {
-    border-bottom-color: var(--ah-header-line-hover);
-  }
 
-  /* The pill behind the tab under the pointer, or with keyboard focus. The list's own
-     pill glides from tab to tab, where javascripts/tabs-pill.js puts it. Until that
-     script marks the list, each tab fades in a pill of its own. The list is a containing
-     block and a stacking context, from the theme's contain: content, so the pill scrolls
-     with the tabs and stays behind their text. */
+  /* One pill marks the current page's tab, and glides to the tab under the pointer, or
+     with keyboard focus, and back. At first each tab has a pill of its own, and the
+     current one's shows, so it's right on the first frame and without a script. Once the
+     pill has to move, javascripts/tabs-pill.js marks the list, and the list's own pill
+     takes over in the same place. The list is a containing block and a stacking context,
+     from the theme's contain: content, so the pill scrolls with the tabs and stays behind
+     their text. */
   .md-header .md-tabs__list::before,
-  .md-header .md-tabs__list:not([data-ah-pill]) .md-tabs__link::before {
+  .md-header .md-tabs__item .md-tabs__link::before {
     content: "";
+    box-sizing: border-box;
     position: absolute;
     inset-block: var(--ah-space-2);
     z-index: -1;
+    border: var(--ah-hairline) solid var(--ah-header-line);
     border-radius: var(--ah-radius-pill);
     background-color: var(--ah-header-pill);
     opacity: 0;
@@ -717,6 +692,14 @@ html {
     left: var(--ah-pill-x, 0);
     width: var(--ah-pill-w, 0);
   }
+  .md-header .md-tabs__item .md-tabs__link::before {
+    inset-inline: 0;
+  }
+  /* Still, the list's pill replaces the current tab's at once, before it glides away. */
+  .md-header .md-tabs__list[data-ah-pill="still"]::before {
+    opacity: 1;
+    transition: none;
+  }
   .md-header .md-tabs__list[data-ah-pill="on"]::before {
     opacity: 1;
     transition:
@@ -724,41 +707,40 @@ html {
       left 300ms var(--ah-glide),
       width 300ms var(--ah-glide);
   }
-  .md-header .md-tabs__list:not([data-ah-pill]) .md-tabs__link {
-    position: relative;
-    isolation: isolate;
-  }
-  .md-header .md-tabs__list:not([data-ah-pill]) .md-tabs__link::before {
-    /* Measured from inside the link's border. */
-    inset: calc(var(--ah-space-2) - var(--ah-stripe)) 0;
-  }
   .md-header
     .md-tabs__list:not([data-ah-pill])
-    .md-tabs__link:focus-visible::before {
+    :is(
+      .md-tabs__item--active .md-tabs__link,
+      .md-tabs__link:focus-visible
+    )::before {
     opacity: 1;
+  }
+  .md-header .md-tabs__list[data-ah-pill] .md-tabs__link::before {
+    transition: none;
   }
   @media (hover: hover) {
     .md-header .md-tabs__list:not([data-ah-pill]) .md-tabs__link:hover::before {
       opacity: 1;
     }
   }
-  /* Forced colours paint a transparent border, which would underline every link. A
-     system colour is kept, so the resting border takes the bar's. */
+  /* Forced colours drop the pill's fill, so its outline is the mark. It stays on the
+     current tab, thick, and a tab under the pointer has a thin one of its own. */
   @media (forced-colors: active) {
-    .md-header .md-tabs__list::before,
-    .md-header .md-tabs__list .md-tabs__link::before {
-      display: none;
-    }
-    .md-header__inner > .md-logo,
-    .md-header .md-tabs__item .md-tabs__link {
-      border-color: Canvas;
+    .md-header__inner > .md-logo {
       background-image: none;
     }
-    .md-header__inner > .md-logo[aria-current="page"],
-    .md-header .md-tabs__item--active .md-tabs__link,
-    .md-header__inner > .md-logo:hover,
-    .md-header .md-tabs__item .md-tabs__link:hover {
-      border-bottom-color: CanvasText;
+    .md-header .md-tabs__list::before {
+      display: none;
+    }
+    .md-header .md-tabs__list .md-tabs__link::before {
+      border-color: CanvasText;
+    }
+    .md-header .md-tabs__list .md-tabs__link:hover::before {
+      opacity: 1;
+    }
+    .md-header .md-tabs__list .md-tabs__item--active .md-tabs__link::before {
+      border-width: var(--ah-tick);
+      opacity: 1;
     }
   }
   /* With no row under the bar, the sidebars and an anchor's target sit one row higher. */

@@ -1,8 +1,9 @@
-// Moves one pill behind the header bar's tabs, to the tab under the pointer or with
-// keyboard focus. stylesheets/awesome-humans.css draws the pill on .md-tabs__list, fades
-// it in and out, and glides it. This sets the pill's place, --ah-pill-x and --ah-pill-w,
-// and the list's data-ah-pill: "on" while the pill shows, and "off" once it has left.
-// Without the attribute, the stylesheet gives each hovered tab a pill of its own.
+// Moves the pill that marks the current page's tab in the header bar, to the tab under the
+// pointer or with keyboard focus, and back. Until it first moves, the stylesheet,
+// stylesheets/awesome-humans.css, draws it on the current tab itself. From then on, it
+// draws it on .md-tabs__list and glides it, and this sets its place, --ah-pill-x and
+// --ah-pill-w, and the list's data-ah-pill: "still" to put it somewhere at once, "on"
+// while it shows, and "off" where it has no tab to go back to, as on the home page.
 // The listeners are on the document, so they'd outlive tabs that the theme replaces.
 // A block, so these names stay out of the global scope.
 {
@@ -25,6 +26,19 @@
     list.style.setProperty("--ah-pill-w", `${width}px`);
   };
 
+  // The current page's tab. The home page's is hidden, because the home link stands in.
+  const homeOf = (list) => {
+    const tab = list.querySelector(".md-tabs__item--active .md-tabs__link");
+    return tab?.offsetWidth ? tab : null;
+  };
+
+  // Puts the pill somewhere with no glide, in a state that has none.
+  const settle = (list, tab, state) => {
+    list.dataset.ahPill = state;
+    place(list, tab);
+    void getComputedStyle(list, "::before").left;
+  };
+
   // A font that loads, or a new text size, changes the tab under the pill.
   const resized = new ResizeObserver(() => {
     if (current?.isConnected) {
@@ -32,26 +46,29 @@
     }
   });
 
-  const show = (tab) => {
+  // Moves the pill to a tab, or with none, back to the current page's.
+  const show = (wanted) => {
+    const list = (wanted ?? current)?.closest(".md-tabs__list");
+    if (!list) {
+      return;
+    }
+    const home = homeOf(list);
+    const tab = wanted ?? home;
     if (tab === current) {
       return;
     }
     resized.disconnect();
     if (!tab) {
-      current.closest(".md-tabs__list")?.setAttribute("data-ah-pill", "off");
+      list.dataset.ahPill = "off";
       current = null;
       return;
     }
-    const list = tab.closest(".md-tabs__list");
     if (!current?.isConnected) {
-      // Off, the pill has no glide, so it lands on the first tab before it fades in.
-      list.dataset.ahPill = "off";
-      place(list, tab);
-      void getComputedStyle(list, "::before").left;
+      // From the current page's tab, the pill glides. With none, it fades in on the tab.
+      settle(list, home ?? tab, home ? "still" : "off");
       list.dataset.ahPill = "on";
-    } else {
-      place(list, tab);
     }
+    place(list, tab);
     current = tab;
     resized.observe(tab);
   };
