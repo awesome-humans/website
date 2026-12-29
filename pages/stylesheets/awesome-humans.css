@@ -174,7 +174,7 @@
   --ah-text-nav: 0.75rem;
   /* The site name on the header bar, the theme's own title size. */
   --ah-text-title: 0.9rem;
-  /* How far the hero's grid of heads reaches above the hero, over the theme's space above
+  /* How far the hero's scattered heads reach above the hero, over the theme's space above
      the content: the main area's 1.5rem margin, and the content's 0.7rem padding and
      0.4rem spacer. */
   --ah-hero-reach: 2.6rem;
@@ -880,15 +880,15 @@ html {
   initial-value: 0px;
 }
 
-/* Hero: the home banner. No box: a display heading on the page itself, over a grid of
-   small heads, and a hairline under it. The grid is the site's one texture, in
+/* Hero: the home banner. No box: a display heading on the page itself, over a scatter
+   of small heads, and a hairline under it. The heads are the site's one texture, in
    --ah-grid. It and the hairline run out to the window's edges, from under the header,
-   and the theme's overflow-x: hidden on html stops them widening the page. The grid
-   fades out from the hero's centre: the box runs 100vw past the hero on each side, so
+   and the theme's overflow-x: hidden on html stops them widening the page. The heads
+   fade out from the hero's centre: the box runs 100vw past the hero on each side, so
    its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
    half the window's width each way and a little past the box's top and bottom. Under a
    hovering pointer, the fade drifts towards it, and a second layer of heads
-   in brand green shows around it, each over one of the grid's own. Both layers are a
+   in brand green shows around it, each over one of the resting ones. Both layers are a
    gradient, masked to the heads in assets/brand/heads.svg. */
 .md-typeset .ah-hero {
   position: relative;
@@ -908,8 +908,8 @@ html {
   z-index: -1;
   pointer-events: none;
 }
-/* The top reaches back over the theme's space above the content. The heads line up from
-   the bottom, so the hairline never cuts a row. */
+/* The top reaches back over the theme's space above the content. The heads are placed
+   from the bottom, where the tile ends clear, so the hairline never cuts one. */
 .md-typeset .ah-hero::before {
   top: calc(-1 * var(--ah-hero-reach));
   bottom: 0;
@@ -920,7 +920,7 @@ html {
   );
   mask: url("../assets/brand/heads.svg") 100vw 100%;
 }
-/* The lit heads, each over one of the grid's own: every head near the pointer. */
+/* The lit heads, each over one of the resting ones: every head near the pointer. */
 .md-typeset .ah-hero__light {
   position: absolute;
   top: calc(-1 * var(--ah-hero-reach));

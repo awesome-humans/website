@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="336">
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="384">
 <!-- The heads behind the home page's hero, drawn for this site. No head is drawn from a person.
      The stylesheet uses this file as a mask, so only its opacity shows: hair is solid, and
-     skin is faint. Each symbol is one head in a 24px box, and each group is a row of 48px cells. -->
+     skin is faint. Each symbol is one head in a 24px box. They're scattered evenly, at least
+     43px from centre to centre. The tile repeats without a seam, so a head that crosses a
+     side is drawn at both, and none crosses the top or bottom, where the hero's hairline is. -->
 <defs>
 <g id="crop"><path opacity=".4" d="M6.6 10.5c0-3.6 2.3-5.5 5.4-5.5s5.4 1.9 5.4 5.5v3.3c0 2.7-2.7 4.7-5.4 4.7s-5.4-2-5.4-4.7zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.3 10.8C5 5.5 7.7 3 12 3s7 2.5 5.7 7.8C17.2 9 16.5 8 15.3 7.6c-2.2.6-4.4.6-6.6 0C7.5 8 6.8 9 6.3 10.8z"/></g>
 <g id="curls"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M6.9 12.2a3 3 0 0 1-2-4.7 3.3 3.3 0 0 1 2.7-4.3 3.9 3.9 0 0 1 4.4-1.5 3.9 3.9 0 0 1 4.4 1.5 3.3 3.3 0 0 1 2.7 4.3 3 3 0 0 1-2 4.7c.2-2.4-.7-3.9-2.1-4.2-2 .8-4 .8-6 0-1.4.3-2.3 1.8-2.1 4.2z"/></g>
@@ -13,11 +15,136 @@
 <g id="waves"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M6 18.3c-2.2-.5-2.6-2.7-1.5-4.2-1.3-1.5-1.1-3.4.1-4.5C4.6 5.5 7.7 2.9 12 2.9c4.5 0 7.4 2.6 7.4 6.7 1.2 1.1 1.4 3 .1 4.5 1.1 1.5.7 3.7-1.5 4.2-.9.2-1.7-.1-2.2-.6 1.3-2 1.7-4.5 1.3-7.2-3.6.2-6.4-1-8.2-3.6-.3 1.7-1 2.9-2.1 3.7-.3 2.6.1 5.1 1.4 7.1-.5.5-1.3.8-2.2.6z"/></g>
 <g id="tail"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.6 10.7C5.7 6 8.1 3.3 12 3.3c1.9 0 3.5.6 4.5 1.7 3.7-.4 5 3 4 6.2-.4 1.5-.2 2.9.4 4.1-2.6.1-3.7-2-3.3-4.3-1.5-.8-2.7-2-3.4-3.6-1.8 2.1-4.4 3.2-7.6 3.3z"/></g>
 </defs>
-<g transform="translate(12 14)"><use href="#crop"/><use href="#waves" x="48"/><use href="#sweep" x="96"/><use href="#bob" x="144"/><use href="#curls" x="192"/><use href="#bun" x="240"/><use href="#tail" x="288"/><use href="#long" x="336"/><use href="#beard" x="384"/></g>
-<g transform="translate(12 62)"><use href="#curls"/><use href="#long" x="48"/><use href="#crop" x="96"/><use href="#tail" x="144"/><use href="#sweep" transform="matrix(-1 0 0 1 216 0)"/><use href="#waves" x="240"/><use href="#bob" x="288"/><use href="#crop" x="336"/><use href="#bun" x="384"/></g>
-<g transform="translate(12 110)"><use href="#tail"/><use href="#sweep" x="48"/><use href="#bun" x="96"/><use href="#beard" x="144"/><use href="#long" x="192"/><use href="#crop" x="240"/><use href="#curls" transform="matrix(-1 0 0 1 312 0)"/><use href="#waves" x="336"/><use href="#bob" x="384"/></g>
-<g transform="translate(12 158)"><use href="#waves"/><use href="#bob" x="48"/><use href="#curls" x="96"/><use href="#crop" transform="matrix(-1 0 0 1 168 0)"/><use href="#tail" x="192"/><use href="#sweep" x="240"/><use href="#bun" x="288"/><use href="#tail" transform="matrix(-1 0 0 1 360 0)"/><use href="#long" x="384"/></g>
-<g transform="translate(12 206)"><use href="#long"/><use href="#crop" x="48"/><use href="#waves" x="96"/><use href="#bun" x="144"/><use href="#sweep" x="192"/><use href="#bob" x="240"/><use href="#beard" x="288"/><use href="#curls" x="336"/><use href="#sweep" transform="matrix(-1 0 0 1 408 0)"/></g>
-<g transform="translate(12 254)"><use href="#bun"/><use href="#tail" transform="matrix(-1 0 0 1 72 0)"/><use href="#bob" x="96"/><use href="#long" x="144"/><use href="#crop" x="192"/><use href="#curls" x="240"/><use href="#waves" x="288"/><use href="#sweep" x="336"/><use href="#tail" x="384"/></g>
-<g transform="translate(12 302)"><use href="#sweep"/><use href="#curls" x="48"/><use href="#beard" x="96"/><use href="#waves" x="144"/><use href="#tail" transform="matrix(-1 0 0 1 216 0)"/><use href="#bun" x="240"/><use href="#long" transform="matrix(-1 0 0 1 312 0)"/><use href="#crop" x="336"/><use href="#bob" x="384"/></g>
+<use href="#sweep" x="44" y="2"/>
+<use href="#waves" transform="matrix(-1 0 0 1 348 2)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 621 2)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 113 5)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 461 7)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 23 8)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 791 8)"/>
+<use href="#long" transform="matrix(-1 0 0 1 304 10)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 541 11)"/>
+<use href="#bun" x="134" y="12"/>
+<use href="#long" transform="matrix(-1 0 0 1 392 16)"/>
+<use href="#sweep" x="234" y="18"/>
+<use href="#long" transform="matrix(-1 0 0 1 704 18)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 749 20)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 660 22)"/>
+<use href="#crop" x="179" y="24"/>
+<use href="#crop" x="560" y="24"/>
+<use href="#bob" transform="matrix(-1 0 0 1 500 28)"/>
+<use href="#waves" x="407" y="39"/>
+<use href="#bob" x="325" y="47"/>
+<use href="#waves" x="54" y="48"/>
+<use href="#bun" x="0" y="52"/>
+<use href="#bun" x="277" y="54"/>
+<use href="#bob" x="138" y="57"/>
+<use href="#tail" x="533" y="58"/>
+<use href="#sweep" x="659" y="60"/>
+<use href="#crop" x="368" y="62"/>
+<use href="#bob" x="583" y="63"/>
+<use href="#tail" transform="matrix(-1 0 0 1 119 74)"/>
+<use href="#bun" transform="matrix(-1 0 0 1 458 75)"/>
+<use href="#crop" transform="matrix(-1 0 0 1 753 76)"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 519 80)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 269 86)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 359 91)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 224 93)"/>
+<use href="#long" x="15" y="94"/>
+<use href="#bob" transform="matrix(-1 0 0 1 712 94)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 314 98)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 646 99)"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 84 102)"/>
+<use href="#long" x="148" y="102"/>
+<use href="#long" x="397" y="105"/>
+<use href="#beard" transform="matrix(-1 0 0 1 485 109)"/>
+<use href="#bun" transform="matrix(-1 0 0 1 555 109)"/>
+<use href="#crop" transform="matrix(-1 0 0 1 282 129)"/>
+<use href="#bun" x="661" y="129"/>
+<use href="#curls" x="716" y="129"/>
+<use href="#long" x="590" y="131"/>
+<use href="#crop" transform="matrix(-1 0 0 1 117 132)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 206 136)"/>
+<use href="#beard" x="334" y="136"/>
+<use href="#bob" transform="matrix(-1 0 0 1 31 137)"/>
+<use href="#waves" x="428" y="139"/>
+<use href="#curls" x="377" y="145"/>
+<use href="#bob" x="485" y="147"/>
+<use href="#bun" transform="matrix(-1 0 0 1 74 148)"/>
+<use href="#curls" x="549" y="151"/>
+<use href="#beard" x="140" y="153"/>
+<use href="#bun" x="222" y="157"/>
+<use href="#sweep" x="294" y="157"/>
+<use href="#waves" transform="matrix(-1 0 0 1 660 165)"/>
+<use href="#tail" x="744" y="167"/>
+<use href="#bob" transform="matrix(-1 0 0 1 617 176)"/>
+<use href="#waves" x="83" y="177"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 430 179)"/>
+<use href="#tail" x="514" y="181"/>
+<use href="#long" transform="matrix(-1 0 0 1 725 182)"/>
+<use href="#crop" x="459" y="184"/>
+<use href="#bob" transform="matrix(-1 0 0 1 373 185)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 48 190)"/>
+<use href="#curls" x="187" y="196"/>
+<use href="#sweep" x="140" y="203"/>
+<use href="#beard" x="654" y="206"/>
+<use href="#sweep" x="564" y="209"/>
+<use href="#bob" x="242" y="210"/>
+<use href="#sweep" x="738" y="211"/>
+<use href="#tail" transform="matrix(-1 0 0 1 121 219)"/>
+<use href="#bun" transform="matrix(-1 0 0 1 448 221)"/>
+<use href="#crop" transform="matrix(-1 0 0 1 636 222)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 310 223)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 399 226)"/>
+<use href="#long" transform="matrix(-1 0 0 1 76 227)"/>
+<use href="#bun" transform="matrix(-1 0 0 1 714 232)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 552 234)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 353 237)"/>
+<use href="#waves" x="206" y="238"/>
+<use href="#beard" x="485" y="246"/>
+<use href="#curls" x="578" y="252"/>
+<use href="#crop" x="753" y="253"/>
+<use href="#crop" x="-15" y="253"/>
+<use href="#bob" x="159" y="255"/>
+<use href="#curls" x="103" y="263"/>
+<use href="#tail" x="443" y="264"/>
+<use href="#tail" transform="matrix(-1 0 0 1 670 264)"/>
+<use href="#bob" transform="matrix(-1 0 0 1 52 267)"/>
+<use href="#long" transform="matrix(-1 0 0 1 268 268)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 314 268)"/>
+<use href="#long" transform="matrix(-1 0 0 1 730 274)"/>
+<use href="#long" transform="matrix(-1 0 0 1 408 275)"/>
+<use href="#long" x="521" y="278"/>
+<use href="#crop" x="201" y="283"/>
+<use href="#crop" transform="matrix(-1 0 0 1 357 284)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 91 290)"/>
+<use href="#bob" x="577" y="297"/>
+<use href="#tail" transform="matrix(-1 0 0 1 769 297)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 1 297)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 181 300)"/>
+<use href="#crop" x="482" y="302"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 137 307)"/>
+<use href="#sweep" x="637" y="308"/>
+<use href="#bob" transform="matrix(-1 0 0 1 460 309)"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 315 312)"/>
+<use href="#curls" x="683" y="312"/>
+<use href="#bob" transform="matrix(-1 0 0 1 268 314)"/>
+<use href="#sweep" x="538" y="319"/>
+<use href="#long" transform="matrix(-1 0 0 1 64 326)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 217 327)"/>
+<use href="#bun" transform="matrix(-1 0 0 1 356 330)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 400 335)"/>
+<use href="#bun" x="-3" y="337"/>
+<use href="#bun" x="765" y="337"/>
+<use href="#crop" transform="matrix(-1 0 0 1 107 341)"/>
+<use href="#bun" x="610" y="344"/>
+<use href="#long" transform="matrix(-1 0 0 1 167 345)"/>
+<use href="#bob" x="720" y="346"/>
+<use href="#bun" transform="matrix(-1 0 0 1 486 347)"/>
+<use href="#sweep" x="417" y="350"/>
+<use href="#curls" x="270" y="351"/>
+<use href="#tail" transform="matrix(-1 0 0 1 531 351)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 250 357)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 587 357)"/>
+<use href="#waves" x="676" y="357"/>
 </svg>
