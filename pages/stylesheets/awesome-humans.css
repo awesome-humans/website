@@ -948,7 +948,7 @@ html {
    is positioned, so it paints above every line's space, and no line fades the next. */
 .md-typeset .ah-hero__clear {
   background-color: var(--ah-bg);
-  box-shadow: 0 0 var(--ah-space-4) var(--ah-space-3) var(--ah-bg);
+  box-shadow: 0 0 var(--ah-space-3) var(--ah-space-4) var(--ah-bg);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
