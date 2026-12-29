@@ -6,8 +6,6 @@
 @@
 -"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/Directory.Build.props`, is relative to the repository's root.
 +"This repository" in this skill means [<repository>](https://github.com/<repository>). Run the skill in a checkout, where each path in it, such as `opinions/` or `templates/`, is relative to the repository's root.
-+
-+Phase 6 of [PLAN.md](../../PLAN.md) adds what isn't here yet: `opinions/` and `templates/`. **Review by 2027-03-31.**
 @@
 -   - **References:** A named package's own documentation, release notes, issues, and pull requests, or the standard behind a named format. They promote as inline links. A reference supports a reference fact without a roster source, and corroborates a roster-sourced claim. References never go in `sources:`, never support a choice or a judgement alone, and don't belong on the roster ([awesome-humans/website: Admission criteria](https://github.com/awesome-humans/website/blob/main/pages/conventions/admission-criteria.md#reserved-ids-markings-and-references)).
 +   - **References:** A named tool's own documentation, changelog, issues, and pull requests, or the standard behind a named format. They promote as inline links. A reference supports a reference fact without a roster source, and corroborates a roster-sourced claim. References never go in `sources:`, never support a choice or a judgement alone, and don't belong on the roster ([awesome-humans/website: Admission criteria](https://github.com/awesome-humans/website/blob/main/pages/conventions/admission-criteria.md#reserved-ids-markings-and-references)).
