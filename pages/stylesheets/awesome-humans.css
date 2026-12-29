@@ -169,11 +169,11 @@
   --ah-text-nav: 0.75rem;
   /* The site name on the header bar, the theme's own title size. */
   --ah-text-title: 0.9rem;
-  /* How far the hero's dot grid reaches above the hero, over the theme's space above
+  /* How far the hero's grid of heads reaches above the hero, over the theme's space above
      the content: the main area's 1.5rem margin, and the content's 0.7rem padding and
      0.4rem spacer. */
   --ah-hero-reach: 2.6rem;
-  /* How far from the pointer the hero's dots light. */
+  /* How far from the pointer the hero's heads light. */
   --ah-light-radius: 170px;
   /* The sidebar's width on a large screen, down from the theme's 12.1rem, and wide
      enough to keep a section title such as "Awesome humans" on one line. */
@@ -196,7 +196,7 @@
   /* Code keeps the plain surface, which the theme's syntax colours are set against. */
   --ah-code: #f6f7f8;
   --ah-line: #e3e6ea;
-  /* The hero's dot grid at rest: darker than a hairline, and all a touch screen sees. */
+  /* The hero's heads at rest: just darker than a hairline, and all a touch screen sees. */
   --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 5%);
   --ah-ink: #0d1117;
   --ah-ink-2: #3b4450;
@@ -299,7 +299,7 @@
 :root,
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
-  /* The hero's lit dots: brand part of the way from the resting dot's colour. */
+  /* The hero's lit heads: brand part of the way from the resting head's colour. */
   --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 30%, var(--ah-grid));
 }
 :root[data-ecosystem="dotnet"],
@@ -819,15 +819,16 @@ html {
   initial-value: 0px;
 }
 
-/* Hero: the home banner. No box: a display heading on the page itself, over a dot grid
-   like graph paper, and a hairline under it. The grid is the site's one texture, in
+/* Hero: the home banner. No box: a display heading on the page itself, over a grid of
+   small heads, and a hairline under it. The grid is the site's one texture, in
    --ah-grid. It and the hairline run out to the window's edges, from under the header,
    and the theme's overflow-x: hidden on html stops them widening the page. The grid
    fades out from the hero's centre: the box runs 100vw past the hero on each side, so
    its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
    half the window's width each way and a little past the box's top and bottom. Under a
-   hovering pointer, the fade drifts towards it, and a second layer of dots in brand
-   green shows around it, each over one of the grid's own. */
+   hovering pointer, the fade drifts towards it, and a second layer of heads
+   in brand green shows around it, each over one of the grid's own. Both layers are a
+   gradient, masked to the heads in assets/brand/heads.svg. */
 .md-typeset .ah-hero {
   position: relative;
   isolation: isolate;
@@ -846,7 +847,8 @@ html {
   z-index: -1;
   pointer-events: none;
 }
-/* The top reaches back over the theme's space above the content. */
+/* The top reaches back over the theme's space above the content. The heads line up from
+   the bottom, so the hairline never cuts a row. */
 .md-typeset .ah-hero::before {
   top: calc(-1 * var(--ah-hero-reach));
   bottom: 0;
@@ -857,7 +859,9 @@ html {
   );
   mask: url("../assets/brand/heads.svg") 100vw 100%;
 }
-/* The lit dots, each over one of the grid's own and a little larger. */
+/* The lit heads. The second mask picks which can light: one unit square for each 48px
+   cell of heads.svg, which it has to match in size. The choice is fixed, so the same
+   heads light each time the pointer comes back. */
 .md-typeset .ah-hero__light {
   position: absolute;
   top: calc(-1 * var(--ah-hero-reach));
@@ -900,8 +904,8 @@ html {
     display: none;
   }
 }
-/* A halo of the page's colour keeps the dots off the letters: a copy of each letter
-   --ah-stripe to each side, and a soft one behind. */
+/* A halo of the page's colour keeps the heads off the letters: a copy of each letter
+   --ah-stripe to each side and corner, and a soft one behind. */
 .md-typeset .ah-hero h1,
 .md-typeset .ah-hero p {
   text-shadow:
@@ -975,7 +979,7 @@ html {
     margin-right: var(--ah-toc-space-wide);
   }
 
-  /* The hero's dot grid and hairline reach under the navigation. The sidebar is sticky
+  /* The hero's grid and hairline reach under the navigation. The sidebar is sticky
      with no z-index and comes before the content, so the hero, positioned and later,
      would paint over its links. Lift the sidebar above it. Below 76.25em the sidebar is
      the theme's drawer, with its own z-index. */

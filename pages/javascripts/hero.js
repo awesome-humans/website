@@ -1,10 +1,10 @@
-// Moves the home hero's dot grid with a hovering pointer, in two ways that
+// Moves the home hero's grid of heads with a hovering pointer, in two ways that
 // stylesheets/awesome-humans.css eases. The grid's fade drifts towards the pointer: this
 // sets --ah-grid-x and --ah-grid-y on .ah-hero, the offset of the fade from the hero's
 // centre, at a sixth of the pointer's distance from that centre and no more than MAX_X
-// or MAX_Y. And the dots near the pointer light: this adds a layer of them, and sets
+// or MAX_Y. And some of the heads near the pointer light: this adds a layer of them, and sets
 // --ah-light-x and --ah-light-y on it, the pointer's place in that layer. Only the fade
-// and the light move, never a dot, so the two layers stay in line. A device with no
+// and the light move, never a head, so the two layers stay in line. A device with no
 // hovering pointer, and a reader who asks for reduced motion, see the grid at rest.
 // A block, so these names stay out of the global scope, which the theme's own scripts
 // share. The helpers are arrow functions, because a function declaration in a block
