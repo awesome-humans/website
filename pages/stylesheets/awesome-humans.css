@@ -197,7 +197,7 @@
   --ah-code: #f6f7f8;
   --ah-line: #e3e6ea;
   /* The hero's dot grid at rest: darker than a hairline, and all a touch screen sees. */
-  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 40%);
+  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 5%);
   --ah-ink: #0d1117;
   --ah-ink-2: #3b4450;
   --ah-muted: #5b6572;
@@ -250,7 +250,7 @@
   --ah-raised: color-mix(in srgb, var(--ah-eco) 2%, #1c232c);
   --ah-code: #151a21;
   --ah-line: #2a323c;
-  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 40%);
+  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 5%);
   --ah-ink: #e8ecf0;
   --ah-ink-2: #c3cad2;
   --ah-muted: #8b95a1;
@@ -300,7 +300,7 @@
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
   /* The hero's lit dots: brand part of the way from the resting dot's colour. */
-  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 45%, var(--ah-grid));
+  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 30%, var(--ah-grid));
 }
 :root[data-ecosystem="dotnet"],
 [data-ecosystem="dotnet"] [data-md-color-scheme],
@@ -851,17 +851,11 @@ html {
   top: calc(-1 * var(--ah-hero-reach));
   bottom: 0;
   background-image: radial-gradient(
-    circle,
-    var(--ah-grid) 1.5px,
-    transparent 1.5px
-  );
-  background-position: 100vw 0;
-  background-size: var(--ah-space-6) var(--ah-space-6);
-  mask-image: radial-gradient(
     50vw 60% at calc(50% + var(--ah-grid-x)) calc(50% + var(--ah-grid-y)),
-    #000 40%,
+    var(--ah-grid) 40%,
     transparent 100%
   );
+  mask: url("../assets/brand/heads.svg") 100vw 100%;
 }
 /* The lit dots, each over one of the grid's own and a little larger. */
 .md-typeset .ah-hero__light {
@@ -873,16 +867,18 @@ html {
   z-index: -1;
   pointer-events: none;
   background-image: radial-gradient(
-    circle,
-    var(--ah-grid-lit) 1.6px,
-    transparent 1.6px
-  );
-  background-position: 100vw 0;
-  background-size: var(--ah-space-6) var(--ah-space-6);
-  mask-image: radial-gradient(
     circle var(--ah-light-radius) at var(--ah-light-x) var(--ah-light-y),
-    #000 45%,
+    var(--ah-grid-lit) 45%,
     transparent 100%
+  );
+  mask:
+    url("../assets/brand/heads.svg") 100vw 100%,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='432' height='336' viewBox='0 0 9 7'%3E%3Cpath d='M1 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM7 2h1v1h-1zM1 3h1v1h-1zM3 3h1v1h-1zM8 3h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM5 5h1v1h-1zM8 5h1v1h-1zM0 6h1v1h-1zM2 6h1v1h-1zM7 6h1v1h-1z'/%3E%3C/svg%3E")
+      100vw 100%;
+  mask-composite: intersect;
+  /* Only the light's own circle is drawn, not the window's width, on each move. */
+  clip-path: circle(
+    var(--ah-light-radius) at var(--ah-light-x) var(--ah-light-y)
   );
   opacity: 0;
   transition:
@@ -898,6 +894,12 @@ html {
     display: none;
   }
 }
+/* Without the intersection, the light would fill the squares instead of the heads. */
+@supports not (mask-composite: intersect) {
+  .md-typeset .ah-hero__light {
+    display: none;
+  }
+}
 /* A halo of the page's colour keeps the dots off the letters: a copy of each letter
    --ah-stripe to each side, and a soft one behind. */
 .md-typeset .ah-hero h1,
@@ -907,6 +909,11 @@ html {
     calc(-1 * var(--ah-stripe)) 0 var(--ah-stripe) var(--ah-bg),
     0 var(--ah-stripe) var(--ah-stripe) var(--ah-bg),
     0 calc(-1 * var(--ah-stripe)) var(--ah-stripe) var(--ah-bg),
+    var(--ah-stripe) var(--ah-stripe) var(--ah-stripe) var(--ah-bg),
+    var(--ah-stripe) calc(-1 * var(--ah-stripe)) var(--ah-stripe) var(--ah-bg),
+    calc(-1 * var(--ah-stripe)) var(--ah-stripe) var(--ah-stripe) var(--ah-bg),
+    calc(-1 * var(--ah-stripe)) calc(-1 * var(--ah-stripe)) var(--ah-stripe)
+      var(--ah-bg),
     0 0 var(--ah-space-2) var(--ah-bg);
 }
 .md-typeset .ah-hero::after {
