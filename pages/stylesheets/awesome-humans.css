@@ -961,26 +961,17 @@ html {
     display: none;
   }
 }
-/* A halo of the page's colour keeps the heads off the letters: a copy of each letter
-   --ah-stripe to each side and corner, and a soft one behind. */
-.md-typeset .ah-hero h1,
-.md-typeset .ah-hero p {
-  text-shadow:
-    var(--ah-stripe) 0 var(--ah-stripe) var(--ah-bg),
-    calc(-1 * var(--ah-stripe)) 0 var(--ah-stripe) var(--ah-bg),
-    0 var(--ah-stripe) var(--ah-stripe) var(--ah-bg),
-    0 calc(-1 * var(--ah-stripe)) var(--ah-stripe) var(--ah-bg),
-    var(--ah-stripe) var(--ah-stripe) var(--ah-stripe) var(--ah-bg),
-    var(--ah-stripe) calc(-1 * var(--ah-stripe)) var(--ah-stripe) var(--ah-bg),
-    calc(-1 * var(--ah-stripe)) var(--ah-stripe) var(--ah-stripe) var(--ah-bg),
-    calc(-1 * var(--ah-stripe)) calc(-1 * var(--ah-stripe)) var(--ah-stripe)
-      var(--ah-bg),
-    0 0 var(--ah-space-2) var(--ah-bg);
-}
-/* The brand link has the least contrast to spare, and the halo leaves gaps in it, such as
-   under the dot of an i. So no head shows behind it at all. */
-.md-typeset .ah-hero p a:not(.ah-btn) {
+/* Space round the hero's text, clear of heads: the page's colour behind each line, with a
+   soft edge. It follows the lines, so the heads stay beside a short one. The inner span
+   is positioned, so it paints above every line's space, and no line fades the next. */
+.md-typeset .ah-hero__clear {
   background-color: var(--ah-bg);
+  box-shadow: 0 0 var(--ah-space-4) var(--ah-space-3) var(--ah-bg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.md-typeset .ah-hero__clear > span {
+  position: relative;
 }
 .md-typeset .ah-hero::after {
   bottom: 0;
