@@ -16,7 +16,8 @@ Written on 2026-12-26 from the live site, the site's code at `d0b3b13`, and the 
 
 - **Your agent's provider receives what the agent reads,** including your project's code. The skills write their reports in your conversation, and nothing in them sends a report to Awesome Humans.
 - **Without an install, your agent fetches files from the site,** so Cloudflare sees which opinions it asks for. The skills send it to `raw.githubusercontent.com` for some files, which GitHub serves.
-- **`research-topic` reads the web,** so a search provider can see your question, and each site can see the visit. `review-project` can run `cargo audit` and `cargo deny check` on a Rust project, which download the RustSec advisory database. On a Kubernetes project, `follow-opinions` and `review-project` download a chart's dependencies or a remote base only if you agree, and so does `follow-opinions` for the node image of a test cluster.
+- **`research-topic` reads the web,** so a search provider can see your question, and each site can see the visit. `review-project` can run `cargo audit` and `cargo deny check` on a Rust project, which download the RustSec advisory database.
+- **On a Kubernetes project, `follow-opinions` and `review-project` read the web too.** Without asking, they can read `kubernetes.io` for its API deprecation guide and its releases, and the documentation of a project whose custom resources you use. `follow-opinions` can also read your provider's documentation. Each site can see the visit. Both skills download a chart's dependencies or a remote base only if you agree, and so does `follow-opinions` for the node image of a test cluster.
 - **`npx skills` reports to its maker.** Vercel's CLI sends `skills.sh` an event when you add, update, or remove skills. In versions 1.11.0 and 1.12.2, the event for an install holds:
   - The address you installed from, and the skills' names.
   - The agents you installed them for, and whether the install was global.
