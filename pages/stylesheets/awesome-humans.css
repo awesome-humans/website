@@ -953,6 +953,14 @@ html {
     display: none;
   }
 }
+/* A browser without the unprefixed mask, such as Chrome before 120, would fill the hero
+   with the gradients instead of the heads. */
+@supports not (mask-image: none) {
+  .md-typeset .ah-hero::before,
+  .md-typeset .ah-hero__light {
+    display: none;
+  }
+}
 /* A halo of the page's colour keeps the heads off the letters: a copy of each letter
    --ah-stripe to each side and corner, and a soft one behind. */
 .md-typeset .ah-hero h1,
