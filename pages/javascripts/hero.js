@@ -4,8 +4,10 @@
 // centre, at a sixth of the pointer's distance from that centre and no more than MAX_X
 // or MAX_Y. And the heads near the pointer light: this adds a layer of them, and sets
 // --ah-light-x and --ah-light-y on it, the pointer's place in that layer. Only the fade
-// and the light move, never a head, so the two layers stay in line. A device with no
-// hovering pointer, and a reader who asks for reduced motion, see the heads at rest.
+// and the light move, never a head, so the two layers stay in line. The light goes out
+// where it is once the pointer is off the heads, whether the pointer moved or the page
+// scrolled, and comes on again where the pointer returns. A device with no hovering
+// pointer, and a reader who asks for reduced motion, see the heads at rest.
 // A block, so these names stay out of the global scope, which the theme's own scripts
 // share. The helpers are arrow functions, because a function declaration in a block
 // still reaches the global scope in a classic script.
@@ -34,54 +36,103 @@
       set(hero, "--ah-grid-y", y);
     };
 
+    // The header bar covers the top of the heads once the page scrolls.
+    const bar = document.querySelector(".md-header");
+    const ON = "ah-hero__light--on";
+
+    // Off, the light has no glide, so it stops where it is instead of catching up with
+    // the pointer while it fades.
+    const goOut = () => {
+      if (light.classList.contains(ON)) {
+        const now = getComputedStyle(light);
+        const x = now.getPropertyValue("--ah-light-x");
+        const y = now.getPropertyValue("--ah-light-y");
+        light.classList.remove(ON);
+        light.style.setProperty("--ah-light-x", x);
+        light.style.setProperty("--ah-light-y", y);
+      }
+    };
+
+    // The pointer's place in the window, or null once it has left.
+    let pointer = null;
     let frame = 0;
-    let pointerX = 0;
-    let pointerY = 0;
+    let moved = false;
+
+    const shine = () => {
+      const lit = light.getBoundingClientRect();
+      // A pressed button keeps the pointer's events coming from outside the window.
+      const over =
+        pointer.x >= 0 &&
+        pointer.x < innerWidth &&
+        pointer.y >=
+          Math.max(lit.top, bar?.getBoundingClientRect().bottom ?? 0) &&
+        pointer.y <= lit.bottom;
+      if (!over) {
+        goOut();
+        return;
+      }
+      // A light that's still fading comes back on from where it is, and glides.
+      const showing = getComputedStyle(light).opacity !== "0";
+      if (showing) {
+        light.classList.add(ON);
+      }
+      set(light, "--ah-light-x", pointer.x - lit.left);
+      set(light, "--ah-light-y", pointer.y - lit.top);
+      if (!showing) {
+        // Reading the style puts a light that's out in its new place before it comes on.
+        void getComputedStyle(light).getPropertyValue("--ah-light-x");
+        light.classList.add(ON);
+      }
+    };
+
+    const update = () => {
+      frame = 0;
+      // Tracking may have stopped, or the pointer left, since the frame was queued.
+      if (!pointer || !tracking.matches) {
+        return;
+      }
+      if (moved) {
+        moved = false;
+        const box = hero.getBoundingClientRect();
+        drift(
+          clamp((pointer.x - (box.left + box.width / 2)) * FOLLOW, MAX_X),
+          clamp((pointer.y - (box.top + box.height / 2)) * FOLLOW, MAX_Y),
+        );
+      }
+      shine();
+    };
+    const queue = () => {
+      if (!frame && pointer && tracking.matches) {
+        frame = requestAnimationFrame(update);
+      }
+    };
 
     addEventListener(
       "pointermove",
       (event) => {
-        if (event.pointerType === "touch") {
-          return;
+        if (event.pointerType !== "touch") {
+          pointer = { x: event.clientX, y: event.clientY };
+          moved = true;
+          queue();
         }
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        if (frame || !tracking.matches) {
-          return;
-        }
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          // Tracking may have stopped since the frame was queued.
-          if (!tracking.matches) {
-            return;
-          }
-          const box = hero.getBoundingClientRect();
-          drift(
-            clamp((pointerX - (box.left + box.width / 2)) * FOLLOW, MAX_X),
-            clamp((pointerY - (box.top + box.height / 2)) * FOLLOW, MAX_Y),
-          );
-          // The layer spans the window, so only the pointer's height can leave it.
-          const lit = light.getBoundingClientRect();
-          const over = pointerY >= lit.top && pointerY <= lit.bottom;
-          light.classList.toggle("ah-hero__light--on", over);
-          if (over) {
-            set(light, "--ah-light-x", pointerX - lit.left);
-            set(light, "--ah-light-y", pointerY - lit.top);
-          }
-        });
       },
       { passive: true },
     );
+    // A scroll moves the heads under a still pointer, and sends no pointer event.
+    addEventListener("scroll", queue, { passive: true });
 
     // The fade goes back to the centre, and the light goes out, when the pointer leaves
-    // the window or tracking stops. Cancel a queued frame first, or it would undo this.
+    // the window, a drag takes its events, or tracking stops.
     const reset = () => {
-      cancelAnimationFrame(frame);
-      frame = 0;
+      pointer = null;
       drift(0, 0);
-      light.classList.remove("ah-hero__light--on");
+      goOut();
     };
     document.documentElement.addEventListener("mouseleave", reset);
+    addEventListener("blur", reset);
+    addEventListener("pagehide", reset);
+    document.addEventListener("dragstart", reset);
+    document.addEventListener("pointercancel", reset);
     tracking.addEventListener("change", reset);
   }
 }

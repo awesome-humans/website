@@ -922,13 +922,15 @@ html {
     var(--ah-light-radius) at var(--ah-light-x) var(--ah-light-y)
   );
   opacity: 0;
+  transition: opacity 500ms;
+}
+/* Only a light that's on glides after the pointer. One that's going out fades in place. */
+.md-typeset .ah-hero__light--on {
+  opacity: 1;
   transition:
     opacity 300ms,
     --ah-light-x 120ms ease-out,
     --ah-light-y 120ms ease-out;
-}
-.md-typeset .ah-hero__light--on {
-  opacity: 1;
 }
 @media (hover: none), (prefers-reduced-motion: reduce) {
   .md-typeset .ah-hero__light {
