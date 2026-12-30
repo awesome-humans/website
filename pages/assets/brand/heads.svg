@@ -31,7 +31,7 @@
 <use href="#bald" transform="matrix(-1 0 0 1 304 10)"/>
 <use href="#fringe" transform="matrix(-1 0 0 1 541 11)"/>
 <use href="#bun" x="134" y="12"/>
-<use href="#long" transform="matrix(-1 0 0 1 392 16)"/>
+<use href="#crop" transform="matrix(-1 0 0 1 392 16)"/>
 <use href="#sweep" x="234" y="18"/>
 <use href="#beard" transform="matrix(-1 0 0 1 704 18)"/>
 <use href="#curls" transform="matrix(-1 0 0 1 749 20)"/>
@@ -40,17 +40,17 @@
 <use href="#crop" x="560" y="24"/>
 <use href="#bob" transform="matrix(-1 0 0 1 500 28)"/>
 <use href="#waves" x="407" y="39"/>
-<use href="#bob" x="325" y="47"/>
-<use href="#waves" x="54" y="48"/>
+<use href="#sweep" x="325" y="47"/>
+<use href="#crop" x="54" y="48"/>
 <use href="#bun" x="0" y="52"/>
 <use href="#bun" x="277" y="54"/>
-<use href="#bob" x="138" y="57"/>
+<use href="#sweep" x="138" y="57"/>
 <use href="#tail" x="533" y="58"/>
 <use href="#sweep" x="659" y="60"/>
 <use href="#drops" x="368" y="62"/>
 <use href="#bob" x="583" y="63"/>
 <use href="#tail" transform="matrix(-1 0 0 1 119 74)"/>
-<use href="#bun" transform="matrix(-1 0 0 1 458 75)"/>
+<use href="#crop" transform="matrix(-1 0 0 1 458 75)"/>
 <use href="#crop" transform="matrix(-1 0 0 1 753 76)"/>
 <use href="#sweep" transform="matrix(-1 0 0 1 519 80)"/>
 <use href="#waves" transform="matrix(-1 0 0 1 269 86)"/>
@@ -59,7 +59,7 @@
 <use href="#long" x="15" y="94"/>
 <use href="#bob" transform="matrix(-1 0 0 1 712 94)"/>
 <use href="#curls" transform="matrix(-1 0 0 1 314 98)"/>
-<use href="#waves" transform="matrix(-1 0 0 1 646 99)"/>
+<use href="#crop" transform="matrix(-1 0 0 1 646 99)"/>
 <use href="#bald" transform="matrix(-1 0 0 1 84 102)"/>
 <use href="#long" x="148" y="102"/>
 <use href="#long" x="397" y="105"/>
@@ -93,12 +93,12 @@
 <use href="#curls" transform="matrix(-1 0 0 1 48 190)"/>
 <use href="#curls" x="187" y="196"/>
 <use href="#beard" x="140" y="203"/>
-<use href="#waves" x="654" y="206"/>
+<use href="#curls" x="654" y="206"/>
 <use href="#sweep" x="564" y="209"/>
 <use href="#bob" x="242" y="210"/>
 <use href="#sweep" x="738" y="211"/>
 <use href="#tail" transform="matrix(-1 0 0 1 121 219)"/>
-<use href="#bun" transform="matrix(-1 0 0 1 448 221)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 448 221)"/>
 <use href="#crop" transform="matrix(-1 0 0 1 636 222)"/>
 <use href="#fringe" transform="matrix(-1 0 0 1 310 223)"/>
 <use href="#waves" transform="matrix(-1 0 0 1 399 226)"/>
@@ -113,7 +113,7 @@
 <use href="#crop" x="-15" y="253"/>
 <use href="#bob" x="159" y="255"/>
 <use href="#curls" x="103" y="263"/>
-<use href="#tail" x="443" y="264"/>
+<use href="#sweep" x="443" y="264"/>
 <use href="#tail" transform="matrix(-1 0 0 1 670 264)"/>
 <use href="#fringe" transform="matrix(-1 0 0 1 52 267)"/>
 <use href="#long" transform="matrix(-1 0 0 1 268 268)"/>
@@ -125,16 +125,16 @@
 <use href="#crop" transform="matrix(-1 0 0 1 357 284)"/>
 <use href="#waves" transform="matrix(-1 0 0 1 91 290)"/>
 <use href="#bob" x="577" y="297"/>
-<use href="#tail" transform="matrix(-1 0 0 1 769 297)"/>
-<use href="#tail" transform="matrix(-1 0 0 1 1 297)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 769 297)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 1 297)"/>
 <use href="#bun" transform="matrix(-1 0 0 1 181 300)"/>
 <use href="#crop" x="482" y="302"/>
 <use href="#sweep" transform="matrix(-1 0 0 1 137 307)"/>
 <use href="#drops" x="637" y="308"/>
 <use href="#drops" transform="matrix(-1 0 0 1 460 309)"/>
 <use href="#sweep" transform="matrix(-1 0 0 1 315 312)"/>
-<use href="#curls" x="683" y="312"/>
-<use href="#bob" transform="matrix(-1 0 0 1 268 314)"/>
+<use href="#crop" x="683" y="312"/>
+<use href="#curls" transform="matrix(-1 0 0 1 268 314)"/>
 <use href="#sweep" x="538" y="319"/>
 <use href="#long" transform="matrix(-1 0 0 1 64 326)"/>
 <use href="#tail" transform="matrix(-1 0 0 1 217 327)"/>
