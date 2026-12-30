@@ -64,6 +64,8 @@
       const over =
         pointer.x >= 0 &&
         pointer.x < innerWidth &&
+        pointer.y >= 0 &&
+        pointer.y < innerHeight &&
         pointer.y >=
           Math.max(lit.top, bar?.getBoundingClientRect().bottom ?? 0) &&
         pointer.y <= lit.bottom;
