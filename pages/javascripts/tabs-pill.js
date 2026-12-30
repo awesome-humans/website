@@ -1,10 +1,11 @@
 // Glides the header bar's one pill to the link under the pointer or with keyboard focus,
 // the home link included, and back to the current page's tab. Until it first moves, the
 // stylesheet, stylesheets/awesome-humans.css, draws it on the current tab itself. From
-// then on, the header has data-ah-pill, and the pill is an element this adds to it: "on"
+// then on, the pill is an element this adds to the header, whose data-ah-pill is "on"
 // while it shows, and "off" once it fades out, with no tab to go back to, as on the home
 // page. The stylesheet eases each change this makes to the pill's place, so a new target
-// mid-glide turns it from where it is. Without the attribute, the stylesheet has it again.
+// mid-glide turns it from where it is. "rest" gives the pill back to the stylesheet, for the
+// current tab alone.
 // A block, so these names stay out of the global scope.
 {
   const header = document.querySelector(".md-header");
@@ -73,15 +74,16 @@
         .getAnimations()
         .some(({ transitionProperty }) => transitionProperty !== "opacity");
 
-    // Gives the pill back to the stylesheet, which draws it on the current tab at once.
+    // Gives the pill back to the stylesheet, which draws it on the current tab at once, and
+    // on no other link.
     const reset = () => {
-      delete header.dataset.ahPill;
+      header.dataset.ahPill = "rest";
     };
+    const resting = () => !["on", "off"].includes(header.dataset.ahPill);
 
-    // Moves the pill to the wanted link, or with none, to the current page's tab. As the
-    // script starts, the stylesheet may have drawn that link's pill already, and then the
-    // pill takes over there at once.
-    const show = (drawn = false) => {
+    // Moves the pill to the wanted link, or with none, to the current page's tab. At once,
+    // it takes over from the stylesheet there, and doesn't glide from the current tab.
+    const show = (atOnce = false) => {
       // The theme hides the tabs and the home link on a narrow window.
       if (!list.offsetWidth) {
         reset();
@@ -89,12 +91,13 @@
       }
       const from = rest();
       const to = visible(wanted) ?? from;
-      if (!header.dataset.ahPill) {
+      if (resting()) {
         if (to === from) {
+          reset();
           return;
         }
         // Takes over from the stylesheet, on the current tab if there's one.
-        const start = drawn ? to : from;
+        const start = atOnce ? to : from;
         header.dataset.ahPill = start ? "on" : "off";
         settle(start ?? to);
       } else if (to && getComputedStyle(pill).opacity === "0") {
@@ -111,7 +114,7 @@
     // text size changes the links' boxes. It follows at once, or glides on to the new
     // place when it's already gliding.
     const follow = () => {
-      if (!header.dataset.ahPill || !list.offsetWidth) {
+      if (resting() || !list.offsetWidth) {
         show();
         return;
       }
@@ -162,25 +165,44 @@
       const link = linkOf(event.target);
       focus(link?.matches(":focus-visible") ? link : null);
     });
-    // From one link to the next, focusin moves the pill.
+    // From one link to the next, focusin moves the pill. A link that's still the active
+    // element has only lost focus with the window, or for a moment on a return to the page.
     document.addEventListener("focusout", (event) => {
-      if (!linkOf(event.relatedTarget)) {
+      if (
+        !linkOf(event.relatedTarget) &&
+        event.target !== document.activeElement
+      ) {
         focus(null);
       }
     });
 
-    // The back/forward cache keeps the page as it is here, so a return shows the pill at
-    // rest, with no glide or fade left to run.
+    // Puts the pill on its link at once, with no glide or fade left to run. Reading its
+    // style while it isn't drawn ends them.
+    const retake = () => {
+      wanted = pointed ?? focused;
+      reset();
+      void getComputedStyle(pill).display;
+      show(true);
+    };
+
+    // The back/forward cache keeps the page as it is here. A link can still have keyboard
+    // focus on a return, so it keeps the pill. The pointer is somewhere else by then, and
+    // its next event says where.
     addEventListener("pagehide", () => {
       pointed = null;
-      focused = null;
-      wanted = null;
-      reset();
+      retake();
+    });
+    addEventListener("pageshow", (event) => {
+      if (event.persisted && focused && focused !== document.activeElement) {
+        focused = null;
+        retake();
+      }
     });
 
-    // The pointer can rest on a link before this runs, as after a click on one.
+    // The pointer or keyboard focus can be on a link before this runs, as after a click on
+    // one, and the stylesheet has drawn that link's pill.
     pointed = links.find((link) => link.matches(":hover")) ?? null;
-    wanted = pointed;
-    show(true);
+    focused = links.find((link) => link.matches(":focus-visible")) ?? null;
+    retake();
   }
 }

@@ -689,17 +689,18 @@ html {
       width 300ms var(--ah-glide),
       clip-path 300ms var(--ah-glide);
   }
+  /* Until the script starts, a link's own pill also shows on hover and focus. After that,
+     "rest" leaves the current tab's alone, so there's only ever one. */
   .md-header[data-ah-pill="on"] .ah-header__pill,
+  .md-header:is(:not([data-ah-pill]), [data-ah-pill="rest"])
+    .md-tabs__item--active
+    .md-tabs__link::before,
   .md-header:not([data-ah-pill])
-    :is(
-      .md-logo:focus-visible,
-      .md-tabs__item--active .md-tabs__link,
-      .md-tabs__link:focus-visible
-    )::before {
+    :is(.md-logo, .md-tabs__link):focus-visible::before {
     opacity: 1;
   }
-  /* Not drawn, it has no fade or glide left to finish when the links' own pills return. */
-  .md-header:not([data-ah-pill]) .ah-header__pill {
+  /* Not drawn, it has no fade or glide left to finish on a return to the page. */
+  .md-header:not([data-ah-pill="on"], [data-ah-pill="off"]) .ah-header__pill {
     display: none;
   }
   @media (hover: hover) {
