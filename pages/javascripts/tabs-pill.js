@@ -1,11 +1,11 @@
 // Glides the header bar's one pill to the link under the pointer or with keyboard focus,
 // the home link included, and back to the current page's tab. Until it first moves, the
 // stylesheet, stylesheets/awesome-humans.css, draws it on the current tab itself. From
-// then on, the pill is an element this adds to the header, whose data-ah-pill is "on"
-// while it shows, and "off" once it fades out, with no tab to go back to, as on the home
-// page. The stylesheet eases each change this makes to the pill's place, so a new target
-// mid-glide turns it from where it is. "rest" gives the pill back to the stylesheet, for the
-// current tab alone.
+// then on, the pill is an element this adds to the header. The header's data-ah-pill is
+// "on" while the pill shows, and "off" once it fades out with no tab to go back to, as on
+// the home page. "rest" gives the pill back to the stylesheet, for the current tab alone.
+// The stylesheet eases each change this makes to the pill's place, so a new target
+// mid-glide turns it from where it is.
 // A block, so these names stay out of the global scope.
 {
   const header = document.querySelector(".md-header");

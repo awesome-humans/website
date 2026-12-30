@@ -660,9 +660,9 @@ html {
      with keyboard focus, and back. At first each link has a pill of its own, and the
      current tab's shows, so it's right on the first frame and without a script. Then
      javascripts/tabs-pill.js sets data-ah-pill on the header, and once the pill has to
-     move, one that it adds there takes over in the same place. The header is a containing block and a
-     stacking context, from the theme's position and z-index, so that pill can glide from
-     the home link to the tabs, and stays behind their text. */
+     move, one that it adds there takes over in the same place. The header is a
+     containing block and a stacking context, from the theme's position and z-index, so
+     that pill can glide from the home link to the tabs, and stays behind their text. */
   .md-header .ah-header__pill,
   .md-header__inner > .md-logo::before,
   .md-header .md-tabs__item .md-tabs__link::before {
