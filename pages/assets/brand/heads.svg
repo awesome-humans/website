@@ -3,9 +3,10 @@
      The stylesheet uses this file as a mask, so only its opacity shows: hair is solid, and
      skin is faint. A bald head has no hair to give it a shape, so its skin is a little
      stronger, with an edge and ears. Each symbol is one head in a 24px box. They're scattered
-     evenly, at least 43px from centre to centre, with about one bald head in eight, and never
-     two of those next to each other. The tile repeats without a seam, so a head that crosses a
-     side is drawn at both, and none crosses the top or bottom, where the hero's hairline is. -->
+     evenly, at least 43px from centre to centre. About one in eight is bald, and no two of
+     those are neighbours, across the tile's edges too. The tile repeats without a seam, so a
+     head that crosses a side is drawn at both, and none crosses the top or bottom, where the
+     hero's hairline is. -->
 <defs>
 <g id="crop"><path opacity=".4" d="M6.6 10.5c0-3.6 2.3-5.5 5.4-5.5s5.4 1.9 5.4 5.5v3.3c0 2.7-2.7 4.7-5.4 4.7s-5.4-2-5.4-4.7zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.3 10.8C5 5.5 7.7 3 12 3s7 2.5 5.7 7.8C17.2 9 16.5 8 15.3 7.6c-2.2.6-4.4.6-6.6 0C7.5 8 6.8 9 6.3 10.8z"/></g>
 <g id="curls"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M6.9 12.2a3 3 0 0 1-2-4.7 3.3 3.3 0 0 1 2.7-4.3 3.9 3.9 0 0 1 4.4-1.5 3.9 3.9 0 0 1 4.4 1.5 3.3 3.3 0 0 1 2.7 4.3 3 3 0 0 1-2 4.7c.2-2.4-.7-3.9-2.1-4.2-2 .8-4 .8-6 0-1.4.3-2.3 1.8-2.1 4.2z"/></g>
@@ -46,7 +47,7 @@
 <use href="#bob" x="138" y="57"/>
 <use href="#tail" x="533" y="58"/>
 <use href="#sweep" x="659" y="60"/>
-<use href="#crop" x="368" y="62"/>
+<use href="#drops" x="368" y="62"/>
 <use href="#bob" x="583" y="63"/>
 <use href="#tail" transform="matrix(-1 0 0 1 119 74)"/>
 <use href="#bun" transform="matrix(-1 0 0 1 458 75)"/>
@@ -129,7 +130,7 @@
 <use href="#bun" transform="matrix(-1 0 0 1 181 300)"/>
 <use href="#crop" x="482" y="302"/>
 <use href="#sweep" transform="matrix(-1 0 0 1 137 307)"/>
-<use href="#sweep" x="637" y="308"/>
+<use href="#drops" x="637" y="308"/>
 <use href="#drops" transform="matrix(-1 0 0 1 460 309)"/>
 <use href="#sweep" transform="matrix(-1 0 0 1 315 312)"/>
 <use href="#curls" x="683" y="312"/>
@@ -147,9 +148,9 @@
 <use href="#bob" x="720" y="346"/>
 <use href="#bun" transform="matrix(-1 0 0 1 486 347)"/>
 <use href="#sweep" x="417" y="350"/>
-<use href="#drops" x="270" y="351"/>
+<use href="#crop" x="270" y="351"/>
 <use href="#tail" transform="matrix(-1 0 0 1 531 351)"/>
 <use href="#waves" transform="matrix(-1 0 0 1 250 357)"/>
 <use href="#waves" transform="matrix(-1 0 0 1 587 357)"/>
-<use href="#drops" x="676" y="357"/>
+<use href="#sweep" x="676" y="357"/>
 </svg>
