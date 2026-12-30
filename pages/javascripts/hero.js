@@ -1,6 +1,6 @@
 // Moves the home hero's scattered heads with a hovering pointer, in two ways that
 // stylesheets/awesome-humans.css eases. Their fade drifts towards the pointer: this
-// sets --ah-grid-x and --ah-grid-y on .ah-hero, the offset of the fade from the hero's
+// sets --ah-drift-x and --ah-drift-y on .ah-hero, the offset of the fade from the hero's
 // centre, at a sixth of the pointer's distance from that centre and no more than MAX_X
 // or MAX_Y. And the heads near the pointer light: this adds a layer of them, and sets
 // --ah-light-x and --ah-light-y on it, the pointer's place in that layer. Only the fade
@@ -32,8 +32,8 @@
       element.style.setProperty(name, `${Math.round(value)}px`);
     };
     const drift = (x, y) => {
-      set(hero, "--ah-grid-x", x);
-      set(hero, "--ah-grid-y", y);
+      set(hero, "--ah-drift-x", x);
+      set(hero, "--ah-drift-y", y);
     };
 
     // The header bar covers the top of the heads once the page scrolls.

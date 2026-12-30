@@ -140,7 +140,7 @@
 
   --ah-radius-xs: 2px;
   --ah-radius-sm: 4px;
-  /* The pill behind a header tab: more than half its height, so its ends are round. */
+  /* The header's pill: more than half its height, so its ends are round. */
   --ah-radius-pill: 999px;
 
   --ah-hairline: 1px;
@@ -202,7 +202,7 @@
   --ah-code: #f6f7f8;
   --ah-line: #e3e6ea;
   /* The hero's heads at rest: just darker than a hairline, and all a touch screen sees. */
-  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 5%);
+  --ah-heads: color-mix(in srgb, var(--ah-line), var(--ah-muted) 5%);
   --ah-ink: #0d1117;
   --ah-ink-2: #3b4450;
   --ah-muted: #5b6572;
@@ -237,7 +237,7 @@
     var(--ah-header-ink) 2.5%,
     transparent
   );
-  /* The pill behind a tab or the home link: as strong as white text at 4.5:1 allows on brand green. */
+  /* The header's pill: as strong as white text at 4.5:1 allows on brand green. */
   --ah-header-pill: color-mix(in srgb, var(--ah-header-ink) 7%, transparent);
   --ah-header-shadow: 0 0 4px rgb(0 0 0 / 10%), 0 4px 8px rgb(0 0 0 / 20%);
 }
@@ -250,7 +250,7 @@
   --ah-raised: color-mix(in srgb, var(--ah-eco) 2%, #1c232c);
   --ah-code: #151a21;
   --ah-line: #2a323c;
-  --ah-grid: color-mix(in srgb, var(--ah-line), var(--ah-muted) 5%);
+  --ah-heads: color-mix(in srgb, var(--ah-line), var(--ah-muted) 5%);
   --ah-ink: #e8ecf0;
   --ah-ink-2: #c3cad2;
   --ah-muted: #8b95a1;
@@ -296,7 +296,7 @@
 [data-md-color-scheme] {
   --ah-eco: var(--ah-brand);
   /* The hero's lit heads: brand part of the way from the resting head's colour. */
-  --ah-grid-lit: color-mix(in srgb, var(--ah-brand) 24%, var(--ah-grid));
+  --ah-heads-lit: color-mix(in srgb, var(--ah-brand) 24%, var(--ah-heads));
 }
 :root[data-ecosystem="dotnet"],
 [data-ecosystem="dotnet"] [data-md-color-scheme],
@@ -658,9 +658,9 @@ html {
 
   /* One pill marks the current page's tab, and glides to the link under the pointer, or
      with keyboard focus, and back. At first each link has a pill of its own, and the
-     current tab's shows, so it's right on the first frame and without a script. Once the
-     pill has to move, javascripts/tabs-pill.js sets data-ah-pill on the header, and a pill
-     it adds there takes over in the same place. The header is a containing block and a
+     current tab's shows, so it's right on the first frame and without a script. Then
+     javascripts/tabs-pill.js sets data-ah-pill on the header, and once the pill has to
+     move, one that it adds there takes over in the same place. The header is a containing block and a
      stacking context, from the theme's position and z-index, so that pill can glide from
      the home link to the tabs, and stays behind their text. */
   .md-header .ah-header__pill,
@@ -821,12 +821,12 @@ html {
 
 /* The fade's offset from the hero's centre, which javascripts/hero.js moves a little
    towards the pointer. Registered as lengths so the hero can ease them. */
-@property --ah-grid-x {
+@property --ah-drift-x {
   syntax: "<length>";
   inherits: true;
   initial-value: 0px;
 }
-@property --ah-grid-y {
+@property --ah-drift-y {
   syntax: "<length>";
   inherits: true;
   initial-value: 0px;
@@ -847,7 +847,7 @@ html {
 
 /* Hero: the home banner. No box: a display heading on the page itself, over a scatter
    of small heads, and a hairline under it. The heads are the site's one texture, in
-   --ah-grid. It and the hairline run out to the window's edges, from under the header,
+   --ah-heads. It and the hairline run out to the window's edges, from under the header,
    and the theme's overflow-x: hidden on html stops them widening the page. The heads
    fade out from the hero's centre: the box runs 100vw past the hero on each side, so
    its centre is the hero's, and the ellipse, solid for its inner two fifths, reaches
@@ -859,8 +859,8 @@ html {
   position: relative;
   isolation: isolate;
   transition:
-    --ah-grid-x 600ms ease-out,
-    --ah-grid-y 600ms ease-out;
+    --ah-drift-x 600ms ease-out,
+    --ah-drift-y 600ms ease-out;
   margin: 0 0 var(--ah-space-12);
   padding: var(--ah-space-12) 0;
 }
@@ -879,8 +879,8 @@ html {
   top: calc(-1 * var(--ah-hero-reach));
   bottom: 0;
   background-image: radial-gradient(
-    50vw 60% at calc(50% + var(--ah-grid-x)) calc(50% + var(--ah-grid-y)),
-    var(--ah-grid) 40%,
+    50vw 60% at calc(50% + var(--ah-drift-x)) calc(50% + var(--ah-drift-y)),
+    var(--ah-heads) 40%,
     transparent 100%
   );
   mask: url("../assets/brand/heads.svg") 100vw 100%;
@@ -896,7 +896,7 @@ html {
   pointer-events: none;
   background-image: radial-gradient(
     circle var(--ah-light-radius) at var(--ah-light-x) var(--ah-light-y),
-    var(--ah-grid-lit) 45%,
+    var(--ah-heads-lit) 45%,
     transparent 100%
   );
   mask: url("../assets/brand/heads.svg") 100vw 100%;
@@ -999,7 +999,7 @@ html {
     margin-right: var(--ah-toc-space-wide);
   }
 
-  /* The hero's grid and hairline reach under the navigation. The sidebar is sticky
+  /* The hero's heads and hairline reach under the navigation. The sidebar is sticky
      with no z-index and comes before the content, so the hero, positioned and later,
      would paint over its links. Lift the sidebar above it. Below 76.25em the sidebar is
      the theme's drawer, with its own z-index. */
@@ -1032,8 +1032,7 @@ html {
 
 /* Ecosystem cards: the logo beside the name, the scope, and a link label pinned to the
    bottom. A linked card fades in a diagonal wash of its accent on hover and keyboard
-   focus, the site's one gradient besides the hero's grid. A card coming soon is no link,
-   so it has neither label nor wash. */
+   focus. A card coming soon is no link, so it has neither label nor wash. */
 .md-typeset .ah-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
