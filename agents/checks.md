@@ -26,6 +26,7 @@
 - `just skills` writes each ecosystem's consumer skills and their indexes into `build/public/`, for `npx skills add` ([README: Skills index](../README.md#skills-index)). `just build` runs it last. After you change `scripts/publish_skills.py`, run `just skills` again, then `just test-skills`. That serves `build/public/` on a local port, and runs the skills CLI, pinned in `package.json`, with `--list` against the root, each `/<id>`, and each `/<profile>`. It fails when an index doesn't list its skills, and it installs nothing.
 - `just skills-drift` compares the skills and agent instructions the ecosystems copy from each other, and fails when the lines that differ aren't the ones `skills-drift/` records ([README: Skill drift](../README.md#skill-drift)). The `Skills drift` workflow runs it, and `just check` doesn't, because it needs `just fetch-all` first. Never edit a file under `skills-drift/` by hand: `just skills-drift --update` writes it.
 - Exit codes: 0 for success, 1 for findings, and 2 when not run from the repository root, as in the ecosystems' scripts.
+- When a job fails because install-action doesn't support a tool's version, update install-action to a release whose manifest has that version, and never remove `fallback: none`.
 
 ## Links
 
