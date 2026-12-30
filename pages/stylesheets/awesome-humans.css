@@ -656,16 +656,15 @@ html {
     opacity: 1;
   }
 
-  /* One pill marks the current page's tab, and glides to the tab under the pointer, or
-     with keyboard focus, and back. At first each tab has a pill of its own, and the
-     current one's shows, so it's right on the first frame and without a script. Once the
-     pill has to move, javascripts/tabs-pill.js marks the list, and the list's own pill
-     takes over in the same place. The list is a containing block and a stacking context,
-     from the theme's contain: content, so the pill scrolls with the tabs and stays behind
-     their text. That also clips it to the list, so the home link has a pill of its own,
-     which fades in and out in place as the list's fades out and in. */
+  /* One pill marks the current page's tab, and glides to the link under the pointer, or
+     with keyboard focus, and back. At first each link has a pill of its own, and the
+     current tab's shows, so it's right on the first frame and without a script. Once the
+     pill has to move, javascripts/tabs-pill.js sets data-ah-pill on the header, and a pill
+     it adds there takes over in the same place. The header is a containing block and a
+     stacking context, from the theme's position and z-index, so that pill can glide from
+     the home link to the tabs, and stays behind their text. */
+  .md-header .ah-header__pill,
   .md-header__inner > .md-logo::before,
-  .md-header .md-tabs__list::before,
   .md-header .md-tabs__item .md-tabs__link::before {
     content: "";
     box-sizing: border-box;
@@ -676,66 +675,54 @@ html {
     border-radius: var(--ah-radius-pill);
     background-color: var(--ah-header-pill);
     opacity: 0;
-    transition: opacity 150ms;
     pointer-events: none;
-  }
-  .md-header .md-tabs__list::before {
-    left: var(--ah-pill-x, 0);
-    width: var(--ah-pill-w, 0);
   }
   .md-header__inner > .md-logo::before,
   .md-header .md-tabs__item .md-tabs__link::before {
     inset-inline: 0;
   }
-  .md-header__inner > .md-logo[data-ah-pill="on"]::before,
-  .md-header__inner > .md-logo:not([data-ah-pill]):focus-visible::before {
-    opacity: 1;
-  }
-  /* Still, the list's pill replaces the current tab's at once, before it glides away. */
-  .md-header .md-tabs__list[data-ah-pill="still"]::before {
-    opacity: 1;
-    transition: none;
-  }
-  .md-header .md-tabs__list[data-ah-pill="on"]::before {
-    opacity: 1;
+  /* The clip is the part of a tab that the list has scrolled out of view. */
+  .md-header .ah-header__pill {
     transition:
       opacity 150ms,
       left 300ms var(--ah-glide),
-      width 300ms var(--ah-glide);
+      width 300ms var(--ah-glide),
+      clip-path 300ms var(--ah-glide);
   }
-  .md-header
-    .md-tabs__list:not([data-ah-pill])
+  .md-header[data-ah-pill="on"] .ah-header__pill,
+  .md-header:not([data-ah-pill])
     :is(
+      .md-logo:focus-visible,
       .md-tabs__item--active .md-tabs__link,
       .md-tabs__link:focus-visible
     )::before {
     opacity: 1;
   }
-  .md-header .md-tabs__list[data-ah-pill] .md-tabs__link::before {
-    transition: none;
+  /* Not drawn, it has no fade or glide left to finish when the links' own pills return. */
+  .md-header:not([data-ah-pill]) .ah-header__pill {
+    display: none;
   }
   @media (hover: hover) {
-    .md-header__inner > .md-logo:not([data-ah-pill]):hover::before,
-    .md-header .md-tabs__list:not([data-ah-pill]) .md-tabs__link:hover::before {
+    .md-header:not([data-ah-pill]) :is(.md-logo, .md-tabs__link):hover::before {
       opacity: 1;
     }
   }
   /* Forced colours drop the pill's fill, so its outline is the mark. It stays on the
      current tab, thick, and the link under the pointer has a thin one of its own. */
   @media (forced-colors: active) {
-    .md-header .md-tabs__list::before {
+    .md-header .ah-header__pill {
       display: none;
     }
     .md-header__inner > .md-logo::before,
-    .md-header .md-tabs__list .md-tabs__link::before {
+    .md-header .md-tabs__item .md-tabs__link::before {
       border-color: CanvasText;
     }
-    .md-header .md-tabs__list .md-tabs__link:hover::before {
+    .md-header :is(.md-logo, .md-tabs__link):hover::before,
+    .md-header .md-tabs__item--active .md-tabs__link::before {
       opacity: 1;
     }
-    .md-header .md-tabs__list .md-tabs__item--active .md-tabs__link::before {
+    .md-header .md-tabs__item--active .md-tabs__link::before {
       border-width: var(--ah-tick);
-      opacity: 1;
     }
   }
   /* With no row under the bar, the sidebars and an anchor's target sit one row higher. */

@@ -1,139 +1,181 @@
-// Moves the header bar's pill to the link under the pointer or with keyboard focus, and
-// back to the current page's tab. Until it first moves, the stylesheet,
-// stylesheets/awesome-humans.css, draws it on the current tab itself. From then on, it
-// draws it on .md-tabs__list and glides it, and this sets its place, --ah-pill-x and
-// --ah-pill-w, and the list's data-ah-pill: "still" to put it somewhere at once, "on"
-// while it shows, and "off" while it's on no tab. The home link is outside the list, which
-// scrolls and clips its pill, so that link has a pill of its own, with a data-ah-pill of
-// "on" or "off". Only one of the two shows at a time, and each fades in place.
-// The listeners are on the document, so they'd outlive tabs that the theme replaces.
+// Glides the header bar's one pill to the link under the pointer or with keyboard focus,
+// the home link included, and back to the current page's tab. Until it first moves, the
+// stylesheet, stylesheets/awesome-humans.css, draws it on the current tab itself. From
+// then on, the header has data-ah-pill, and the pill is an element this adds to it: "on"
+// while it shows, and "off" once it fades out, with no tab to go back to, as on the home
+// page. The stylesheet eases each change this makes to the pill's place, so a new target
+// mid-glide turns it from where it is. Without the attribute, the stylesheet has it again.
 // A block, so these names stay out of the global scope.
 {
-  const HOME = ".md-header .md-logo";
-  const LINKS = `${HOME}, .md-tabs__link`;
+  const header = document.querySelector(".md-header");
+  const home = header?.querySelector(".md-logo");
+  const list = header?.querySelector(".md-tabs__list");
 
-  // The link under the pointer, the link with keyboard focus, and the tab with the pill.
-  // The pointer's comes from events, because :hover can still match a link during a drag,
-  // or after the pointer has left the window.
-  let pointed = null;
-  let focused = null;
-  let current = null;
+  if (home && list) {
+    const links = [home, ...list.querySelectorAll(".md-tabs__link")];
+    const pill = document.createElement("span");
+    pill.className = "ah-header__pill";
+    pill.setAttribute("aria-hidden", "true");
+    header.append(pill);
 
-  const linkOf = (target) =>
-    target instanceof Element ? target.closest(LINKS) : null;
+    // The link under the pointer, the link with keyboard focus, and the latest of the two.
+    // The pointer's comes from events, because :hover can still match a link during a
+    // drag, or after the pointer has left the window.
+    let pointed = null;
+    let focused = null;
+    let wanted = null;
 
-  // Measured against the list, because offsetLeft counts from the nearest positioned
-  // ancestor, and the theme positions the active tab's own item.
-  const place = (list, tab) => {
-    const { left, width } = tab.getBoundingClientRect();
-    const x = left - list.getBoundingClientRect().left + list.scrollLeft;
-    list.style.setProperty("--ah-pill-x", `${x}px`);
-    list.style.setProperty("--ah-pill-w", `${width}px`);
-  };
+    const linkOf = (target) =>
+      links.find((link) => target instanceof Node && link.contains(target)) ??
+      null;
 
-  // The current page's tab, where the pill rests. The home page's is hidden, because the
-  // home link stands in, and the pill never rests on that.
-  const restOf = (list) => {
-    const tab = list.querySelector(".md-tabs__item--active .md-tabs__link");
-    return tab?.offsetWidth ? tab : null;
-  };
+    // The home page's tab is hidden, because the home link stands in, and the pill never
+    // rests on that.
+    const visible = (link) => (link?.offsetWidth ? link : null);
+    const rest = () =>
+      visible(list.querySelector(".md-tabs__item--active .md-tabs__link"));
 
-  // Puts the list's pill somewhere with no glide, in a state that has none.
-  const settle = (list, tab, state) => {
-    list.dataset.ahPill = state;
-    place(list, tab);
-    void getComputedStyle(list, "::before").left;
-  };
-
-  // A font that loads, or a new text size, changes the tab under the pill.
-  const resized = new ResizeObserver(() => {
-    if (current?.isConnected) {
-      place(current.closest(".md-tabs__list"), current);
-    }
-  });
-
-  // Moves the pill to a link, or with none, back to the current page's tab.
-  const show = (link) => {
-    const list = document.querySelector(".md-tabs__list");
-    const home = document.querySelector(HOME);
-    // With nowhere to go and nothing moved yet, the stylesheet's pill is right.
-    if (!list || !home || !(link || list.dataset.ahPill)) {
-      return;
-    }
-    resized.disconnect();
-    const rest = restOf(list);
-    // Takes over from the pill the stylesheet draws on the current tab.
-    if (!list.dataset.ahPill) {
-      current = rest;
-      if (rest) {
-        settle(list, rest, "still");
+    // Puts the pill round a link. A tab can be scrolled out of the list's view, in part or
+    // whole, and the clip hides that part of the pill. One that's all out has its pill at
+    // the list's edge, clipped to nothing. The clip eases with the place, so on the way
+    // to or from the home link the pill is whole, and never cut at the list's edge. Where
+    // nothing's hidden, the clip runs SLACK pixels wide of the pill, or it would shave the
+    // outline of one that sits between two pixels.
+    const SLACK = -1;
+    const place = (link) => {
+      const bar = header.getBoundingClientRect();
+      const view = list.getBoundingClientRect();
+      const { left, width } = link.getBoundingClientRect();
+      let x = left;
+      let before = SLACK;
+      let after = SLACK;
+      if (link !== home) {
+        x = Math.max(view.left - width, Math.min(view.right, left));
+        before = view.left > x ? view.left - x : SLACK;
+        after = x + width > view.right ? x + width - view.right : SLACK;
       }
-    }
-    home.dataset.ahPill = link === home ? "on" : "off";
-    const tab = link === home ? null : (link ?? rest);
-    if (!tab) {
-      list.dataset.ahPill = "off";
-    } else if (tab !== current) {
-      // From another tab, the pill glides. One that has faded out fades in on the tab.
-      if (getComputedStyle(list, "::before").opacity === "0") {
-        settle(list, tab, "off");
+      pill.style.left = `${x - bar.left}px`;
+      pill.style.width = `${width}px`;
+      pill.style.clipPath = `inset(${SLACK}px ${after}px ${SLACK}px ${before}px)`;
+    };
+
+    // Puts the pill round a link with no glide, and leaves a fade to finish. Reading its
+    // style applies the place before the glide is back.
+    const settle = (link) => {
+      pill.style.transitionProperty = "opacity";
+      place(link);
+      void getComputedStyle(pill).left;
+      pill.style.transitionProperty = "";
+    };
+
+    const gliding = () =>
+      pill
+        .getAnimations()
+        .some(({ transitionProperty }) => transitionProperty !== "opacity");
+
+    // Gives the pill back to the stylesheet, which draws it on the current tab at once.
+    const reset = () => {
+      delete header.dataset.ahPill;
+    };
+
+    // Moves the pill to the wanted link, or with none, to the current page's tab.
+    const show = () => {
+      // The theme hides the tabs and the home link on a narrow window.
+      if (!list.offsetWidth) {
+        reset();
+        return;
       }
-      list.dataset.ahPill = "on";
-      place(list, tab);
-    }
-    current = tab;
-    if (tab) {
-      resized.observe(tab);
-    }
-  };
+      const from = rest();
+      const to = visible(wanted) ?? from;
+      if (!header.dataset.ahPill) {
+        if (to === from) {
+          return;
+        }
+        // Takes over from the stylesheet, on the current tab if there's one.
+        header.dataset.ahPill = from ? "on" : "off";
+        settle(from ?? to);
+      } else if (to && getComputedStyle(pill).opacity === "0") {
+        // Faded out, it comes back on the link, and not from where it was.
+        settle(to);
+      }
+      header.dataset.ahPill = to ? "on" : "off";
+      if (to) {
+        place(to);
+      }
+    };
 
-  // The latest of the two takes the pill, and the other gets it back when that one ends.
-  const point = (link) => {
-    if (link !== pointed) {
-      pointed = link;
-      show(pointed ?? focused);
-    }
-  };
-  const focus = (link) => {
-    if (link !== focused) {
-      focused = link;
-      show(focused ?? pointed);
-    }
-  };
+    // Keeps the pill on its link when the tabs scroll, or when the window, a font, or the
+    // text size changes the links' boxes. It follows at once, or glides on to the new
+    // place when it's already gliding.
+    const follow = () => {
+      if (!header.dataset.ahPill || !list.offsetWidth) {
+        show();
+        return;
+      }
+      const to = visible(wanted) ?? rest();
+      if (to && !gliding()) {
+        settle(to);
+      }
+      show();
+    };
+    list.addEventListener("scroll", follow, { passive: true });
+    const resized = new ResizeObserver(follow);
+    [header, list, ...links].forEach((element) => {
+      resized.observe(element);
+    });
 
-  document.addEventListener("pointerover", (event) => {
-    if (event.pointerType !== "touch") {
-      point(linkOf(event.target));
-    }
-  });
-  // Out of the window, there's no next element for pointerover to report.
-  document.addEventListener("pointerout", (event) => {
-    if (!event.relatedTarget) {
-      point(null);
-    }
-  });
-  // A dragged link takes the pointer's events with it.
-  document.addEventListener("pointercancel", () => point(null));
-  document.addEventListener("dragstart", () => point(null));
+    // The latest of the two takes the pill, and the other gets it back when that one ends.
+    const point = (link) => {
+      if (link !== pointed) {
+        pointed = link;
+        wanted = pointed ?? focused;
+        show();
+      }
+    };
+    const focus = (link) => {
+      if (link !== focused) {
+        focused = link;
+        wanted = focused ?? pointed;
+        show();
+      }
+    };
 
-  document.addEventListener("focusin", (event) => {
-    const link = linkOf(event.target);
-    focus(link?.matches(":focus-visible") ? link : null);
-  });
-  // From one link to the next, focusin moves the pill.
-  document.addEventListener("focusout", (event) => {
-    if (!linkOf(event.relatedTarget)) {
-      focus(null);
-    }
-  });
+    document.addEventListener("pointerover", (event) => {
+      if (event.pointerType !== "touch") {
+        point(linkOf(event.target));
+      }
+    });
+    // Out of the window, there's no next element for pointerover to report.
+    document.addEventListener("pointerout", (event) => {
+      if (!event.relatedTarget) {
+        point(null);
+      }
+    });
+    // A dragged link takes the pointer's events with it.
+    document.addEventListener("pointercancel", () => point(null));
+    document.addEventListener("dragstart", () => point(null));
 
-  // Or a return from the back/forward cache would show the pill where it was.
-  addEventListener("pagehide", () => {
-    pointed = null;
-    focused = null;
-    show(null);
-  });
+    document.addEventListener("focusin", (event) => {
+      const link = linkOf(event.target);
+      focus(link?.matches(":focus-visible") ? link : null);
+    });
+    // From one link to the next, focusin moves the pill.
+    document.addEventListener("focusout", (event) => {
+      if (!linkOf(event.relatedTarget)) {
+        focus(null);
+      }
+    });
 
-  // The pointer can rest on a link before this runs, as after a click on one.
-  point(document.querySelector(`:is(${LINKS}):hover`));
+    // The back/forward cache keeps the page as it is here, so a return shows the pill at
+    // rest, with no glide or fade left to run.
+    addEventListener("pagehide", () => {
+      pointed = null;
+      focused = null;
+      wanted = null;
+      reset();
+    });
+
+    // The pointer can rest on a link before this runs, as after a click on one.
+    point(links.find((link) => link.matches(":hover")) ?? null);
+  }
 }
