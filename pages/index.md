@@ -13,10 +13,10 @@ hide:
 
 <section class="ah-hero" markdown>
 
-# Awesome lists, <span class="ah-hero__dim">distilled<span class="ah-hero__stop">.</span></span>
+# <span class="ah-hero__clear"><span>Awesome lists, <span class="ah-hero__dim">distilled<span class="ah-hero__stop">.</span></span></span></span>
 
-An agentic take on [awesome lists](https://github.com/sindresorhus/awesome):<br>
-distilled, opinionated guidance, thanks to awesome humans.
+<span class="ah-hero__clear"><span>An agentic take on [awesome lists](https://github.com/sindresorhus/awesome):<br>
+distilled, opinionated guidance, thanks to awesome humans.</span></span>
 
 <div class="ah-row">
 <a class="ah-btn" href="usage/">Usage</a>

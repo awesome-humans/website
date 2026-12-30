@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="384">
+<!-- The heads behind the home page's hero, drawn for this site. No head is drawn from a person.
+     The stylesheet uses this file as a mask, so only its opacity shows: hair is solid, and
+     skin is faint. A bald head has no hair to give it a shape, so its skin is a little
+     stronger, with an edge and ears. Each symbol is one head in a 24px box. They're scattered
+     evenly, at least 43px from centre to centre. About one in eight is bald, and no two of
+     those are neighbours, across the tile's edges too. The tile repeats without a seam, so a
+     head that crosses a side is drawn at both, and none crosses the top or bottom, where the
+     hero's hairline is. -->
+<defs>
+<g id="bob"><path opacity=".4" d="M6.3 11c0-3.6 2.5-5.6 5.7-5.6s5.7 2 5.7 5.6c0 4.3-2.6 7.2-5.7 7.2S6.3 15.3 6.3 11z"/><path d="M4.7 15.8C4 7 6.8 3.2 12 3.2S20 7 19.3 15.8c-.9.6-2 .6-2.9.2.9-2 1.2-4 .9-6.2H6.7c-.3 2.2 0 4.2.9 6.2-.9.4-2 .4-2.9-.2z"/></g>
+<g id="bun"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.6 10.7C5.9 6.9 8 4.6 10.3 4.2a2.6 2.6 0 1 1 3.4 0c2.3.4 4.4 2.7 3.7 6.5-1-2.2-2.8-3.4-5.4-3.4s-4.4 1.2-5.4 3.4z"/></g>
+<g id="long"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M4.8 20.5c.8-3 .2-6 .2-9.3C5 5.8 7.9 2.9 12 2.9s7 2.9 7 8.3c0 3.3-.6 6.3.2 9.3-1.3.7-2.7.6-3.7 0 1.5-3 2.1-6.2 1.7-9.4-2.5-.7-4.2-2.2-5-4.3-.9 2.1-2.7 3.6-5.4 4.3-.4 3.2.2 6.4 1.7 9.4-1 .6-2.4.7-3.7 0z"/></g>
+<g id="tail"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.6 10.7C5.7 6 8.1 3.3 12 3.3c1.9 0 3.5.6 4.5 1.7 3.7-.4 5 3 4 6.2-.4 1.5-.2 2.9.4 4.1-2.6.1-3.7-2-3.3-4.3-1.5-.8-2.7-2-3.4-3.6-1.8 2.1-4.4 3.2-7.6 3.3z"/></g>
+<g id="waves"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M6 18.3c-2.2-.5-2.6-2.7-1.5-4.2-1.3-1.5-1.1-3.4.1-4.5C4.6 5.5 7.7 2.9 12 2.9c4.5 0 7.4 2.6 7.4 6.7 1.2 1.1 1.4 3 .1 4.5 1.1 1.5.7 3.7-1.5 4.2-.9.2-1.7-.1-2.2-.6 1.3-2 1.7-4.5 1.3-7.2-3.6.2-6.4-1-8.2-3.6-.3 1.7-1 2.9-2.1 3.7-.3 2.6.1 5.1 1.4 7.1-.5.5-1.3.8-2.2.6z"/></g>
+<g id="hijab"><ellipse opacity=".4" cx="12" cy="10.6" rx="4.3" ry="5.2"/><path fill-rule="evenodd" d="M12 2.2c-4.7 0-7.3 3.2-7.3 8 0 3.9-.5 7.2-2.2 10.2 2.9 1.3 6 1.8 9.5 1.8s6.6-.5 9.5-1.8c-1.7-3-2.2-6.3-2.2-10.2 0-4.8-2.6-8-7.3-8zM12 5.4c2.6 0 4.3 2.1 4.3 5.2s-1.9 5.2-4.3 5.2-4.3-2.1-4.3-5.2S9.4 5.4 12 5.4z"/></g>
+<g id="plait"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M6.4 11C5.6 6.2 8 3.3 12 3.3s6.4 2.9 5.6 7.7c-1-2.3-2.9-3.7-5.6-3.7S7.4 8.7 6.4 11z"/><path d="M16.5 6.5c2.3.7 3.7 2.6 3.6 4.8a2.2 2.2 0 0 1 .6 3.3 2.1 2.1 0 0 1-.2 3.2c.3 1.5 0 2.8-1 3.8-1-1-1.3-2.3-1-3.8a2.1 2.1 0 0 1-.2-3.2 2.2 2.2 0 0 1-.5-3.3z"/></g>
+<g id="crop"><path opacity=".4" d="M6.6 10.5c0-3.6 2.3-5.5 5.4-5.5s5.4 1.9 5.4 5.5v3.3c0 2.7-2.7 4.7-5.4 4.7s-5.4-2-5.4-4.7zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.3 10.8C5 5.5 7.7 3 12 3s7 2.5 5.7 7.8C17.2 9 16.5 8 15.3 7.6c-2.2.6-4.4.6-6.6 0C7.5 8 6.8 9 6.3 10.8z"/></g>
+<g id="sweep"><path opacity=".4" d="M6.6 10.5c0-3.6 2.3-5.5 5.4-5.5s5.4 1.9 5.4 5.5v3.3c0 2.7-2.7 4.7-5.4 4.7s-5.4-2-5.4-4.7zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.4 10.9C5 6.5 6.6 4 9.3 3.8 12 1.7 17.3 2 18.3 5.3c.4 1.7 0 3.7-.7 5.6-.3-1.5-.9-2.5-1.8-3.1-2.9.5-5.3.1-7.1-1C7.5 7.7 6.8 9 6.4 10.9z"/></g>
+<g id="cap"><path opacity=".4" d="M6.6 10.5c0-3.6 2.3-5.5 5.4-5.5s5.4 1.9 5.4 5.5v3.3c0 2.7-2.7 4.7-5.4 4.7s-5.4-2-5.4-4.7zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M5.7 9.6C5.3 5 8 2.7 12.2 2.7c3.9 0 6.3 1.9 6.4 5.2l3.4 1.6c.8.4.5 1.4-.4 1.4-5.3.1-10.7-.2-15.9-1.3z"/></g>
+<g id="full"><path opacity=".4" d="M6.6 10.5c0-3.6 2.3-5.5 5.4-5.5s5.4 1.9 5.4 5.5v3.3c0 2.7-2.7 4.7-5.4 4.7s-5.4-2-5.4-4.7zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.3 9C5.3 4.6 7.8 2.6 12 2.6S18.7 4.6 17.7 9c-.5-1.5-1.3-2.5-2.6-3.1-2 .3-4.2.3-6.2 0C7.6 6.5 6.8 7.5 6.3 9zM6 12.2c.8.5 1.2 1.5 1.7 2.5 1.2.4 2.7-.4 4.3-.4s3.1.8 4.3.4c.5-1 .9-2 1.7-2.5.6 5.5-1.3 11.6-6 11.6S5.4 17.7 6 12.2z"/></g>
+<g id="turban"><path opacity=".4" d="M6.6 10.5c0-3.6 2.3-5.5 5.4-5.5s5.4 1.9 5.4 5.5v3.3c0 2.7-2.7 4.7-5.4 4.7s-5.4-2-5.4-4.7zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M4.3 10C2 5.3 5.4.8 12 .8s10 4.5 7.7 9.2C18 7.8 15.3 6.3 12 5.2 8.7 6.3 6 7.8 4.3 10z"/><path d="M6 11.6c1.1.3 1.5 1.3 2 2 .9.6 2.5-.3 4-.3s3.1.9 4 .3c.5-.7.9-1.7 2-2 .5 4.6-1.9 8.6-6 8.6s-6.5-4-6-8.6z"/></g>
+<g id="flattop"><path opacity=".4" d="M6.6 10.5c0-3.6 2.3-5.5 5.4-5.5s5.4 1.9 5.4 5.5v3.3c0 2.7-2.7 4.7-5.4 4.7s-5.4-2-5.4-4.7zM6.7 10.8c-1.5-.4-1.6 3 .4 3zM17.3 10.8c1.5-.4 1.6 3-.4 3z"/><path d="M6.3 11C5.5 7.5 5.4 4 5.7.9c4-.5 8.6-.5 12.6 0 .3 3.1.2 6.6-.6 10.1-.3-1.8-.9-3-1.8-3.6-2.5.4-5.3.4-7.8 0-.9.6-1.5 1.8-1.8 3.6z"/></g>
+<g id="curls"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M6.9 12.2a3 3 0 0 1-2-4.7 3.3 3.3 0 0 1 2.7-4.3 3.9 3.9 0 0 1 4.4-1.5 3.9 3.9 0 0 1 4.4 1.5 3.3 3.3 0 0 1 2.7 4.3 3 3 0 0 1-2 4.7c.2-2.4-.7-3.9-2.1-4.2-2 .8-4 .8-6 0-1.4.3-2.3 1.8-2.1 4.2z"/></g>
+<g id="afro"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M6.7 16.2a8.7 8.7 0 1 1 10.6 0c.7-3.2.2-5.9-1.7-7-2.2.8-5 .8-7.2 0-1.9 1.1-2.4 3.8-1.7 7z"/></g>
+<g id="hat"><path opacity=".4" d="M6.8 10.5c0-3.5 2.2-5.5 5.2-5.5s5.2 2 5.2 5.5c0 4.6-2.4 8-5.2 8s-5.2-3.4-5.2-8z"/><path d="M7.2 6.9C7 3.2 9 1.3 12 1.3s5 1.9 4.8 5.6c3 .3 5.7 1 6.5 2.2-3 1.3-7 1.5-11.3 1.5S3.7 10.4.7 9.1C1.5 7.9 4.2 7.2 7.2 6.9z"/></g>
+<g id="bald"><path opacity=".5" d="M6.6 9.8c0-4 2.2-6.3 5.4-6.3s5.4 2.3 5.4 6.3v3.6c0 2.8-2.7 5.1-5.4 5.1s-5.4-2.3-5.4-5.1z"/><path opacity=".6" fill="none" stroke="#000" stroke-width="1.2" d="M6.6 9.8c0-4 2.2-6.3 5.4-6.3s5.4 2.3 5.4 6.3v3.6c0 2.8-2.7 5.1-5.4 5.1s-5.4-2.3-5.4-5.1z"/><path opacity=".9" d="M6.7 9.7c-2.3-.9-2.4 4 .5 4.1zM17.3 9.7c2.3-.9 2.4 4-.5 4.1z"/></g>
+<g id="fringe"><path opacity=".5" d="M6.6 9.8c0-4 2.2-6.3 5.4-6.3s5.4 2.3 5.4 6.3v3.6c0 2.8-2.7 5.1-5.4 5.1s-5.4-2.3-5.4-5.1z"/><path opacity=".6" fill="none" stroke="#000" stroke-width="1.2" d="M6.6 9.8c0-4 2.2-6.3 5.4-6.3s5.4 2.3 5.4 6.3v3.6c0 2.8-2.7 5.1-5.4 5.1s-5.4-2.3-5.4-5.1z"/><path d="M7 7.8c-1.5.7-2.5 2.9-2.3 5.6.1 1.3 1 2.2 2.4 2.1.6-2.5.6-5.2-.1-7.7zM17 7.8c1.5.7 2.5 2.9 2.3 5.6-.1 1.3-1 2.2-2.4 2.1-.6-2.5-.6-5.2.1-7.7z"/></g>
+<g id="beard"><path opacity=".5" d="M6.6 9.8c0-4 2.2-6.3 5.4-6.3s5.4 2.3 5.4 6.3v3.6c0 2.8-2.7 5.1-5.4 5.1s-5.4-2.3-5.4-5.1z"/><path opacity=".6" fill="none" stroke="#000" stroke-width="1.2" d="M6.6 9.8c0-4 2.2-6.3 5.4-6.3s5.4 2.3 5.4 6.3v3.6c0 2.8-2.7 5.1-5.4 5.1s-5.4-2.3-5.4-5.1z"/><path opacity=".9" d="M6.7 9.7c-2.3-.9-2.4 4 .5 4.1zM17.3 9.7c2.3-.9 2.4 4-.5 4.1z"/><path d="M6 11.6c1.1.3 1.5 1.3 2 2 .9.6 2.5-.3 4-.3s3.1.9 4 .3c.5-.7.9-1.7 2-2 .5 4.6-1.9 8.6-6 8.6s-6.5-4-6-8.6z"/></g>
+<g id="drops"><path opacity=".5" d="M6.7 9.7c0-3.9 2.2-6.2 5.3-6.2s5.3 2.3 5.3 6.2c0 4.7-2.7 8.8-5.3 8.8s-5.3-4.1-5.3-8.8z"/><path opacity=".6" fill="none" stroke="#000" stroke-width="1.2" d="M6.7 9.7c0-3.9 2.2-6.2 5.3-6.2s5.3 2.3 5.3 6.2c0 4.7-2.7 8.8-5.3 8.8s-5.3-4.1-5.3-8.8z"/><path opacity=".9" d="M6.7 9.7c-2.3-.9-2.4 4 .5 4.1zM17.3 9.7c2.3-.9 2.4 4-.5 4.1z"/><path d="M6 14.2l1.3 3.2a1.4 1.4 0 1 1-2.6 0zM18 14.2l1.3 3.2a1.4 1.4 0 1 1-2.6 0z"/></g>
+</defs>
+<use href="#hijab" x="44" y="2"/>
+<use href="#bob" transform="matrix(-1 0 0 1 348 2)"/>
+<use href="#bob" transform="matrix(-1 0 0 1 621 2)"/>
+<use href="#bob" transform="matrix(-1 0 0 1 113 5)"/>
+<use href="#flattop" transform="matrix(-1 0 0 1 461 7)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 23 8)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 791 8)"/>
+<use href="#bald" transform="matrix(-1 0 0 1 304 10)"/>
+<use href="#bald" transform="matrix(-1 0 0 1 541 11)"/>
+<use href="#curls" x="134" y="12"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 392 16)"/>
+<use href="#crop" x="234" y="18"/>
+<use href="#fringe" transform="matrix(-1 0 0 1 704 18)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 749 20)"/>
+<use href="#full" transform="matrix(-1 0 0 1 660 22)"/>
+<use href="#flattop" x="179" y="24"/>
+<use href="#hijab" x="560" y="24"/>
+<use href="#crop" transform="matrix(-1 0 0 1 500 28)"/>
+<use href="#long" x="407" y="39"/>
+<use href="#hat" x="325" y="47"/>
+<use href="#hat" x="54" y="48"/>
+<use href="#crop" x="0" y="52"/>
+<use href="#hijab" x="277" y="54"/>
+<use href="#cap" x="138" y="57"/>
+<use href="#curls" x="533" y="58"/>
+<use href="#sweep" x="659" y="60"/>
+<use href="#drops" x="368" y="62"/>
+<use href="#cap" x="583" y="63"/>
+<use href="#bun" transform="matrix(-1 0 0 1 119 74)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 458 75)"/>
+<use href="#turban" transform="matrix(-1 0 0 1 753 76)"/>
+<use href="#turban" transform="matrix(-1 0 0 1 519 80)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 269 86)"/>
+<use href="#plait" transform="matrix(-1 0 0 1 359 91)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 224 93)"/>
+<use href="#plait" x="15" y="94"/>
+<use href="#afro" transform="matrix(-1 0 0 1 712 94)"/>
+<use href="#full" transform="matrix(-1 0 0 1 314 98)"/>
+<use href="#long" transform="matrix(-1 0 0 1 646 99)"/>
+<use href="#fringe" transform="matrix(-1 0 0 1 84 102)"/>
+<use href="#afro" x="148" y="102"/>
+<use href="#afro" x="397" y="105"/>
+<use href="#waves" transform="matrix(-1 0 0 1 485 109)"/>
+<use href="#bun" transform="matrix(-1 0 0 1 555 109)"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 282 129)"/>
+<use href="#flattop" x="661" y="129"/>
+<use href="#hijab" x="716" y="129"/>
+<use href="#tail" x="590" y="131"/>
+<use href="#tail" transform="matrix(-1 0 0 1 117 132)"/>
+<use href="#bob" transform="matrix(-1 0 0 1 206 136)"/>
+<use href="#flattop" x="334" y="136"/>
+<use href="#long" transform="matrix(-1 0 0 1 31 137)"/>
+<use href="#beard" x="428" y="139"/>
+<use href="#cap" x="377" y="145"/>
+<use href="#sweep" x="485" y="147"/>
+<use href="#full" transform="matrix(-1 0 0 1 74 148)"/>
+<use href="#hat" x="549" y="151"/>
+<use href="#crop" x="140" y="153"/>
+<use href="#hat" x="222" y="157"/>
+<use href="#long" x="294" y="157"/>
+<use href="#bald" transform="matrix(-1 0 0 1 660 165)"/>
+<use href="#drops" x="744" y="167"/>
+<use href="#crop" transform="matrix(-1 0 0 1 617 176)"/>
+<use href="#flattop" x="83" y="177"/>
+<use href="#hijab" transform="matrix(-1 0 0 1 430 179)"/>
+<use href="#full" x="514" y="181"/>
+<use href="#cap" transform="matrix(-1 0 0 1 725 182)"/>
+<use href="#curls" x="459" y="184"/>
+<use href="#bun" transform="matrix(-1 0 0 1 373 185)"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 48 190)"/>
+<use href="#turban" x="187" y="196"/>
+<use href="#drops" x="140" y="203"/>
+<use href="#plait" x="654" y="206"/>
+<use href="#afro" x="564" y="209"/>
+<use href="#tail" x="242" y="210"/>
+<use href="#curls" x="738" y="211"/>
+<use href="#waves" transform="matrix(-1 0 0 1 121 219)"/>
+<use href="#bob" transform="matrix(-1 0 0 1 448 221)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 636 222)"/>
+<use href="#beard" transform="matrix(-1 0 0 1 310 223)"/>
+<use href="#turban" transform="matrix(-1 0 0 1 399 226)"/>
+<use href="#bun" transform="matrix(-1 0 0 1 76 227)"/>
+<use href="#turban" transform="matrix(-1 0 0 1 714 232)"/>
+<use href="#drops" transform="matrix(-1 0 0 1 552 234)"/>
+<use href="#waves" transform="matrix(-1 0 0 1 353 237)"/>
+<use href="#curls" x="206" y="238"/>
+<use href="#flattop" x="485" y="246"/>
+<use href="#bun" x="578" y="252"/>
+<use href="#tail" x="753" y="253"/>
+<use href="#tail" x="-15" y="253"/>
+<use href="#hijab" x="159" y="255"/>
+<use href="#plait" x="103" y="263"/>
+<use href="#plait" x="443" y="264"/>
+<use href="#hijab" transform="matrix(-1 0 0 1 670 264)"/>
+<use href="#bald" transform="matrix(-1 0 0 1 52 267)"/>
+<use href="#flattop" transform="matrix(-1 0 0 1 268 268)"/>
+<use href="#afro" transform="matrix(-1 0 0 1 314 268)"/>
+<use href="#bob" transform="matrix(-1 0 0 1 730 274)"/>
+<use href="#hat" transform="matrix(-1 0 0 1 408 275)"/>
+<use href="#long" x="521" y="278"/>
+<use href="#bob" x="201" y="283"/>
+<use href="#crop" transform="matrix(-1 0 0 1 357 284)"/>
+<use href="#long" transform="matrix(-1 0 0 1 91 290)"/>
+<use href="#sweep" x="577" y="297"/>
+<use href="#full" transform="matrix(-1 0 0 1 769 297)"/>
+<use href="#full" transform="matrix(-1 0 0 1 1 297)"/>
+<use href="#hat" transform="matrix(-1 0 0 1 181 300)"/>
+<use href="#cap" x="482" y="302"/>
+<use href="#sweep" transform="matrix(-1 0 0 1 137 307)"/>
+<use href="#beard" x="637" y="308"/>
+<use href="#fringe" transform="matrix(-1 0 0 1 460 309)"/>
+<use href="#long" transform="matrix(-1 0 0 1 315 312)"/>
+<use href="#crop" x="683" y="312"/>
+<use href="#cap" transform="matrix(-1 0 0 1 268 314)"/>
+<use href="#turban" x="538" y="319"/>
+<use href="#afro" transform="matrix(-1 0 0 1 64 326)"/>
+<use href="#full" transform="matrix(-1 0 0 1 217 327)"/>
+<use href="#tail" transform="matrix(-1 0 0 1 356 330)"/>
+<use href="#curls" transform="matrix(-1 0 0 1 400 335)"/>
+<use href="#cap" x="-3" y="337"/>
+<use href="#cap" x="765" y="337"/>
+<use href="#turban" transform="matrix(-1 0 0 1 107 341)"/>
+<use href="#hat" x="610" y="344"/>
+<use href="#fringe" transform="matrix(-1 0 0 1 167 345)"/>
+<use href="#bun" x="720" y="346"/>
+<use href="#waves" transform="matrix(-1 0 0 1 486 347)"/>
+<use href="#full" x="417" y="350"/>
+<use href="#bun" x="270" y="351"/>
+<use href="#afro" transform="matrix(-1 0 0 1 531 351)"/>
+<use href="#plait" transform="matrix(-1 0 0 1 250 357)"/>
+<use href="#plait" transform="matrix(-1 0 0 1 587 357)"/>
+<use href="#curls" x="676" y="357"/>
+</svg>

@@ -23,6 +23,7 @@ extra_javascript = [
   "javascripts/houses.js",
   "javascripts/house.js",
   "javascripts/hero.js",
+  "javascripts/tabs-pill.js",
 ]
 
 [project.theme]
