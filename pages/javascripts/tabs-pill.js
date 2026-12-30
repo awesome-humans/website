@@ -78,8 +78,10 @@
       delete header.dataset.ahPill;
     };
 
-    // Moves the pill to the wanted link, or with none, to the current page's tab.
-    const show = () => {
+    // Moves the pill to the wanted link, or with none, to the current page's tab. As the
+    // script starts, the stylesheet may have drawn that link's pill already, and then the
+    // pill takes over there at once.
+    const show = (drawn = false) => {
       // The theme hides the tabs and the home link on a narrow window.
       if (!list.offsetWidth) {
         reset();
@@ -92,8 +94,9 @@
           return;
         }
         // Takes over from the stylesheet, on the current tab if there's one.
-        header.dataset.ahPill = from ? "on" : "off";
-        settle(from ?? to);
+        const start = drawn ? to : from;
+        header.dataset.ahPill = start ? "on" : "off";
+        settle(start ?? to);
       } else if (to && getComputedStyle(pill).opacity === "0") {
         // Faded out, it comes back on the link, and not from where it was.
         settle(to);
@@ -176,6 +179,8 @@
     });
 
     // The pointer can rest on a link before this runs, as after a click on one.
-    point(links.find((link) => link.matches(":hover")) ?? null);
+    pointed = links.find((link) => link.matches(":hover")) ?? null;
+    wanted = pointed;
+    show(true);
   }
 }
